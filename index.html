@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Portal de Cafayate</title>
+<meta name="description" content="El Portal de Cafayate - Cafayate, Salta, Argentina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--tierra:#8a3b22;--arena:#f4ead9;--vino:#5b1a2b;--txt:#2b211c}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--txt);background:var(--arena);line-height:1.6}
+header{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3rem 1.5rem;color:#fff;background:linear-gradient(160deg,rgba(91,26,43,.85),rgba(138,59,34,.75)),linear-gradient(0deg,#c97b4a,#e9b77a)}
+.eyebrow{letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;opacity:.85}
+h1{font-family:Fraunces,serif;font-size:clamp(2.6rem,8vw,5rem);line-height:1.05;margin:.6rem 0 1rem}
+header p{max-width:36rem;font-size:1.1rem;opacity:.95}
+.btn{display:inline-block;margin-top:2rem;padding:.85rem 1.8rem;border-radius:999px;background:#fff;color:var(--vino);text-decoration:none;font-weight:500}
+section{max-width:68rem;margin:0 auto;padding:4.5rem 1.5rem}
+h2{font-family:Fraunces,serif;font-size:2rem;color:var(--vino);margin-bottom:1.5rem}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:#fff;border-radius:14px;padding:1.6rem;box-shadow:0 2px 14px rgba(43,33,28,.06)}
+.card h3{font-size:1.1rem;margin-bottom:.4rem;color:var(--tierra)}
+footer{background:var(--vino);color:#f4ead9;text-align:center;padding:2rem 1rem;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<span class="eyebrow">Cafayate &middot; Salta &middot; Argentina</span>
+<h1>El Portal de Cafayate</h1>
+<p>Bienvenidos. Muy pronto vas a encontrar aqu&iacute; toda nuestra informaci&oacute;n.</p>
+<a class="btn" href="#contacto">Contacto</a>
+</header>
+<section>
+<h2>Qui&eacute;nes somos</h2>
+<div class="grid">
+<div class="card"><h3>Nuestra propuesta</h3><p>Texto de ejemplo: describ&iacute; aqu&iacute; qu&eacute; ofrece El Portal de Cafayate.</p></div>
+<div class="card"><h3>Servicios</h3><p>Texto de ejemplo: list&aacute; los principales servicios o productos.</p></div>
+<div class="card"><h3>Ubicaci&oacute;n</h3><p>Cafayate, Salta. Agreg&aacute; la direcci&oacute;n y un mapa.</p></div>
+</div>
+</section>
+<section id="contacto">
+<h2>Contacto</h2>
+<div class="card"><p>Pr&oacute;ximamente: WhatsApp, correo y redes sociales.</p></div>
+</section>
+<footer>&copy; 2026 El Portal de Cafayate SRL</footer>
+</body>
+</html>
