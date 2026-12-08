@@ -135,6 +135,7 @@ const API = (location.hostname === 'localhost' || location.hostname === '127.0.0
 const PANEL = 'panel.html';  // tablero (se agrega cuando esté la API)
 const $ = id => document.getElementById(id);
 let token = sessionStorage.getItem('cpn2_token');
+if (token) fetch(API + '/api/me', { headers: { Authorization: 'Bearer ' + token } }).then(r => { if (r.ok) location.replace(PANEL); }).catch(() => {});
 let actual = '';   // contraseña usada al entrar, para el cambio obligatorio
 let dniActual = '';
 
@@ -177,9 +178,10 @@ $('v-cambio').onsubmit = async e => { e.preventDefault();
   } finally { bloquear('b-cambio', false); } };
 
 $('v-olvido').onsubmit = async e => { e.preventDefault(); bloquear('b-olvido', true);
-  try { await api('/api/auth/recuperar', { dni: $('dni2').value.trim() });
-    // siempre la misma respuesta, exista o no el DNI
-    ver('v-codigo'); msg('m-codigo', 'Si el DNI está registrado, te enviamos un código por mail.', 'inf');
+  try { const r = await api('/api/auth/recuperar', { dni: $('dni2').value.trim() });
+    ver('v-codigo');
+    msg('m-codigo', r.email_mascara ? ('Te enviamos el código a ' + r.email_mascara + '.') :
+      'Si el DNI está registrado, te enviamos un código al mail asociado.', 'inf');
   } finally { bloquear('b-olvido', false); } };
 
 $('v-codigo').onsubmit = async e => { e.preventDefault(); bloquear('b-codigo', true);
