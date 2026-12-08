@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CPN² · El Portal de Cafayate</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f4f5f7;--pn:#fff;--bd:#e8e9ee;--tx:#111322;--mu:#7a7f8c;--ac:#5b4ee6;--ac2:#3b82f6;--up:#16a34a;--dn:#e5484d;--mono:ui-monospace,'JetBrains Mono',Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh;gap:10px;padding:10px}
+/* sidebar */
+aside{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;position:sticky;top:10px;height:calc(100vh - 20px)}
+.brand{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 14px}
+.brand img{height:30px}
+.brand .tg{width:22px;height:22px;border:1px solid var(--bd);border-radius:6px;display:grid;place-items:center;color:var(--mu);font-size:11px}
+.grp{font-size:11px;color:var(--mu);padding:12px 8px 4px;display:flex;justify-content:space-between}
+.nv{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;color:#3a3f4b;cursor:pointer;font-size:13px}
+.nv:hover{background:#f4f5f7}.nv.on{background:#f1f0ff;color:var(--ac);font-weight:600}
+.nv svg{width:15px;height:15px;flex-shrink:0}
+.nv.sub{padding-left:32px;font-size:12.5px}
+.pro{margin-left:auto;font-size:9px;font-weight:700;background:#ece9ff;color:var(--ac);padding:1px 6px;border-radius:5px}
+.aside-bot{margin-top:auto;border-top:1px solid var(--bd);padding-top:8px}
+.cli{margin:8px 4px 0;padding:10px;border:1px solid var(--bd);border-radius:10px;display:flex;gap:10px;align-items:center}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--ac),#38bdf8);color:#fff;display:grid;place-items:center;font-weight:700;font-size:11px;flex-shrink:0}
+.cli small{display:block;color:var(--mu);font-size:11px}
+/* main */
+.mainwrap{display:flex;flex-direction:column;gap:10px;min-width:0;padding-bottom:110px}
+.topbar{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.crumb{color:var(--mu)}.crumb b{color:var(--tx);font-weight:600}
+.search{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:9px;padding:6px 10px;width:260px;color:var(--mu)}
+.search input{border:0;outline:0;font:inherit;flex:1;background:transparent}
+.ib{width:30px;height:30px;border:1px solid var(--bd);border-radius:8px;display:grid;place-items:center;color:#4b5060;cursor:pointer;background:#fff}
+.page{display:none;flex-direction:column;gap:10px}.page.on{display:flex}
+.row{display:grid;gap:10px}
+.c4{grid-template-columns:repeat(4,1fr)}.c21{grid-template-columns:2fr 1fr}.c11{grid-template-columns:1fr 1fr}.c31{grid-template-columns:3fr 1.1fr}
+.pn{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;min-width:0}
+.ph{display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:10px}
+.ph .ch{color:var(--mu)}.ph .r{margin-left:auto;font-weight:400}
+.tk{display:flex;align-items:center;gap:8px}
+.tk .lg{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:700}
+.tk .cd{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--mu)}
+.val{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-variant-numeric:tabular-nums}
+.val b{font-size:17px;font-weight:600}
+.d{font-size:11px;font-variant-numeric:tabular-nums}.d.up{color:var(--up)}.d.dn{color:var(--dn)}
+.chip{font-size:10.5px;padding:1px 6px;border-radius:5px;font-weight:600}
+.chip.up{background:#e9f9ef;color:var(--up)}.chip.dn{background:#fdecec;color:var(--dn)}.chip.nt{background:#f1f0ff;color:var(--ac)}.chip.wn{background:#fff6e5;color:#b45309}
+.spark{height:58px;margin-top:6px}
+.mono{font-family:var(--mono);font-size:11px;color:var(--mu)}
+.mu{color:var(--mu)}
+.tabs{display:inline-flex;gap:2px;background:#f4f5f7;border-radius:8px;padding:2px}
+.tabs button{border:0;background:transparent;font:inherit;font-size:11.5px;color:var(--mu);padding:4px 10px;border-radius:6px;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+.btn.g{background:var(--ac);border-color:var(--ac);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-family:var(--mono);font-weight:500;font-size:10.5px;text-transform:uppercase;color:var(--mu);padding:7px 8px;border-bottom:1px solid var(--bd);position:sticky;top:0;background:#fff;z-index:1}
+td{padding:7px 8px;border-bottom:1px solid #f1f2f5}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:600;background:#fafafb}
+tr.sec td{font-family:var(--mono);font-size:10.5px;color:var(--ac);text-transform:uppercase;padding-top:12px}
+.scroll{max-height:470px;overflow:auto}
+.box{position:relative}
+.lst{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f1f2f5}
+.li:last-child{border:0}
+.li .t{flex:1;min-width:0}.li .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .t small{color:var(--mu);font-size:11px}
+.li .r{text-align:right}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.news .h{font-weight:600}.news p{margin:2px 0 0;color:var(--mu);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.legend{display:flex;flex-direction:column;gap:10px;border-left:1px solid var(--bd);padding-left:14px}
+.legend .it{display:flex;gap:8px}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.kv div small{display:block;color:var(--mu);font-size:11px}.kv div b{font-weight:600}
+.infot{border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.infot td{font-size:12px}.infot td:nth-child(odd){color:var(--mu)}.infot td:nth-child(even){text-align:right;border-right:1px solid var(--bd)}
+.flt{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;font:inherit;font-size:12px;background:#fff}
+.alert{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f1f2f5;font-size:12.5px}
+.alert:last-child{border:0}
+.alert .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;font-size:13px}
+.bar{height:6px;border-radius:3px;background:#f1f2f5;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ac)}
+/* AI */
+.ask{position:fixed;left:calc(50% + 116px);bottom:18px;transform:translateX(-50%);width:min(640px,calc(100vw - 300px));z-index:20}
+.askbar{background:#fff;border:1px solid #cfe9d8;box-shadow:0 8px 30px rgba(17,19,34,.12);border-radius:14px;padding:8px 8px 8px 14px}
+.askmeta{display:flex;gap:8px;margin-bottom:6px}
+.askmeta span{font-size:11px;color:var(--mu);border:1px solid var(--bd);border-radius:6px;padding:2px 7px}
+.askrow{display:flex;align-items:center;gap:6px}
+.askrow input{flex:1;border:0;outline:0;font:inherit;font-size:13.5px;padding:6px 0}
+.send{width:30px;height:30px;border-radius:8px;border:0;background:var(--up);color:#fff;cursor:pointer;font-size:15px}
+.chat{display:none;background:#fff;border:1px solid var(--bd);border-radius:14px;box-shadow:0 8px 30px rgba(17,19,34,.12);margin-bottom:8px;max-height:46vh;overflow:auto;padding:12px}
+.chat.on{display:block}
+.m{max-width:85%;padding:9px 12px;border-radius:12px;margin-bottom:8px;white-space:pre-wrap;font-size:12.8px}
+.m.u{margin-left:auto;background:var(--ac);color:#fff}.m.a{background:#f6f6f9}
+.sug{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.sug button{border:1px solid var(--bd);background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:11.5px;cursor:pointer;color:#3a3f4b}
+.chx{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:600}
+.chx button{border:0;background:none;cursor:pointer;color:var(--mu)}
+.foot{color:var(--mu);font-size:11px;text-align:center;padding:4px}
+.usr{display:flex;align-items:center;gap:8px;margin-left:6px}.usr .un{line-height:1.15}.usr .un b{display:block;font-size:12px}.usr .un small{display:block;font-size:10.5px;color:#7a7f8c}
+.out{border:1px solid #e8e9ee;background:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:11.5px;cursor:pointer;color:#3a3f4b}.out:hover{border-color:#5b4ee6;color:#5b4ee6}
+</style></head><body>
+<div class="app">
+<aside>
+ <div class="brand"><img src="data:image/webp;base64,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" alt="CPN²"><span class="tg">◧</span></div>
+ <div class="nv" data-p="resumen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10H3z"/></svg>Inicio</div>
+ <div class="nv sub on" data-p="resumen">Resumen</div>
+ <div class="nv sub" data-p="caja">Caja semanal</div>
+ <div class="nv sub" data-p="econ">Financiero vs económico</div>
+ <div class="nv" data-p="ia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>Chat IA</div>
+ <div class="grp">Análisis</div>
+ <div class="nv" data-p="egresos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estructura de gastos</div>
+ <div class="nv" data-p="anual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg>Evolución 2026</div>
+ <div class="nv" data-p="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg>Impuestos<span class="pro">CPN²</span></div>
+ <div class="grp">Operación</div>
+ <div class="nv" data-p="mov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>Movimientos</div>
+ <div class="nv" data-p="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Control de calidad<span class="pro">CPN²</span></div>
+ <div class="aside-bot">
+  <div class="nv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 00-1.7-1L14.5 3h-5l-.3 2.6a7 7 0 00-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 000 2l-2 1.6 2 3.4 2.4-1a7 7 0 001.7 1l.3 2.4h5l.3-2.6a7 7 0 001.7-1l2.4 1 2-3.4-2-1.6c.1-.3.1-.6.1-1z"/></svg>Configuración</div>
+  <div class="nv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4M12 17h.01"/></svg>Ayuda del estudio</div>
+  <div class="cli"><div class="av">PC</div><div><b>El Portal de Cafayate</b><small>Estación · Refishop</small></div></div>
+ </div>
+</aside>
+
+<div class="mainwrap">
+ <div class="topbar">
+  <span class="crumb">Inicio › <b id="crumb">Resumen</b></span>
+  <span class="chip nt" style="margin-left:8px">Septiembre 2026 · Sem 36–40</span>
+  <div class="search">⌕<input placeholder="Buscar movimiento, concepto…" id="gsearch"></div>
+  <span class="ib">☆</span><span class="ib">🔔</span><span class="ib">⤴</span><div class="usr"><div class="av" id="uAv" title="">··</div><div class="un"><b id="uNom">…</b><small id="uRol"></small></div><button class="out" id="btnSalir" title="Cerrar sesión">Salir</button></div>
+ </div>
+
+ <!-- RESUMEN -->
+ <section class="page on" id="p-resumen">
+  <div class="row c4" id="tickers"></div>
+  <div class="row c21">
+   <div class="pn"><div class="ph">Alertas de la semana <span class="ch">›</span><span class="r mono">Actualizado 30/09 · 23:59</span></div><div id="topAlert"></div></div>
+   <div class="pn"><div class="ph">Índice de salud financiera <span class="ch">›</span></div><div id="gauge"></div></div>
+  </div>
+  <div class="pn">
+   <div class="ph">Evolución <span class="ch">›</span>
+    <span class="r" style="display:flex;gap:8px;align-items:center"><span class="tabs" id="rng"><button data-r="sem" class="on">Semanas</button><button data-r="anio">2026</button></span><button class="btn">⇅ Comparar</button><button class="btn g">⤓ Exportar</button></span></div>
+   <div style="display:grid;grid-template-columns:1fr 220px;gap:14px">
+    <div class="box" style="height:300px"><canvas id="cEvo"></canvas></div>
+    <div class="legend" id="evoLeg"></div>
+   </div>
+  </div>
+  <div class="row c11">
+   <div class="pn news"><div class="ph">Novedades del estudio <span class="ch">›</span></div><div class="lst" id="news"></div></div>
+   <div class="pn"><div class="ph">Medios de cobro <span class="r"><span class="tabs" id="cobTabs"><button class="on" data-t="all">Todos</button><button data-t="dig">Digitales</button><button data-t="efe">Efectivo</button></span></span></div><div class="lst" id="cobros"></div></div>
+  </div>
+ </section>
+
+ <!-- CAJA -->
+ <section class="page" id="p-caja">
+  <div class="pn"><div class="ph">Ingresos vs egresos por semana</div><div class="box" style="height:260px"><canvas id="cIE"></canvas></div></div>
+  <div class="pn"><div class="ph">Cash flow detallado <span class="r"><button class="btn g">⤓ Excel</button></span></div><div class="scroll"><table id="tCaja"></table></div></div>
+ </section>
+
+ <!-- ECON -->
+ <section class="page" id="p-econ">
+  <div class="row c4" id="kEcon"></div>
+  <div class="row c31">
+   <div class="pn"><div class="ph">Egresos: pagado vs devengado</div><div class="scroll"><table id="tEcon"></table></div></div>
+   <div class="pn"><div class="ph">¿De dónde salen las diferencias?</div><div id="explEcon"></div></div>
+  </div>
+ </section>
+
+ <!-- EGRESOS -->
+ <section class="page" id="p-egresos">
+  <div class="row c11">
+   <div class="pn"><div class="ph">Peso sobre los ingresos</div><div id="pesos"></div></div>
+   <div class="pn"><div class="ph">Sin combustible <span class="mu" style="font-weight:400">· dónde se puede ahorrar</span></div><div class="box" style="height:380px"><canvas id="cSinComb"></canvas></div></div>
+  </div>
+ </section>
+
+ <!-- ANUAL -->
+ <section class="page" id="p-anual">
+  <div class="row c4" id="kAnual"></div>
+  <div class="pn"><div class="ph">Ingresos y egresos mensuales <span class="r mono">Oct–Dic proyectado</span></div><div class="box" style="height:300px"><canvas id="cAnual"></canvas></div></div>
+  <div class="pn"><div class="ph">Conceptos por mes <span class="r mono">en millones de $</span></div><div class="scroll"><table id="tAnual"></table></div></div>
+ </section>
+
+ <!-- IMPUESTOS -->
+ <section class="page" id="p-imp">
+  <div class="row c4" id="kImp"></div>
+  <div class="row c21">
+   <div class="pn"><div class="ph">Impuestos y retenciones por mes <span class="r mono">fuente: extracto bancario</span></div><div class="box" style="height:300px"><canvas id="cImp"></canvas></div></div>
+   <div class="pn"><div class="ph">Agenda del estudio <span class="r mono">ilustrativa</span></div>
+    <div class="lst">
+     <div class="li"><span class="dot" style="background:var(--up)"></span><div class="t"><div>IVA · DDJJ septiembre</div><small>CPN²</small></div><span class="chip up">Presentada</span></div>
+     <div class="li"><span class="dot" style="background:var(--up)"></span><div class="t"><div>Convenio Multilateral CM03</div><small>Catamarca · Salta · Tucumán</small></div><span class="chip up">Presentada</span></div>
+     <div class="li"><span class="dot" style="background:var(--up)"></span><div class="t"><div>F.931 · Cargas sociales</div><small>CPN²</small></div><span class="chip up">Pagada</span></div>
+     <div class="li"><span class="dot" style="background:#f59e0b"></span><div class="t"><div>Contribución municipal</div><small>Cafayate</small></div><span class="chip wn">Esta semana</span></div>
+     <div class="li"><span class="dot" style="background:var(--ac)"></span><div class="t"><div>Anticipo de Ganancias</div><small>CPN²</small></div><span class="chip nt">Próximo mes</span></div>
+    </div>
+    <div class="alert" style="margin-top:6px"><span class="ic" style="background:#fff6e5">💡</span><div><b>Oportunidad:</b> revisar alícuotas SIRCREB y Tucumán para pedir exclusión o reducción y liberar caja.</div></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- MOVIMIENTOS -->
+ <section class="page" id="p-mov">
+  <div class="row c4" id="srcs"></div>
+  <div class="pn">
+   <div class="flt"><select id="fSrc"></select><select id="fCat"></select><input id="fTxt" placeholder="Buscar concepto…"><span class="chip nt" id="fCount"></span></div>
+   <div class="scroll"><table id="tMov"></table></div>
+  </div>
+ </section>
+
+ <!-- CONTROL -->
+ <section class="page" id="p-ctrl">
+  <div class="pn"><div class="ph">Validaciones automáticas <span class="r mono">antes de emitir el informe</span></div><table id="tCtrl"></table></div>
+  <div class="pn"><div class="alert"><span class="ic" style="background:#e9f9ef">✓</span><div><b>Con CPN²</b> el informe se genera desde los mismos datos validados del tablero: el PDF, el tablero y el asistente IA siempre dicen lo mismo.</div></div></div>
+ </section>
+
+ <!-- IA page -->
+ <section class="page" id="p-ia">
+  <div class="pn"><div class="ph">Asistente IA 24 h <span class="r chip nt" id="iaMode">Modo demo</span></div>
+  <p class="mu" style="margin:0">Usá la barra de abajo para preguntar. Responde con los datos reales del cliente: caja, ventas, deuda, impuestos, sueldos, proyección o cualquier semana.</p></div>
+ </section>
+
+ <div class="foot">CPN² Estudio Contable · Chaile Pablo Nahuel · cpn2estudiocontable.com.ar · Demo con datos de septiembre 2026</div>
+</div>
+</div>
+
+<div class="ask">
+ <div class="chat" id="chat"><div class="chx">Asistente CPN² <button id="chClose">✕</button></div><div id="msgs"></div><div class="sug" id="sug"></div></div>
+ <div class="askbar">
+  <div class="askmeta"><span>✦ Analizar a fondo ⌄</span><span>◉ CPN² IA ⌄</span></div>
+  <div class="askrow"><input id="q" placeholder="Preguntá lo que quieras sobre tu negocio…"><span class="ib">＋</span><button class="send" id="send">↑</button></div>
+ </div>
+</div>
+
+<div id="cargando" style="position:fixed;inset:0;background:#f4f5f7;display:grid;place-items:center;z-index:9999;font:14px Inter,system-ui,sans-serif;color:#7a7f8c">Cargando tu tablero…</div>
+<script type="text/plain" id="mainjs">
+const D=window.__D;
+const f=n=>(n<0?'-':'')+'$ '+Math.abs(Math.round(n)).toLocaleString('es-AR');
+const fm=n=>(n<0?'-':'')+'$ '+(Math.abs(n)/1e6).toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1})+' M';
+const pc=n=>(n*100).toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const AC='#5b4ee6',AC2='#3b82f6',UP='#16a34a',DN='#e5484d',GR='#e8e9ee';
+Chart.defaults.font.family='Inter, system-ui, sans-serif';Chart.defaults.font.size=11;Chart.defaults.color='#7a7f8c';
+const TT={backgroundColor:'#fff',titleColor:'#111322',bodyColor:'#3a3f4b',borderColor:GR,borderWidth:1,padding:12,boxPadding:4,titleFont:{weight:'600'},usePointStyle:true};
+const cross={id:'cross',afterDraw(c){const a=c.tooltip&&c.tooltip.getActiveElements();if(!a||!a.length)return;const x=a[0].element.x,{top,bottom}=c.chartArea,g=c.ctx;g.save();g.strokeStyle='#9aa0ad';g.lineWidth=1;g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.restore()}};
+const dash={grid:{color:GR,drawTicks:false},border:{display:false,dash:[4,4]}};
+const R=n=>D.cf.find(r=>r.c.toUpperCase().startsWith(n.toUpperCase()));
+const W=['Sem 36','Sem 37','Sem 38','Sem 39','Sem 40'];
+const si=R('SALDO INICIAL'),sf=R('SALDO FINAL'),ti=R('TOTAL INGRESOS'),te=R('TOTAL EGRESOS'),ro=R('RESULTADO OPERATIVO'),comb=R('Compra combustible');
+const mf=D.cf.filter(r=>r.c.toUpperCase().startsWith('MOVIMIENTOS FINANCIEROS')).pop();
+const ingRows=D.cf.slice(D.cf.indexOf(si)+1,D.cf.indexOf(ti)),egRows=D.cf.slice(D.cf.indexOf(ti)+1,D.cf.indexOf(te)),finRows=D.cf.slice(D.cf.indexOf(ro)+1,D.cf.indexOf(mf));
+const DEUDA={Refinor:10000000,SSR:21300000};
+const ECON={'Compra combustible':-245395201,'Compra tienda/lubricantes':-5202604,'Sueldos + Cargas Sociales':-20504001,'Servicios (luz,agua,teléfono)':-2024000,'Honorarios':-1405000,'Mantenimiento':-294300,'Seguro':-104307,'Varios':-6438046,'Gastos bancarios':-2106939,'Proyecto de Inversión':-2633900,'Cambio de Imagen REFIPLUS':-5051293,'Impuestos':-3182593};
+const INGECON=313190600;
+const saldos=[si.t,...sf.w];const neg=ro.w.filter(x=>x<0).length;
+const M=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const I=D.ppto.INGRESOS,E=D.ppto.EGRESOS,s9=a=>a.slice(0,9).reduce((x,y)=>x+y,0),s12=a=>a.reduce((x,y)=>x+y,0);
+
+// nav
+const NAMES={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA'};
+function go(p){document.querySelectorAll('.nv').forEach(x=>x.classList.toggle('on',x.dataset.p===p&&(p!=='resumen'||x.classList.contains('sub'))));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));crumb.textContent=NAMES[p];history.replaceState(null,'','#'+p);Object.values(Chart.instances).forEach(c=>{c.resize();c.update('none')});if(p==='ia')openChat();window.scrollTo(0,0)}
+document.querySelectorAll('.nv[data-p]').forEach(a=>a.onclick=()=>go(a.dataset.p));
+window.addEventListener('load',()=>{const h=location.hash.slice(1);if(NAMES[h])go(h)});
+
+// tickers
+const spark=(el,data,col)=>new Chart(el,{type:'line',data:{labels:data.map((_,i)=>i),datasets:[{data,borderColor:col,borderWidth:1.6,pointRadius:0,tension:.35,fill:true,backgroundColor:col+'14'}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}});
+const TK=[['Ingresos cobrados','.ING',AC,'$',ti.w],['Egresos pagados','.EGR',AC2,'E',te.w.map(x=>-x)],['Saldo caja y bancos','.CAJA','#0ea5e9','C',saldos],['Resultado operativo','.RES','#111322','R',ro.w]];
+tickers.innerHTML=TK.map((t,i)=>{const s=t[4],last=s[s.length-1],prev=s[s.length-2],dv=last-prev,dp=prev?dv/Math.abs(prev):0,tot=i==2?last:s.reduce((a,b)=>a+b,0);const good=i==1?dv<0:dv>0;
+ return `<div class="pn"><div class="tk"><span class="lg" style="background:${t[2]}">${t[3]}</span><span>${t[0]}</span><span class="cd">${t[1]}</span></div>
+ <div class="val"><b>${f(i==1?-tot:tot)}</b><span class="d ${good?'up':'dn'}">${dv>0?'+':''}${fm(dv)}</span><span class="d ${good?'up':'dn'}">${dv>0?'↗':'↘'} ${pc(Math.abs(dp))}</span></div>
+ <div class="mono" style="margin-top:2px">${i==2?'al cierre · vs semana anterior':'septiembre · última semana vs anterior'}</div><div class="spark"><canvas id="sp${i}"></canvas></div></div>`}).join('');
+TK.forEach((t,i)=>{const s=t[4],good=i==1?s[4]<s[3]:s[4]>s[3];spark(document.getElementById('sp'+i),s,good?UP:DN)});
+
+// top alert
+const worst=ro.w.indexOf(Math.min(...ro.w));
+topAlert.innerHTML=`<div class="tk" style="margin-bottom:6px"><span class="lg" style="background:${DN}">!</span><b>Caja operativa negativa</b><span class="cd" style="margin-left:6px">.RES · SEP</span><span style="margin-left:auto;text-align:right"><b>${f(ro.t)}</b><br><span class="d dn">${neg} de 5 semanas en rojo</span></span></div>
+<p class="mu" style="margin:0 0 10px">En septiembre se pagó más de lo que se cobró. La peor semana fue la ${W[worst]} (${fm(ro.w[worst])}), cuando se concentraron sueldos y cargas sociales. La caja se sostuvo con ${fm(R('Préstamos recibidos').t)} de préstamos, mientras salieron ${fm(-R('Aportes').t)} a socios.</p>
+<div class="lst">
+<div class="li"><span class="dot" style="background:#f59e0b"></span><div class="t"><div>Comisiones y desfasaje de tarjetas</div><small>Lo acreditado fue ${fm(INGECON-ti.t)} menor a lo vendido</small></div><span class="chip wn">Revisar</span></div>
+<div class="li"><span class="dot" style="background:#f59e0b"></span><div class="t"><div>Combustible se lleva el ${pc(-comb.t/ti.t)} de lo cobrado</div><small>Programar compras según los cobros</small></div><span class="chip wn">Atención</span></div>
+<div class="li"><span class="dot" style="background:${UP}"></span><div class="t"><div>Baja la deuda con proveedores</div><small>Se pagó ${fm(-comb.t+ECON['Compra combustible'])} más que lo comprado · Deuda ${fm(DEUDA.Refinor+DEUDA.SSR)}</small></div><span class="chip up">Bien</span></div></div>`;
+
+// gauge
+let score=10;if(ro.t<0)score-=2;score-=Math.max(0,neg-1);if(sf.t<si.t)score-=1;if(DEUDA.Refinor+DEUDA.SSR>sf.t*3)score-=1;
+(function(){const cx=110,cy=100,r=78,segs=['#e5484d','#f97316','#facc15','#84cc16','#16a34a'];let s='';segs.forEach((c,i)=>{const a0=Math.PI*(1-i/5)-0.03,a1=Math.PI*(1-(i+1)/5)+0.03;s+=`<path d="M${cx+r*Math.cos(a0)} ${cy-r*Math.sin(a0)} A${r} ${r} 0 0 1 ${cx+r*Math.cos(a1)} ${cy-r*Math.sin(a1)}" stroke="${c}" stroke-width="18" fill="none" stroke-linecap="round"/>`});
+ const a=Math.PI*(1-score/10);s+=`<line x1="${cx}" y1="${cy}" x2="${cx+(r-26)*Math.cos(a)}" y2="${cy-(r-26)*Math.sin(a)}" stroke="#111322" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="5" fill="#111322"/><text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="22" font-weight="700" fill="${score<4?DN:score<7?'#f97316':UP}">${score}</text>`;
+ const lab=score<4?'Riesgo alto':score<7?'Atención':'Saludable';
+ gauge.innerHTML=`<div style="display:flex;align-items:center;gap:6px"><div style="flex:1"><div style="color:${score<4?DN:'#ea580c'};font-weight:600">${lab}</div><div class="mu" style="font-size:12px">Caja operativa negativa, ${neg} semanas en rojo y deuda de combustible ${((DEUDA.Refinor+DEUDA.SSR)/sf.t).toLocaleString('es-AR',{maximumFractionDigits:1})} veces la caja.</div></div><svg viewBox="0 0 220 140" width="200">${s}</svg></div>
+ <div class="lst" style="margin-top:6px"><div class="li"><div class="t">Cobertura de deuda con caja</div><b>${pc(sf.t/(DEUDA.Refinor+DEUDA.SSR))}</b></div><div class="li"><div class="t">Resultado económico / ventas</div><b class="d up" style="font-size:13px">${pc((INGECON+Object.values(ECON).reduce((a,b)=>a+b,0))/INGECON)}</b></div></div>`})();
+
+// evolucion
+let evo;
+function drawEvo(mode){const sem=mode==='sem';const labels=sem?W:M;
+ const ds=sem?[{label:'Ingresos',data:ti.w,c:AC},{label:'Egresos',data:te.w.map(x=>-x),c:AC2},{label:'Saldo caja',data:sf.w,c:'#0ea5e9'}]:[{label:'Ingresos',data:I,c:AC},{label:'Egresos',data:E,c:AC2},{label:'Resultado',data:I.map((x,i)=>x-E[i]),c:'#0ea5e9'}];
+ if(evo)evo.destroy();
+ evo=new Chart(cEvo,{type:'line',data:{labels,datasets:ds.map(d=>({label:d.label,data:d.data,borderColor:d.c,backgroundColor:d.c,borderWidth:1.8,pointRadius:0,pointHoverRadius:5,pointHoverBackgroundColor:'#fff',pointHoverBorderWidth:2,tension:.3,segment:sem?{}:{borderDash:c=>c.p1DataIndex>8?[5,4]:undefined}}))},
+ options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{...TT,callbacks:{title:c=>(sem?c[0].label+' · septiembre 2026':c[0].label+' 2026'+(c[0].dataIndex>8?' · proyectado':'')),label:c=>' '+c.dataset.label+'   '+fm(c.raw)}}},scales:{x:{...dash,ticks:{font:{family:'ui-monospace,Menlo,monospace'}}},y:{...dash,ticks:{callback:v=>fm(v),font:{family:'ui-monospace,Menlo,monospace'}}}}},plugins:[cross]});
+ evoLeg.innerHTML=ds.map(d=>{const a=d.data,l=sem?a[4]:a[8],p=sem?a[3]:a[7],dv=l-p;return `<div class="it"><span class="dot" style="background:${d.c};margin-top:5px"></span><div><div>${d.label}</div><b>${fm(l)}</b> <span class="d ${dv>=0?'up':'dn'}">${dv>=0?'↗':'↘'} ${fm(dv)}</span><div class="mono">${sem?'Sem 40 vs 39':'Sep vs Ago'}</div></div></div>`}).join('')+`<div class="mono" style="margin-top:auto">${sem?'Fuente: cash flow semanal':'Oct–Dic: presupuesto (línea punteada)'}</div>`}
+drawEvo('sem');
+rng.querySelectorAll('button').forEach(b=>b.onclick=()=>{rng.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawEvo(b.dataset.r)});
+
+// news
+news.innerHTML=[['IVA y Convenio Multilateral de septiembre presentados','Sin saldo a pagar en IVA por crédito fiscal de compras de combustible. CM03 distribuido entre Catamarca, Salta y Tucumán.','01/10'],
+['Retenciones SIRCREB: oportunidad de reducción','En el año se retuvieron '+fm(s9(D.cat['IIBB SIRCREB']))+'. Evaluamos pedir reducción de alícuota para liberar caja.','28/09'],
+['Cambio de imagen REFIPLUS: '+fm(-R('Cambio de Imagen').t)+' invertidos en el mes','Registrado como proyecto de inversión, no como gasto corriente.','25/09'],
+['Préstamo recibido por '+fm(R('Préstamos recibidos').t),'Cubrió el pago de sueldos de la semana 36. Cuota mensual de préstamo: '+fm(D.cat['CUOTA PRÉSTAMO'][8])+'.','02/09']]
+.map(n=>`<div class="li"><div class="t"><div class="h">${n[0]}</div><p>${n[1]}</p></div><span class="mono">${n[2]}</span></div>`).join('');
+
+// cobros
+const COB=ingRows.filter(r=>r.t>0).map(r=>({n:r.c.replace(/^Cobranzas? /,''),t:r.t,w:r.w,k:/efectivo|tienda/i.test(r.c)?'efe':'dig'}));
+const cols=[AC,AC2,'#0ea5e9','#a78bfa','#14b8a6','#f59e0b'];
+function drawCob(k){cobros.innerHTML=COB.filter(c=>k==='all'||c.k===k).map((c,i)=>{const dv=c.w[4]-c.w[3];return `<div class="li"><span class="lg" style="width:26px;height:26px;border-radius:50%;background:${cols[i%6]};color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700">${c.n[0]}</span><div class="t"><div>${c.n}</div><small class="mono">${pc(c.t/ti.t)} del total</small></div><div class="r"><b>${fm(c.t)}</b><br><span class="d ${dv>=0?'up':'dn'}">${dv>=0?'+':''}${fm(dv)}</span> <span class="chip ${dv>=0?'up':'dn'}">${dv>=0?'↗':'↘'} sem 40</span></div></div>`}).join('')}
+drawCob('all');cobTabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{cobTabs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawCob(b.dataset.t)});
+
+// CAJA
+new Chart(cIE,{type:'bar',data:{labels:W,datasets:[{label:'Ingresos',data:ti.w,backgroundColor:AC,borderRadius:5,barPercentage:.6},{label:'Egresos',data:te.w.map(x=>-x),backgroundColor:'#c7d2fe',borderRadius:5,barPercentage:.6}]},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',align:'end',labels:{boxWidth:8,usePointStyle:true}},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+'   '+fm(c.raw)}}},scales:{x:{...dash},y:{...dash,ticks:{callback:v=>fm(v)}}}}});
+const row=(r,cls)=>`<tr class="${cls||''}"><td>${r.c}</td><td class="n">${f(r.t)}</td>${r.w.map(x=>`<td class="n" style="${x<0?'color:'+DN:''}">${x?f(x):'–'}</td>`).join('')}</tr>`;
+tCaja.innerHTML=`<tr><th>Concepto</th><th class="n">Septiembre</th>${W.map(w=>`<th class="n">${w}</th>`).join('')}</tr>`+row(si,'tot')+'<tr class="sec"><td colspan=7>Ingresos operativos</td></tr>'+ingRows.map(r=>row(r)).join('')+row(ti,'tot')+'<tr class="sec"><td colspan=7>Egresos operativos</td></tr>'+egRows.filter(r=>r.t).map(r=>row(r)).join('')+row(te,'tot')+row(ro,'tot')+'<tr class="sec"><td colspan=7>Movimientos financieros</td></tr>'+finRows.filter(r=>r.t).map(r=>row(r)).join('')+row(mf,'tot')+row({c:'Saldo final caja/bancos',t:sf.t,w:sf.w},'tot');
+
+// ECON
+const kc=(t,c,col,l,v,s,cl)=>`<div class="pn"><div class="tk"><span class="lg" style="background:${col}">${c}</span><span>${l}</span><span class="cd">${t}</span></div><div class="val"><b>${v}</b></div><div class="d ${cl||''}" style="margin-top:2px">${s}</div></div>`;
+let tf=0,tec=0;
+tEcon.innerHTML='<tr><th>Concepto</th><th class="n">Pagado</th><th class="n">Devengado</th><th class="n">Diferencia</th></tr>'+egRows.filter(r=>ECON[r.c]!==undefined).map(r=>{tf+=r.t;tec+=ECON[r.c];const d=r.t-ECON[r.c];return `<tr><td>${r.c}</td><td class="n">${fm(r.t)}</td><td class="n">${fm(ECON[r.c])}</td><td class="n"><span class="chip ${d<0?'dn':'up'}">${fm(d)}</span></td></tr>`}).join('')+`<tr class="tot"><td>Total</td><td class="n">${fm(tf)}</td><td class="n">${fm(tec)}</td><td class="n">${fm(tf-tec)}</td></tr>`;
+kEcon.innerHTML=kc('.VTA','V',AC,'Ventas devengadas',fm(INGECON),'Lo que se vendió')+kc('.COB','C',AC2,'Ventas cobradas',fm(ti.t),'↘ '+fm(ti.t-INGECON)+' por acreditar','dn')+kc('.ECO','E',UP,'Resultado económico',fm(INGECON+tec),'↗ '+pc((INGECON+tec)/INGECON)+' sobre ventas','up')+kc('.FIN','F','#111322','Resultado financiero',fm(ro.t),'Caja operativa del mes',ro.t<0?'dn':'up');
+explEcon.innerHTML=[['#fff6e5','💳','Tarjetas y remitos','Unos $10 M vendidos en septiembre se acreditan en octubre (PAYWAY 2–5 días, DATANET +30 días).'],['#fff6e5','🏦','Comisiones PAYWAY','$1,8 M retenidos y $1,3 M devengados sin pagar todavía.'],['#e9f9ef','⛽','Combustible','Se pagó '+fm(-comb.t+ECON['Compra combustible'])+' más de lo comprado: baja la deuda con Refinor y SSR.'],['#fff6e5','👥','Cargas sociales','El F.931 de agosto se pagó en septiembre (−$0,5 M).']].map(a=>`<div class="alert"><span class="ic" style="background:${a[0]}">${a[1]}</span><div><b>${a[2]}</b><br><span class="mu">${a[3]}</span></div></div>`).join('');
+
+// EGRESOS
+const eg=egRows.filter(r=>r.t).sort((a,b)=>a.t-b.t);
+pesos.innerHTML=eg.map(r=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><span>${r.c}</span><span><b>${pc(-r.t/ti.t)}</b> <span class="mono">${fm(r.t)}</span></span></div><div class="bar"><i style="width:${Math.max(1,-r.t/ti.t*100)}%"></i></div></div>`).join('');
+const sc=eg.filter(r=>!r.c.startsWith('Compra combustible'));
+new Chart(cSinComb,{type:'bar',data:{labels:sc.map(r=>r.c),datasets:[{data:sc.map(r=>-r.t),backgroundColor:AC,borderRadius:4,barPercentage:.7}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:c=>' '+fm(c.raw)}}},scales:{x:{...dash,ticks:{callback:v=>fm(v)}},y:{grid:{display:false},border:{display:false}}}}});
+
+// ANUAL
+kAnual.innerHTML=kc('.ING','I',AC,'Ingresos ene–sep',fm(s9(I)),'Real')+kc('.EGR','E',AC2,'Egresos ene–sep',fm(s9(E)),'Real')+kc('.RES','R',UP,'Resultado ene–sep',fm(s9(I)-s9(E)),'↗ '+pc((s9(I)-s9(E))/s9(I))+' sobre ingresos','up')+kc('.PRY','P','#111322','Proyección cierre 2026',fm(s12(I)-s12(E)),'Con presupuesto oct–dic');
+new Chart(cAnual,{type:'bar',data:{labels:M,datasets:[{label:'Ingresos',data:I,backgroundColor:I.map((_,i)=>i<9?AC:'#c9c4fa'),borderRadius:4,barPercentage:.7},{label:'Egresos',data:E,backgroundColor:E.map((_,i)=>i<9?'#93c5fd':'#dbeafe'),borderRadius:4,barPercentage:.7},{type:'line',label:'Resultado',data:I.map((x,i)=>x-E[i]),borderColor:'#111322',borderWidth:1.6,pointRadius:0,tension:.3}]},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',align:'end',labels:{boxWidth:8,usePointStyle:true}},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+'   '+fm(c.raw)}}},scales:{x:{...dash},y:{...dash,ticks:{callback:v=>fm(v)}}}},plugins:[cross]});
+const topC=Object.entries(D.cat).sort((a,b)=>s12(b[1])-s12(a[1]));
+tAnual.innerHTML='<tr><th>Concepto</th>'+M.map((m,i)=>`<th class="n">${m}${i>8?'*':''}</th>`).join('')+'</tr>'+topC.map(([k,v])=>`<tr><td>${k}</td>${v.map((x,i)=>`<td class="n" style="${i>8?'color:#9aa0ad':''}">${x?(x/1e6).toLocaleString('es-AR',{maximumFractionDigits:1}):'–'}</td>`).join('')}</tr>`).join('');
+
+// IMPUESTOS
+const TX=['IIBB SIRCREB','IIBB TUCUMÁN','IMP. LEY 25413','AFIP','IVA'];
+const txm=M.map((_,i)=>TX.reduce((s,k)=>s+(D.cat[k]?D.cat[k][i]:0),0));
+const ven=D.cat['VENTA PLAYA'].map((x,i)=>x+D.cat['VENTA REFISHOP'][i]);
+kImp.innerHTML=kc('.TAX','T',AC,'Impuestos septiembre',fm(txm[8]),pc(txm[8]/ven[8])+' de las ventas')+kc('.YTD','Y',AC2,'Acumulado ene–sep',fm(txm.slice(0,9).reduce((a,b)=>a+b,0)),'9 meses')+kc('.25413','L','#0ea5e9','Impuesto débitos y créditos',fm(D.cat['IMP. LEY 25413'][8]),'Ley 25413 · septiembre')+kc('.IIBB','B','#a78bfa','Retenciones IIBB',fm(D.cat['IIBB SIRCREB'][8]+D.cat['IIBB TUCUMÁN'][8]),'SIRCREB + Tucumán');
+new Chart(cImp,{type:'bar',data:{labels:M.slice(0,9),datasets:TX.map((k,j)=>({label:k,data:D.cat[k].slice(0,9),backgroundColor:[AC,'#a78bfa','#0ea5e9',AC2,'#111322'][j],borderRadius:2,barPercentage:.6}))},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+'   '+fm(c.raw)}},legend:{position:'top',align:'end',labels:{boxWidth:8,usePointStyle:true}}},scales:{x:{stacked:true,...dash},y:{stacked:true,...dash,ticks:{callback:v=>fm(v)}}}}});
+
+// MOVIMIENTOS
+srcs.innerHTML=[['🏦','Extracto bancario','Sincronizado','up'],['💳','PAYWAY / Mercado Pago','Sincronizado','up'],['⛽','Cajas playa y refishop','Planilla diaria','nt'],['🛢️','Cta. cte. Refinor / SSR','Semanal','wn']].map(s=>`<div class="pn"><div class="tk"><span style="font-size:18px">${s[0]}</span><span>${s[1]}</span><span class="chip ${s[3]}" style="margin-left:auto">${s[2]}</span></div></div>`).join('');
+const sl=[...new Set(D.mov.map(m=>m.src))],cats=[...new Set(D.mov.map(m=>m.cat))].filter(Boolean).sort();
+fSrc.innerHTML='<option value="">Todas las fuentes</option>'+sl.map(s=>`<option>${s}</option>`).join('');
+fCat.innerHTML='<option value="">Todas las categorías</option>'+cats.map(s=>`<option>${s}</option>`).join('');
+function drawMov(){const s=fSrc.value,c=fCat.value,t=fTxt.value.toLowerCase();const L=D.mov.filter(m=>(!s||m.src==s)&&(!c||m.cat==c)&&(!t||(m.c+' '+m.imp).toLowerCase().includes(t)));fCount.textContent=L.length+' movimientos';
+ tMov.innerHTML='<tr><th>Fecha</th><th>Concepto</th><th>Imputación automática</th><th>Categoría</th><th>Fuente</th><th class="n">Importe</th></tr>'+L.slice(0,300).map(m=>`<tr><td class="mono">${m.d}</td><td>${m.c}</td><td>${m.imp}</td><td>${m.cat=='NO USAR'?'<span class="chip wn">Transferencia interna</span>':'<span class="chip nt">'+m.cat+'</span>'}</td><td class="mu">${m.src}</td><td class="n" style="${m.i<0?'color:'+DN:''}">${f(m.i)}</td></tr>`).join('')}
+[fSrc,fCat].forEach(e=>e.onchange=drawMov);fTxt.oninput=drawMov;drawMov();
+gsearch.onkeydown=e=>{if(e.key==='Enter'){fTxt.value=gsearch.value;go('mov');drawMov()}};
+
+// CONTROL
+const ck=[['Resultado operativo','Planilla: '+f(ro.t),'Informe: $ 3.995.336','El informe muestra ganancia; la planilla, pérdida'],['Total egresos','Planilla: '+f(te.t),'Informe: −$ 296.754.910','Faltan $10 M de egresos en el informe'],['Ventas en efectivo','Planilla: '+f(R('Ventas en efectivo').t),'Informe: $ 152.730.060','Diferencia de $10,8 M'],['Cobranza por transferencia','Planilla: '+f(R('Cobranza por TRANSFERENCIA').t),'Informe: $ 15.346.899','Diferencia de $10,8 M (sentido contrario)'],['Retiro de socios','Planilla: '+f(R('Aportes').t),'Informe: $ 20.000.000','El texto duplica el importe'],['Cuadre del saldo final','Planilla: '+f(sf.t),'Control: $ 6.610.948','Diferencia sin explicar de $5.652'],['Tensión de caja','“Todas las semanas positivas”','“3 de 5 semanas con tensión”','El mismo informe se contradice'],['Período del informe','Septiembre 2026','Textos de julio y agosto','Párrafos copiados de meses anteriores']];
+tCtrl.innerHTML='<tr><th>Validación</th><th>Dato A</th><th>Dato B</th><th>Resultado</th></tr>'+ck.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td><span class="chip dn">✕ ${c[3]}</span></td></tr>`).join('');
+
+// IA
+const msgs=document.getElementById('msgs');
+function openChat(){chat.classList.add('on')}
+chClose.onclick=()=>chat.classList.remove('on');
+function add(t,w){const d=document.createElement('div');d.className='m '+w;d.textContent=t;msgs.appendChild(d);chat.scrollTop=1e9}
+function local(q){q=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const wk=q.match(/semana\s*(3[6-9]|40)/);
+ if(wk){const i=+wk[1]-36;return `Semana ${wk[1]}:\n• Ingresos: ${f(ti.w[i])}\n• Egresos: ${f(te.w[i])}\n• Resultado operativo: ${f(ro.w[i])}\n• Saldo al cierre: ${f(sf.w[i])}`}
+ if(/caja|saldo|liquidez/.test(q))return `La caja arrancó septiembre en ${f(si.t)} y cerró en ${f(sf.t)} (${fm(sf.t-si.t)}).\nEl punto más alto fue la semana 38 (${f(sf.w[2])}). ${neg} de 5 semanas tuvieron resultado operativo negativo y la caja se sostuvo con ${fm(R('Préstamos recibidos').t)} de préstamos.`;
+ if(/deuda|refinor|ssr|proveedor/.test(q))return `Deuda con proveedores de combustible al 30/09:\n• Refinor: ${f(DEUDA.Refinor)}\n• SSR: ${f(DEUDA.SSR)}\nEn septiembre se pagó ${fm(-comb.t+ECON['Compra combustible'])} más de lo comprado, así que la deuda bajó.`;
+ if(/combustible|nafta|gasoil/.test(q))return `Se pagaron ${f(-comb.t)} de combustible: el ${pc(-comb.t/ti.t)} de lo cobrado. La semana con más compras fue la 39 (${f(-comb.w[3])}).`;
+ if(/venta|ingreso|cobr|tarjeta|payway|efectivo|qr/.test(q))return 'Cobros de septiembre por medio de pago:\n'+ingRows.filter(r=>r.t>0).map(r=>`• ${r.c}: ${fm(r.t)} (${pc(r.t/ti.t)})`).join('\n')+`\nTotal cobrado: ${f(ti.t)}. Vendido (devengado): ${f(INGECON)}.`;
+ if(/impuesto|iibb|sircreb|afip|arca|retenc/.test(q))return `En septiembre los impuestos y retenciones sumaron ${f(txm[8])} (${pc(txm[8]/ven[8])} de las ventas):\n`+TX.map(k=>`• ${k}: ${f(D.cat[k][8])}`).join('\n')+'\nSugerencia: revisar la alícuota de SIRCREB para liberar caja.';
+ if(/sueldo|salario|931|emplead/.test(q))return `Sueldos y cargas sociales pagados en septiembre: ${f(-R('Sueldos').t)} (${pc(-R('Sueldos').t/ti.t)} de los ingresos). Casi todo se pagó en la semana 36.`;
+ if(/rentab|ganancia|resultado|gane|gano|salud/.test(q))return `Resultado económico de septiembre: ${f(INGECON+tec)} (${pc((INGECON+tec)/INGECON)} sobre ventas).\nResultado financiero (caja operativa): ${f(ro.t)}.\nÍndice de salud financiera: ${score}/10.`;
+ if(/proyecc|cierre|diciembre|ano|futuro/.test(q))return `Con el presupuesto de octubre a diciembre, el año cerraría con un resultado de ${fm(s12(I)-s12(E))}. Diciembre es el mes más exigente: egresos proyectados por ${fm(E[11])}.`;
+ if(/socio|retiro|prestamo/.test(q))return 'Movimientos financieros de septiembre:\n'+finRows.filter(r=>r.t).map(r=>`• ${r.c}: ${f(r.t)}`).join('\n');
+ return 'Puedo responderte sobre caja, ventas por medio de pago, combustible, deuda con Refinor y SSR, impuestos, sueldos, rentabilidad, proyección del año o cualquier semana (por ejemplo, "semana 38").'}
+async function ask(q){if(!q.trim())return;openChat();add(q,'u');document.getElementById('q').value='';
+ try{const r=await fetch(API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK},body:JSON.stringify({q})});if(r.ok){const j=await r.json();if(j.a){add(j.a,'a');return}}}catch(e){}
+ add(local(q),'a')}
+send.onclick=()=>ask(q.value);q.onkeydown=e=>{if(e.key==='Enter')ask(e.target.value)};q.onfocus=openChat;
+['¿Cómo cerró la caja?','¿Cuánto le debo a Refinor?','¿Cuánto pagué de impuestos?','¿Cómo me fue en la semana 36?','¿Cómo cierra el año?'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>ask(s);sug.appendChild(b)});
+add('¡Hola! Soy el asistente de CPN². Tengo cargados todos los movimientos de septiembre. ¿Qué querés saber?','a');
+fetch(API+'/api/status').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ia)iaMode.textContent='IA conectada'}).catch(()=>{});
+
+</script>
+<script>
+const API='https://api.elportaldecafayate.com.ar';
+const TOK=sessionStorage.getItem('cpn2_token');
+const salir=()=>{sessionStorage.removeItem('cpn2_token');location.replace('./');};
+(async()=>{
+  if(!TOK) return salir();
+  const H={Authorization:'Bearer '+TOK};
+  let r=await fetch(API+'/api/me',{headers:H}).catch(()=>null);
+  if(!r) {document.getElementById('cargando').textContent='No se pudo conectar con el servidor. Probá de nuevo en un momento.';return;}
+  if(r.status===401||r.status===403) return salir();
+  const u=(await r.json()).usuario;
+  const ini=u.nombre.split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  document.getElementById('uAv').textContent=ini; document.getElementById('uAv').title=u.nombre;
+  document.getElementById('uNom').textContent=u.nombre; document.getElementById('uRol').textContent=u.rol_nombre;
+  document.getElementById('btnSalir').onclick=async()=>{try{await fetch(API+'/api/auth/logout',{method:'POST',headers:H});}catch(e){} salir();};
+  if(!u.puede_ver_reportes){
+    document.getElementById('cargando').innerHTML='<div style="text-align:center;max-width:380px"><b style="color:#111322;font-size:16px">Hola, '+u.nombre.split(' ')[0]+'</b><br><br>Tu usuario es de <b>'+u.rol_nombre+'</b>. El módulo de carga de datos está en preparación.<br><br><a href="#" onclick="salir();return false" style="color:#5b4ee6">Cerrar sesión</a></div>';
+    return;
+  }
+  r=await fetch(API+'/api/data',{headers:H});
+  if(!r.ok) return salir();
+  window.__D=await r.json();
+  const sc=document.createElement('script'); sc.textContent=document.getElementById('mainjs').textContent; document.body.appendChild(sc);
+  document.getElementById('cargando').remove();
+})();
+</script></body></html>
