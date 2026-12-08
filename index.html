@@ -3,6 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingresar · El Portal de Cafayate</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f4f5f7;--pn:#fff;--bd:#e8e9ee;--tx:#111322;--mu:#7a7f8c;--ac:#5b4ee6;--ac2:#3b82f6;--up:#16a34a;--dn:#e5484d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 Inter,system-ui,sans-serif}
+.wrap{min-height:100vh;display:grid;place-items:center;padding:16px}
+.main{background:var(--pn);border:1px solid var(--bd);border-radius:16px;padding:32px 34px;width:100%;max-width:430px;box-shadow:0 10px 30px rgba(17,19,34,.06)}
+.box{width:100%;max-width:360px}
+h1{font-size:20px;margin:0 0 4px;font-weight:600}
+.sub{color:var(--mu);margin:0 0 22px}
+label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px;color:#3a3f4b}
+.fld{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.fld:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px #ece9ff}
+.fld svg{width:16px;height:16px;color:var(--mu);flex-shrink:0}
+.fld input{flex:1;border:0;outline:0;font:inherit;font-size:14px;padding:11px 0;background:transparent;font-variant-numeric:tabular-nums}
+.eye{border:0;background:none;cursor:pointer;color:var(--mu);padding:4px;display:grid;place-items:center}
+.btn{width:100%;margin-top:20px;border:1px solid var(--ac);background:var(--ac);color:#fff;border-radius:10px;padding:11px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.6;cursor:wait}
+.lnk{background:none;border:0;color:var(--ac);font:inherit;font-size:12.5px;cursor:pointer;padding:0}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.msg{display:none;margin-top:14px;padding:9px 12px;border-radius:9px;font-size:12.5px}
+.msg.err{display:block;background:#fdecec;color:var(--dn)}
+.msg.ok{display:block;background:#e9f9ef;color:var(--up)}
+.msg.inf{display:block;background:#f1f0ff;color:var(--ac)}
+.rules{margin:10px 0 0;padding:0;list-style:none;color:var(--mu);font-size:12px}
+.rules li{display:flex;gap:6px;align-items:center;margin:3px 0}
+.rules li::before{content:"○";font-size:11px}
+.rules li.ok{color:var(--up)}.rules li.ok::before{content:"●"}
+.view{display:none}.view.on{display:block}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border:1px solid var(--bd);border-radius:999px;background:#f1f0ff;margin-bottom:26px}
+.badge .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--ac),#38bdf8);color:#fff;display:grid;place-items:center;font-weight:700;font-size:11px}
+.badge b{display:block;font-size:13px}.badge small{display:block;color:var(--mu);font-size:11px}
+.sup{margin-top:26px;padding-top:18px;border-top:1px solid var(--bd)}
+.sup-t{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.sup-r{display:flex;align-items:center;gap:10px}.sup-r img{height:26px}
+.sup-r b{display:block;font-size:12.5px}.sup-r small{display:block;color:var(--mu);font-size:11px}
+.sup-l{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:9px;background:#e9f9ef;color:#15803d;font-weight:600;text-decoration:none;font-size:12.5px}
+.wa svg{width:16px;height:16px}.wa:hover{background:#dcf5e5}
+.ml{color:var(--mu);font-size:11.5px;text-align:center;text-decoration:none}.ml:hover{color:var(--ac)}
+@media (max-width:480px){.main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+ <main class="main">
+  <div class="box">
+   <div class="badge"><div class="av">PC</div><div><b>El Portal de Cafayate</b><small>Estación · Refishop</small></div></div>
+
+   <!-- 1. Ingreso -->
+   <form class="view on" id="v-login" autocomplete="on">
+    <h1>Ingresar</h1>
+    <p class="sub">Usá tu DNI y tu contraseña.</p>
+    <label for="dni">DNI</label>
+    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/></svg>
+     <input id="dni" name="username" inputmode="numeric" pattern="[0-9]{7,8}" maxlength="8" placeholder="Sin puntos" required autocomplete="username"></div>
+    <label for="pass">Contraseña</label>
+    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+     <input id="pass" name="password" type="password" required autocomplete="current-password">
+     <button type="button" class="eye" data-eye="pass" aria-label="Mostrar contraseña">👁</button></div>
+    <button class="btn" id="b-login">Ingresar</button>
+    <div class="row"><span></span><button type="button" class="lnk" data-go="v-olvido">¿Olvidaste tu contraseña?</button></div>
+    <div class="msg" id="m-login"></div>
+   </form>
+
+   <!-- 2. Cambio obligatorio -->
+   <form class="view" id="v-cambio" autocomplete="off">
+    <h1>Elegí tu contraseña</h1>
+    <p class="sub">Es tu primer ingreso (o te blanquearon la clave). Por seguridad, cambiala ahora.</p>
+    <label for="nueva">Nueva contraseña</label>
+    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+     <input id="nueva" type="password" required autocomplete="new-password">
+     <button type="button" class="eye" data-eye="nueva" aria-label="Mostrar contraseña">👁</button></div>
+    <label for="nueva2">Repetila</label>
+    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+     <input id="nueva2" type="password" required autocomplete="new-password"></div>
+    <ul class="rules" id="r-cambio">
+     <li data-r="len">Al menos 8 caracteres</li><li data-r="mix">Letras y números</li>
+     <li data-r="dni">Distinta a tu DNI</li><li data-r="eq">Las dos coinciden</li></ul>
+    <button class="btn" id="b-cambio">Guardar y entrar</button>
+    <div class="msg" id="m-cambio"></div>
+   </form>
+
+   <!-- 3. Olvidé mi contraseña -->
+   <form class="view" id="v-olvido" autocomplete="off">
+    <h1>Recuperar acceso</h1>
+    <p class="sub">Te mandamos un código de 6 dígitos al mail registrado.</p>
+    <label for="dni2">DNI</label>
+    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/></svg>
+     <input id="dni2" inputmode="numeric" pattern="[0-9]{7,8}" maxlength="8" required></div>
+    <button class="btn" id="b-olvido">Enviar código</button>
+    <div class="row"><button type="button" class="lnk" data-go="v-login">← Volver a ingresar</button></div>
+    <div class="msg" id="m-olvido"></div>
+   </form>
+
+   <!-- 4. Código + nueva contraseña -->
+   <form class="view" id="v-codigo" autocomplete="off">
+    <h1>Ingresá el código</h1>
+    <p class="sub">Revisá tu correo (y la carpeta de spam). El código vence en 15 minutos.</p>
+    <label for="codigo">Código</label>
+    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+     <input id="codigo" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="one-time-code"></div>
+    <label for="nueva3">Nueva contraseña</label>
+    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+     <input id="nueva3" type="password" required autocomplete="new-password">
+     <button type="button" class="eye" data-eye="nueva3" aria-label="Mostrar contraseña">👁</button></div>
+    <button class="btn" id="b-codigo">Cambiar contraseña</button>
+    <div class="row"><button type="button" class="lnk" data-go="v-login">← Volver a ingresar</button></div>
+    <div class="msg" id="m-codigo"></div>
+   </form>
+
+   <div class="sup">
+    <div class="sup-t">Soporte y asistencia</div>
+    <div class="sup-r"><img src="data:image/webp;base64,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" alt="CPN² Estudio Contable"><div><b>Chaile Pablo Nahuel</b><small>CPN² Estudio Contable</small></div></div>
+    <div class="sup-l">
+     <a class="wa" href="https://wa.me/543838473620?text=Hola%2C%20necesito%20ayuda%20con%20el%20portal%20de%20El%20Portal%20de%20Cafayate" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg>WhatsApp +54 3838 473620</a>
+     <a class="ml" href="mailto:admin@cpn2estudiocontable.com.ar">admin@cpn2estudiocontable.com.ar</a>
+    </div>
+   </div>
+  </div>
+ </main>
+</div>
+
+<script>
+// URL de la API (Worker). En local: http://localhost:8787
+const API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  ? 'http://localhost:8787' : 'https://api.elportaldecafayate.com.ar';
+const PANEL = 'panel.html';  // tablero (se agrega cuando esté la API)
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem('cpn2_token');
+let actual = '';   // contraseña usada al entrar, para el cambio obligatorio
+let dniActual = '';
+
+function ver(id){ document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
+  document.querySelectorAll('.msg').forEach(m => { m.className = 'msg'; m.textContent = ''; }); }
+function msg(id, t, tipo='err'){ const m = $(id); m.className = 'msg ' + tipo; m.textContent = t; }
+async function api(ruta, cuerpo){
+  const r = await fetch(API + ruta, { method:'POST', headers:{ 'Content-Type':'application/json',
+    ...(token ? { Authorization:'Bearer ' + token } : {}) }, body: JSON.stringify(cuerpo) });
+  return r.json().catch(() => ({ ok:false, error:'No se pudo conectar con el servidor' }));
+}
+function bloquear(b, s){ $(b).disabled = s; }
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => ver(b.dataset.go));
+document.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => {
+  const i = $(b.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; });
+
+// reglas en vivo
+function reglas(){ const p = $('nueva').value, q = $('nueva2').value;
+  const ok = { len:p.length >= 8, mix:/[A-Za-z]/.test(p) && /[0-9]/.test(p), dni:p && p !== dniActual, eq:p && p === q };
+  document.querySelectorAll('#r-cambio li').forEach(li => li.classList.toggle('ok', ok[li.dataset.r]));
+  return Object.values(ok).every(Boolean); }
+$('nueva').oninput = $('nueva2').oninput = reglas;
+
+$('v-login').onsubmit = async e => { e.preventDefault(); bloquear('b-login', true);
+  dniActual = $('dni').value.trim(); actual = $('pass').value;
+  try { const r = await api('/api/auth/login', { dni: dniActual, password: actual });
+    if (!r.ok) return msg('m-login', r.error || 'No se pudo ingresar');
+    token = r.token; sessionStorage.setItem('cpn2_token', token);
+    if (r.debe_cambiar_pass) return ver('v-cambio');
+    location.href = PANEL;
+  } finally { bloquear('b-login', false); } };
+
+$('v-cambio').onsubmit = async e => { e.preventDefault();
+  if (!reglas()) return msg('m-cambio', 'Revisá los requisitos de la contraseña');
+  bloquear('b-cambio', true);
+  try { const r = await api('/api/auth/cambiar-pass', { actual, nueva: $('nueva').value });
+    if (!r.ok) return msg('m-cambio', r.error);
+    actual = ''; msg('m-cambio', 'Listo, contraseña actualizada', 'ok');
+    setTimeout(() => location.href = PANEL, 700);
+  } finally { bloquear('b-cambio', false); } };
+
+$('v-olvido').onsubmit = async e => { e.preventDefault(); bloquear('b-olvido', true);
+  try { await api('/api/auth/recuperar', { dni: $('dni2').value.trim() });
+    // siempre la misma respuesta, exista o no el DNI
+    ver('v-codigo'); msg('m-codigo', 'Si el DNI está registrado, te enviamos un código por mail.', 'inf');
+  } finally { bloquear('b-olvido', false); } };
+
+$('v-codigo').onsubmit = async e => { e.preventDefault(); bloquear('b-codigo', true);
+  try { const r = await api('/api/auth/recuperar/confirmar',
+      { dni: $('dni2').value.trim(), codigo: $('codigo').value.trim(), nueva: $('nueva3').value });
+    if (!r.ok) return msg('m-codigo', r.error);
+    ver('v-login'); $('dni').value = $('dni2').value; msg('m-login', 'Contraseña actualizada. Ya podés ingresar.', 'ok');
+  } finally { bloquear('b-codigo', false); } };
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ingresar · CPN² · El Portal de Cafayate</title>
 <meta name="robots" content="noindex">
 <style>
