@@ -482,7 +482,10 @@ tCtrl.innerHTML='<tr><th>Validación</th><th>Dato A</th><th>Dato B</th><th>Resul
 const msgs=document.getElementById('msgs');
 function openChat(){chat.classList.add('on')}
 chClose.onclick=()=>chat.classList.remove('on');
-function add(t,w){const d=document.createElement('div');d.className='m '+w;d.textContent=t;msgs.appendChild(d);chat.scrollTop=1e9}
+const HIST=[];let pensando=false;
+const escH=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mdl=t=>escH(t).replace(/^#{1,4}\s+(.*)$/gm,'<b>$1</b>').replace(/^\s*[-*]\s+/gm,'• ').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function add(t,w){const d=document.createElement('div');d.className='m '+w;if(w==='a')d.innerHTML=mdl(t);else d.textContent=t;msgs.appendChild(d);chat.scrollTop=1e9;return d}
 function local(q){q=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const wk=q.match(/semana\s*(3[6-9]|40)/);
  if(wk){const i=+wk[1]-36;return `Semana ${wk[1]}:\n• Ingresos: ${f(ti.w[i])}\n• Egresos: ${f(te.w[i])}\n• Resultado operativo: ${f(ro.w[i])}\n• Saldo al cierre: ${f(sf.w[i])}`}
  if(/caja|saldo|liquidez/.test(q))return `La caja arrancó septiembre en ${f(si.t)} y cerró en ${f(sf.t)} (${fm(sf.t-si.t)}).\nEl punto más alto fue la semana 38 (${f(sf.w[2])}). ${neg} de 5 semanas tuvieron resultado operativo negativo y la caja se sostuvo con ${fm(R('Préstamos recibidos').t)} de préstamos.`;
@@ -495,13 +498,22 @@ function local(q){q=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,
  if(/proyecc|cierre|diciembre|ano|futuro/.test(q))return `Con el presupuesto de octubre a diciembre, el año cerraría con un resultado de ${fm(s12(I)-s12(E))}. Diciembre es el mes más exigente: egresos proyectados por ${fm(E[11])}.`;
  if(/socio|retiro|prestamo/.test(q))return 'Movimientos financieros de septiembre:\n'+finRows.filter(r=>r.t).map(r=>`• ${r.c}: ${f(r.t)}`).join('\n');
  return 'Puedo responderte sobre caja, ventas por medio de pago, combustible, deuda con Refinor y SSR, impuestos, sueldos, rentabilidad, proyección del año o cualquier semana (por ejemplo, "semana 38").'}
-async function ask(q){if(!q.trim())return;openChat();add(q,'u');document.getElementById('q').value='';
- try{const r=await fetch(API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK},body:JSON.stringify({q})});if(r.ok){const j=await r.json();if(j.a){add(j.a,'a');return}}}catch(e){}
- add(local(q),'a')}
+async function ask(q){q=String(q||'').trim();if(!q||pensando)return;openChat();add(q,'u');document.getElementById('q').value='';sug.style.display='none';
+ pensando=true;const esp=add('','a');esp.innerHTML='<span class="mu">CPN² IA está pensando…</span>';
+ const vista=(location.hash.slice(1)||'resumen');
+ const panel={deuda_proveedores_combustible_al_30_09:DEUDA,egresos_devengados_criterio_economico:ECON,ventas_devengadas_criterio_economico:INGECON,semanas_con_resultado_negativo:neg};
+ try{const r=await fetch(API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK},body:JSON.stringify({q,historial:HIST.slice(-12),vista,panel})});
+  const j=await r.json().catch(()=>({}));esp.remove();
+  if(r.ok&&j.a){const t=j.a+(j.truncada?'\n\n(Se cortó por largo: pedime que siga o que resuma.)':'');add(t,'a');HIST.push({rol:'usuario',texto:q},{rol:'asistente',texto:t});return}
+  if(r.status===401)return add('Tu sesión venció. Volvé a ingresar para seguir charlando.','a');
+  if(j.error&&r.status!==404&&r.status<500)return add(j.error,'a');
+ }catch(e){esp.remove()}finally{pensando=false}
+ add(local(q)+'\n\n(Respuesta rápida sin IA: el asistente no está disponible en este momento.)','a')}
 send.onclick=()=>ask(q.value);q.onkeydown=e=>{if(e.key==='Enter')ask(e.target.value)};q.onfocus=openChat;
-['¿Cómo cerró la caja?','¿Cuánto le debo a Refinor?','¿Cuánto pagué de impuestos?','¿Cómo me fue en la semana 36?','¿Cómo cierra el año?'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>ask(s);sug.appendChild(b)});
-add('¡Hola! Soy el asistente de CPN². Tengo cargados todos los movimientos de septiembre. ¿Qué querés saber?','a');
-fetch(API+'/api/status').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ia)iaMode.textContent='IA conectada'}).catch(()=>{});
+['Hacé un análisis financiero del mes','Explicame lo que estoy viendo','¿Cómo cerró la caja?','¿Qué alertas ves?','¿Cómo venimos contra el presupuesto?','¿Cómo cierra el año?'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>ask(s);sug.appendChild(b)});
+{const n=((window.__U&&window.__U.nombre)||'').trim().split(/\s+/)[0];
+ add(`¡Hola${n?', '+n:''}! 👋 Soy CPN² IA, tu asistente financiero. Ya tengo a mano los números de septiembre: te explico cualquier panel, te armo un análisis completo o vemos juntos lo que te preocupe. ¿Por dónde arrancamos?`,'a')}
+fetch(API+'/api/status').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ia)iaMode.textContent='IA conectada · Claude Haiku'}).catch(()=>{});
 
 </script>
 <script src="usuarios.js"></script>
@@ -517,7 +529,7 @@ const salir=()=>{sessionStorage.removeItem('cpn2_token');location.replace('./');
   let r=await fetch(API+'/api/me',{headers:H}).catch(()=>null);
   if(!r) {document.getElementById('cargando').textContent='No se pudo conectar con el servidor. Probá de nuevo en un momento.';return;}
   if(r.status===401||r.status===403) return salir();
-  const u=(await r.json()).usuario;
+  const u=(await r.json()).usuario; window.__U={nombre:u.nombre};
   const ini=u.nombre.split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
   document.getElementById('uAv').textContent=ini; document.getElementById('uAv').title=u.nombre;
   document.getElementById('uNom').textContent=u.nombre; document.getElementById('uRol').textContent=u.rol_nombre;
