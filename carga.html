@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Portal Cafayate"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" type="image/png" href="icono-192.png">
+<meta name="robots" content="noindex">
+<title>Carga de datos · El Portal de Cafayate</title>
+<style>
+:root{--bg:#f4f5f7;--pn:#fff;--bd:#e8e9ee;--tx:#111322;--mu:#7a7f8c;--ac:#5b4ee6;--up:#16a34a;--dn:#e5484d;--wn:#b45309;--mono:ui-monospace,'JetBrains Mono',Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh;gap:10px;padding:10px}
+aside{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;position:sticky;top:10px;height:calc(100vh - 20px)}
+.brand{padding:2px 8px 12px;font-weight:700;font-size:15px}.brand small{display:block;font-weight:400;color:var(--mu);font-size:11px}
+.grp{font-size:11px;color:var(--mu);padding:12px 8px 4px}
+.nv{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;color:#3a3f4b;cursor:pointer}
+.nv:hover{background:#f4f5f7}.nv.on{background:#f1f0ff;color:var(--ac);font-weight:600}
+.nv svg{width:16px;height:16px;flex-shrink:0}.nv .bdg{margin-left:auto;background:var(--dn);color:#fff;border-radius:9px;font-size:10px;padding:0 6px;font-weight:700}
+.main{display:flex;flex-direction:column;gap:10px;min-width:0;padding-bottom:40px}
+.topbar{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.topbar h1{font-size:15px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar h1 small{display:block;font-weight:400;color:var(--mu);font-size:11px}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--ac),#38bdf8);color:#fff;display:grid;place-items:center;font-weight:700;font-size:11px;flex-shrink:0}
+.sw{display:inline-flex;background:#f1f2f5;border-radius:9px;padding:2px}
+.sw button{border:0;background:none;padding:5px 10px;border-radius:7px;font-size:12px;color:var(--mu);cursor:pointer;white-space:nowrap}
+.sw button.on{background:#fff;color:var(--ac);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.out{border:1px solid var(--bd);background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;color:#3a3f4b}
+.page{display:none;flex-direction:column;gap:10px}.page.on{display:flex}
+.pn{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;min-width:0}
+.ph{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:10px;flex-wrap:wrap}.ph .r{margin-left:auto;font-weight:400}
+.mu{color:var(--mu)}.mono{font-family:var(--mono);font-size:11px;color:var(--mu)}
+.row{display:grid;gap:10px}.row>*,.fgrid>*{min-width:0}.c2{grid-template-columns:1fr 1fr}.c4{grid-template-columns:repeat(4,1fr)}.c32{grid-template-columns:3fr 2fr}
+.chip{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:5px;font-weight:600;white-space:nowrap}
+.chip.up{background:#e9f9ef;color:var(--up)}.chip.dn{background:#fdecec;color:var(--dn)}.chip.nt{background:#f1f0ff;color:var(--ac)}.chip.wn{background:#fff6e5;color:var(--wn)}.chip.gr{background:#f1f2f5;color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--bd);background:#fff;border-radius:9px;padding:8px 12px;font-size:13px;cursor:pointer;color:#3a3f4b}
+.btn.g{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}.btn.ok{background:var(--up);border-color:var(--up);color:#fff}.btn.r{color:var(--dn)}
+.btn.sm{padding:5px 9px;font-size:12px}.btn:disabled{opacity:.5;cursor:default}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mu);min-width:0}
+label.f input,label.f select,label.f textarea,.inp{border:1px solid var(--bd);border-radius:10px;padding:10px 11px;font-size:14px;background:#fff;color:var(--tx);width:100%;min-width:0}
+label.f textarea{resize:vertical;min-height:62px}
+input:focus,select:focus,textarea:focus{outline:2px solid #c9c4fa;border-color:var(--ac)}
+.req::after{content:' *';color:var(--dn)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#f1f2f5;border-radius:11px;padding:3px}
+.seg button{border:0;background:none;padding:9px 4px;border-radius:9px;font-size:13px;color:var(--mu);cursor:pointer}
+.seg button.on{background:#fff;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg button.on[data-t=ingreso]{color:var(--up)}.seg button.on[data-t=egreso]{color:var(--dn)}.seg button.on[data-t=interno]{color:var(--ac)}
+.cajas{display:flex;gap:6px;flex-wrap:wrap}
+.cajas button{border:1px solid var(--bd);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+.cajas button.on{border-color:var(--ac);background:#f1f0ff;color:var(--ac);font-weight:600}
+.conc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:300px;overflow:auto;padding:2px}
+.conc button{border:1px solid var(--bd);background:#fff;border-radius:10px;padding:9px 10px;text-align:left;cursor:pointer;font-size:12.5px;line-height:1.25;min-height:48px}
+.conc button small{display:block;color:var(--mu);font-size:10.5px;margin-top:2px}
+.conc button.on{border-color:var(--ac);background:#f1f0ff;color:var(--ac);font-weight:600}
+.conc .sep{grid-column:1/-1;font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--mu);padding:6px 2px 0}
+.importe{font-size:26px!important;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;padding:12px!important}
+.ayuda{background:#f6f6f9;border-radius:10px;padding:9px 11px;font-size:12.5px;color:#3a3f4b;display:none}
+.ayuda.on{display:block}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+.hide{display:none!important}
+.lst{display:flex;flex-direction:column}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:11px 0;border-bottom:1px solid #f1f2f5;align-items:start}
+.it:last-child{border:0}
+.it .t b{font-size:13.5px}.it .t small{display:block;color:var(--mu);font-size:11.5px}
+.it .r{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it .chip{white-space:normal}.it .t{overflow-wrap:anywhere}
+.it .nota{grid-column:1/-1;font-size:12px;background:#fff6e5;color:#7c4a03;border-radius:8px;padding:6px 9px}
+.it .acc{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.it.anul{opacity:.5}.it.anul .r{text-decoration:line-through}
+.ing{color:var(--up)}.egr{color:var(--dn)}.int{color:var(--ac)}
+.kpi b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.kpi small{color:var(--mu);font-size:11.5px}
+.flt{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.flt .inp{width:auto;padding:7px 9px;font-size:13px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--tx);cursor:pointer}
+.chk input{width:18px;height:18px;margin:0;accent-color:var(--ac);flex-shrink:0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-family:var(--mono);font-weight:500;font-size:10.5px;text-transform:uppercase;color:var(--mu);padding:7px 8px;border-bottom:1px solid var(--bd);background:#fff}
+td{padding:7px 8px;border-bottom:1px solid #f1f2f5}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow:auto}
+.grid-dias{border-collapse:separate;border-spacing:2px;font-size:11px}
+.grid-dias th,.grid-dias td{padding:0;border:0;text-align:center}
+.grid-dias td.nm{text-align:left;padding-right:8px;white-space:nowrap;font-size:12px;position:sticky;left:0;background:#fff}
+.grid-dias td i{display:block;width:20px;height:20px;border-radius:5px;background:#f1f2f5}
+.grid-dias td i.ok{background:#86d9a5}.grid-dias td i.no{background:#f7b4b6}.grid-dias td i.hoy{outline:2px solid var(--ac)}
+.bar{height:6px;border-radius:3px;background:#f1f2f5;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ac)}
+.bar i.dn{background:var(--dn)}.bar i.up{background:var(--up)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(150%);background:#111322;color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;z-index:90;transition:transform .25s;max-width:calc(100vw - 30px);box-shadow:0 8px 30px rgba(17,19,34,.25);pointer-events:none;visibility:hidden}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}.toast.er{background:var(--dn)}
+.sheetbg{display:none;position:fixed;inset:0;background:rgba(17,19,34,.35);z-index:60}.sheetbg.on{display:block}
+.sheet{display:none;position:fixed;z-index:61;background:#fff;overflow:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 30px));max-height:88vh;border-radius:16px;padding:16px}
+.sheet.on{display:block}
+.sheet h3{margin:0 0 12px;font-size:16px;display:flex;align-items:center}.sheet h3 button{margin-left:auto;border:0;background:none;font-size:18px;cursor:pointer;color:var(--mu)}
+.tabbar,.sheet .grab{display:none}
+.vacio{color:var(--mu);text-align:center;padding:22px 10px;font-size:13px}
+.pill{display:inline-flex;gap:4px}.pill button{border:1px solid var(--bd);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer}
+.pill button.on{background:#111322;color:#fff;border-color:#111322}
+.hint{font-size:11.5px;color:var(--mu)}
+.okmark{color:var(--up);font-weight:700}
+.listahoy{display:flex;flex-wrap:wrap;gap:6px}
+.listahoy span{font-size:12px;border-radius:999px;padding:4px 10px;background:#fdecec;color:var(--dn)}
+.listahoy span.ok{background:#e9f9ef;color:var(--up)}
+@media (max-width:760px){
+ html,body{font-size:14px;-webkit-tap-highlight-color:transparent}
+ .app{display:block;padding:0}aside{display:none}
+ .main{padding:0 10px calc(84px + env(safe-area-inset-bottom))}
+ .topbar{position:sticky;top:0;z-index:30;margin:0 -10px;border-radius:0;border-width:0 0 1px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .topbar .av{display:none}
+ .pn{padding:14px;border-radius:16px}
+ .c2,.c32{grid-template-columns:minmax(0,1fr)}.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fgrid{grid-template-columns:minmax(0,1fr)}
+ input[type=date],input[type=month]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}
+ label.f input,label.f select,label.f textarea,.inp,.flt .inp{font-size:16px}
+ .conc{grid-template-columns:1fr 1fr;max-height:none}
+ .btn{padding:11px 14px}
+ .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--bd);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .tabbar button{flex:1;border:0;background:none;font-size:10.5px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer;position:relative}
+ .tabbar svg{width:22px;height:22px}.tabbar button.on{color:var(--ac);font-weight:600}
+ .tabbar .bdg{position:absolute;top:2px;left:calc(50% + 6px);background:var(--dn);color:#fff;border-radius:9px;font-size:9.5px;padding:0 5px;font-weight:700}
+ .sheet{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;border-radius:18px 18px 0 0;max-height:90vh;padding:8px 14px calc(16px + env(safe-area-inset-bottom))}
+ .sheet .grab{display:block;width:38px;height:4px;border-radius:2px;background:#d9dbe2;margin:2px auto 10px}
+ .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+ .sw button{padding:5px 8px}
+}
+</style></head><body>
+<div id="cargando" style="position:fixed;inset:0;background:#f4f5f7;display:grid;place-items:center;z-index:99;color:#7a7f8c">Cargando…</div>
+<div class="app">
+<aside>
+ <div class="brand">El Portal de Cafayate<small>Panel Operario · carga de datos</small></div>
+ <div class="nv on" data-p="cargar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Cargar</div>
+ <div class="nv" data-p="registro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Mis cargas</div>
+ <div class="nv" data-p="cumpl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>Pendientes del mes</div>
+ <div class="aud hide">
+  <div class="grp">Auditor</div>
+  <div class="nv" data-p="revision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Revisión<span class="bdg hide" id="bdgRev"></span></div>
+  <div class="nv" data-p="analisis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Análisis de costos</div>
+  <div class="nv" data-p="param"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Parámetros</div>
+  <div class="nv" data-p="usuarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg>Usuarios</div>
+ </div>
+</aside>
+
+<div class="main">
+ <div class="topbar">
+  <div class="av" id="uAv">··</div>
+  <h1><span id="tit">Cargar</span><small id="uNom"></small></h1>
+  <div class="sw hide" id="swPanel"><button data-panel="admin">Administración</button><button data-panel="operario" class="on">Operario</button></div>
+  <button class="out" id="btnSalir">Salir</button>
+ </div>
+
+ <!-- ===== CARGAR ===== -->
+ <section class="page on" id="p-cargar">
+  <div class="row c32">
+   <div class="pn">
+    <form id="fCarga" autocomplete="off">
+     <div class="seg" id="segTipo"><button type="button" data-t="ingreso">↗ Ingreso</button><button type="button" data-t="egreso" class="on">↘ Gasto / pago</button><button type="button" data-t="interno">⇄ Mov. de caja</button></div>
+     <div style="margin-top:12px"><div class="hint" style="margin-bottom:5px">Caja</div><div class="cajas" id="cajas"></div></div>
+     <div style="margin-top:12px">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span class="hint">Concepto</span><input class="inp" id="bConc" placeholder="Buscar…" style="margin-left:auto;max-width:180px;padding:6px 9px"></div>
+      <div class="conc" id="conc"></div>
+     </div>
+     <div class="ayuda" id="ayuda"></div>
+     <div class="fgrid" style="margin-top:12px">
+      <label class="f full"><span class="req">Importe</span><input class="importe" id="fImp" inputmode="decimal" placeholder="$ 0" required></label>
+      <label class="f"><span class="req">Fecha</span><input type="date" id="fFecha" required></label>
+      <label class="f"><span>Medio de pago</span><select id="fMedio"></select></label>
+      <label class="f hide" id="wTurno"><span class="req">Turno</span><select id="fTurno"></select></label>
+      <label class="f hide" id="wPeriodo"><span>Mes al que corresponde</span><input type="month" id="fPeriodo"></label>
+      <label class="f hide" id="wComp"><span class="req">N° de comprobante</span><input id="fComp" maxlength="60" placeholder="Factura, remito, boleta…"></label>
+      <label class="f full"><span id="lObs">Observación</span><textarea id="fObs" maxlength="500" placeholder="Opcional"></textarea></label>
+     </div>
+     <button class="btn g" type="submit" id="bGuardar" style="width:100%;margin-top:14px;padding:13px;font-size:15px">Guardar carga</button>
+     <div class="hint" id="hintFecha" style="margin-top:6px;text-align:center"></div>
+    </form>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="pn"><div class="ph">Lo diario de hoy <span class="r mono" id="hoyTxt"></span></div><div class="listahoy" id="listaHoy"></div><div class="hint" style="margin-top:8px">En verde lo que ya se cargó hoy.</div></div>
+    <div class="pn"><div class="ph">Próximos vencimientos</div><div class="lst" id="proxVenc"></div></div>
+    <div class="pn"><div class="ph">Últimas cargas <span class="r"><a href="#registro" class="mono" data-ir="registro">ver todo ›</a></span></div><div class="lst" id="ultimas"></div></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ===== MIS CARGAS / REGISTRO ===== -->
+ <section class="page" id="p-registro">
+  <div class="pn">
+   <div class="flt">
+    <div class="pill" id="pillReg"><button data-d="0" class="on">Hoy</button><button data-d="1">Ayer</button><button data-d="7">7 días</button><button data-d="30">30 días</button></div>
+    <input type="date" class="inp" id="rDesde"><input type="date" class="inp" id="rHasta">
+   </div>
+  </div>
+  <div class="row c4" id="regKpi"></div>
+  <div class="pn"><div class="ph">Detalle <span class="r chip nt" id="regN"></span></div><div class="lst" id="regLista"></div></div>
+ </section>
+
+ <!-- ===== PENDIENTES DEL MES ===== -->
+ <section class="page" id="p-cumpl">
+  <div class="pn"><div class="flt"><label class="f" style="flex-direction:row;align-items:center;gap:8px">Mes <input type="month" class="inp" id="cMes"></label><span class="hint" id="cTxt"></span></div></div>
+  <div class="pn"><div class="ph">Gastos y pagos del mes <span class="r hint">fijos, servicios, impuestos</span></div><div class="lst" id="cPer"></div></div>
+  <div class="pn"><div class="ph">Cargas diarias <span class="r hint">verde: cargado · rojo: falta</span></div><div class="scroll"><table class="grid-dias" id="cDia"></table></div></div>
+ </section>
+
+ <!-- ===== REVISIÓN (auditor) ===== -->
+ <section class="page" id="p-revision">
+  <div class="pn">
+   <div class="flt">
+    <label class="f">Estado<select class="inp" id="vEst"><option value="pendiente">Pendientes</option><option value="observado">Observadas</option><option value="aprobado">Aprobadas</option><option value="anulado">Anuladas</option><option value="">Todas</option></select></label>
+    <label class="f">Origen<select class="inp" id="vOri"><option value="carga">Cargadas en el portal</option><option value="">Todas (incluye importadas)</option></select></label>
+    <label class="f">Desde<input type="date" class="inp" id="vDesde"></label>
+    <label class="f">Hasta<input type="date" class="inp" id="vHasta"></label>
+    <label class="f">Caja<select class="inp" id="vCaja"></select></label>
+    <label class="f">Cargó<select class="inp" id="vUsr"></select></label>
+   </div>
+  </div>
+  <div class="pn"><div class="ph"><label class="chk"><input type="checkbox" id="vTodos"> Seleccionar todo</label><span class="chip nt" id="vN"></span><span class="r"><button class="btn ok sm" id="vAprobar" disabled>✓ Aprobar seleccionadas</button></span></div><div class="lst" id="vLista"></div></div>
+ </section>
+
+ <!-- ===== ANÁLISIS (auditor) ===== -->
+ <section class="page" id="p-analisis">
+  <div class="pn"><div class="flt"><label class="f" style="flex-direction:row;align-items:center;gap:8px">Mes <input type="month" class="inp" id="aMes"></label><span class="hint">Incluye lo cargado en el portal y lo importado de las planillas de caja. No incluye el extracto bancario.</span></div></div>
+  <div class="row c4" id="aKpi"></div>
+  <div class="row c2">
+   <div class="pn"><div class="ph">Estructura de costos <span class="r hint">fijo · variable · semivariable</span></div><div id="aComp"></div><div class="hint" id="aEq" style="margin-top:10px"></div></div>
+   <div class="pn"><div class="ph">Por naturaleza del gasto</div><div id="aNat"></div></div>
+  </div>
+  <div class="row c2">
+   <div class="pn"><div class="ph">Por centro de costo</div><div class="scroll"><table id="aCen"></table></div></div>
+   <div class="pn"><div class="ph">Quién cargó este mes</div><div class="lst" id="aUsr"></div></div>
+  </div>
+  <div class="pn"><div class="ph">Por concepto <span class="r hint">desvío contra el monto de referencia</span></div><div class="scroll"><table id="aCon"></table></div></div>
+ </section>
+
+ <!-- ===== PARÁMETROS (auditor) ===== -->
+ <section class="page" id="p-param">
+  <div class="pn">
+   <div class="ph">Conceptos <span class="r" style="display:flex;gap:6px;flex-wrap:wrap"><input class="inp" id="pBus" placeholder="Buscar…" style="width:150px;padding:6px 9px"><select class="inp" id="pFil" style="width:auto;padding:6px 9px"><option value="">Todos</option><option value="ingreso">Ingresos</option><option value="egreso">Egresos</option><option value="interno">Mov. de caja</option><option value="inactivo">Desactivados</option></select><button class="btn g sm" id="pNuevo">＋ Nuevo concepto</button></span></div>
+   <div class="hint" style="margin-bottom:8px">Tocá un concepto para cambiar sus parámetros: si es costo fijo o variable, cada cuánto se carga, el centro de costo, el vencimiento, el monto esperado, el tope de alerta y qué datos se le piden al operario.</div>
+   <div class="scroll"><table id="pTabla"></table></div>
+  </div>
+  <div class="row c2">
+   <div class="pn"><div class="ph">Reglas de carga</div>
+    <form id="fGen" class="fgrid">
+     <label class="f"><span>Días para atrás que puede cargar el operario</span><input type="number" min="0" max="365" name="dias_retroactivos"></label>
+     <label class="f"><span>Horas para anular su propia carga</span><input type="number" min="0" max="365" name="horas_edicion"></label>
+     <label class="f full"><span>¿Qué cargas revisa el auditor?</span><select name="revision"><option value="alertas">Solo las que tienen alertas (tope, duplicadas, atrasadas, fuera de referencia)</option><option value="todas">Todas: quedan pendientes hasta aprobarlas</option><option value="ninguna">Ninguna: se aprueban solas</option></select></label>
+     <label class="f"><span>Medios de pago (uno por renglón)</span><textarea name="medios_pago" rows="6"></textarea></label>
+     <label class="f"><span>Turnos (uno por renglón)</span><textarea name="turnos" rows="6"></textarea></label>
+     <button class="btn g full" type="submit">Guardar reglas</button>
+    </form>
+   </div>
+   <div class="pn"><div class="ph">Cajas y cuentas <span class="r"><button class="btn sm" id="fNueva">＋ Nueva</button></span></div><div class="lst" id="pFuentes"></div></div>
+  </div>
+ </section>
+
+ <!-- ===== USUARIOS (auditor) ===== -->
+ <section class="page" id="p-usuarios">
+  <div class="pn"><div class="ph">Usuarios del portal</div><div id="usrBox"></div></div>
+ </section>
+</div>
+</div>
+
+<nav class="tabbar" id="tabbar">
+ <button data-p="cargar" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Cargar</button>
+ <button data-p="registro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Mis cargas</button>
+ <button data-p="cumpl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>Pendientes</button>
+ <button data-p="revision" class="aud hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Revisión<span class="bdg hide" id="bdgRev2"></span></button>
+ <button data-mas class="aud hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Más</button>
+</nav>
+
+<div class="sheetbg" id="sheetbg"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="usuarios.js"></script>
+<script>
+const API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  ? 'http://localhost:8787' : 'https://api.elportaldecafayate.com.ar';
+const TOK = sessionStorage.getItem('cpn2_token');
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const f$ = n => (n < 0 ? '-' : '') + '$ ' + Math.abs(+n || 0).toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const fM = n => (n < 0 ? '-' : '') + '$ ' + (Math.abs(+n || 0) / 1e6).toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' M';
+const pc = n => isFinite(n) ? (n * 100).toLocaleString('es-AR', { maximumFractionDigits: 1 }) + '%' : '–';
+const dd = s => { if (!s) return ''; const [y, m, d] = String(s).slice(0, 10).split('-'); return `${d}/${m}`; };
+const hora = s => s ? new Date(s).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) : '';
+const isoMas = (iso, d) => { const x = new Date(iso + 'T12:00:00'); x.setDate(x.getDate() + d); return x.toISOString().slice(0, 10); };
+const salir = () => { sessionStorage.removeItem('cpn2_token'); location.replace('./'); };
+const ETQ = {
+  comportamiento: { fijo: 'Costo fijo', variable: 'Costo variable', semivariable: 'Semivariable', no_aplica: 'No aplica', sin_clasificar: 'Sin clasificar' },
+  naturaleza: { operativo: 'Operativo', administrativo: 'Administrativo', comercial: 'Comercial', financiero: 'Financiero', impositivo: 'Impositivo', inversion: 'Inversión', interno: 'Interno', sin_clasificar: 'Sin clasificar' },
+  frecuencia: { diaria: 'Diaria', semanal: 'Semanal', quincenal: 'Quincenal', mensual: 'Mensual', bimestral: 'Bimestral', anual: 'Anual', eventual: 'Cuando ocurre' },
+  tipo: { ingreso: 'Ingreso', egreso: 'Egreso', interno: 'Mov. de caja' },
+  estado: { pendiente: ['wn', 'Pendiente de revisión'], aprobado: ['up', 'Aprobada'], observado: ['dn', 'Observada'], anulado: ['gr', 'Anulada'] },
+};
+const CENTROS = ['Playa', 'Refishop', 'Administración', 'General'];
+
+async function api(ruta, datos, metodo) {
+  const o = { headers: { Authorization: 'Bearer ' + TOK } };
+  if (datos && metodo !== 'GET') { o.method = 'POST'; o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(datos); }
+  else if (datos) ruta += '?' + new URLSearchParams(Object.entries(datos).filter(([, v]) => v !== '' && v != null));
+  let r;
+  try { r = await fetch(API + ruta, o); } catch (e) { return { ok: false, error: 'Sin conexión. Revisá internet y probá de nuevo.' }; }
+  if (r.status === 401) { salir(); return {}; }
+  const j = await r.json().catch(() => ({ ok: false, error: 'Error del servidor' }));
+  if (r.status === 403 && (j.cambiar || j.verificar_mail)) { location.replace('./'); return {}; }
+  return j;
+}
+let tt;
+function toast(t, er) { const e = $('toast'); e.textContent = t; e.className = 'toast on' + (er ? ' er' : ''); clearTimeout(tt); tt = setTimeout(() => e.className = 'toast' + (er ? ' er' : ''), er ? 4500 : 3000); }
+function abrirSheet(html) { $('sheetIn').innerHTML = html; $('sheet').classList.add('on'); $('sheetbg').classList.add('on'); }
+function cerrarSheet() { $('sheet').classList.remove('on'); $('sheetbg').classList.remove('on'); }
+$('sheetbg').onclick = cerrarSheet;
+// importe en formato argentino: "1.500,50", "1500.5", "$ 12.000"
+function parseImporte(s) {
+  s = String(s || '').replace(/[$\s]/g, '');
+  if (!s) return NaN;
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if ((s.match(/\./g) || []).length > 1 || /\.\d{3}$/.test(s)) s = s.replace(/\./g, '');
+  return /^\d+(\.\d{1,2})?$/.test(s) ? +s : NaN;
+}
+
+let U, INI, TIPO = 'egreso', CONC = null, CAJA = +localStorage.getItem('cpn2_caja') || null, AUD = false, USRS = [];
+
+// ---------- navegación ----------
+const TIT = { cargar: 'Cargar', registro: 'Mis cargas', cumpl: 'Pendientes del mes', revision: 'Revisión de cargas', analisis: 'Análisis de costos', param: 'Parámetros', usuarios: 'Usuarios' };
+const SOLO_AUD = ['revision', 'analisis', 'param', 'usuarios'];
+const cargados = {};
+function ir(p) {
+  if (!TIT[p] || (SOLO_AUD.includes(p) && !AUD)) p = 'cargar';
+  document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
+  document.querySelectorAll('aside .nv[data-p]').forEach(n => n.classList.toggle('on', n.dataset.p === p));
+  document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.p === p || (b.hasAttribute('data-mas') && ['analisis', 'param', 'usuarios'].includes(p))));
+  $('tit').textContent = TIT[p]; history.replaceState(null, '', '#' + p); window.scrollTo(0, 0); cerrarSheet();
+  ({ registro: verRegistro, cumpl: verCumpl, revision: verRevision, analisis: verAnalisis, param: verParam, usuarios: verUsuarios, cargar: verLateral })[p]();
+}
+document.querySelectorAll('aside .nv[data-p]').forEach(n => n.onclick = () => ir(n.dataset.p));
+document.addEventListener('click', e => { const a = e.target.closest('[data-ir]'); if (a) { e.preventDefault(); ir(a.dataset.ir); } });
+$('tabbar').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.hasAttribute('data-mas')) {
+    abrirSheet(`<h3>Más opciones<button onclick="cerrarSheet()">✕</button></h3>` + ['analisis', 'param', 'usuarios'].map(p => `<div class="nv" data-ir="${p}" style="padding:13px 10px;font-size:15px">${TIT[p]}</div>`).join('') +
+      `<div class="nv" id="mAdm" style="padding:13px 10px;font-size:15px">↗ Ir al panel de Administración</div>`);
+    $('mAdm').onclick = () => cambiarPanel('admin');
+  } else ir(b.dataset.p);
+};
+function cambiarPanel(p) { localStorage.setItem('cpn2_panel', p); if (p === 'admin') location.href = 'panel.html'; }
+$('swPanel').onclick = e => { const b = e.target.closest('button[data-panel]'); if (b && b.dataset.panel === 'admin') cambiarPanel('admin'); };
+$('btnSalir').onclick = async () => { try { await fetch(API + '/api/auth/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + TOK } }); } catch (e) { } salir(); };
+
+// ---------- inicio ----------
+(async () => {
+  if (!TOK) return salir();
+  const r = await fetch(API + '/api/me', { headers: { Authorization: 'Bearer ' + TOK } }).catch(() => null);
+  if (!r) { $('cargando').textContent = 'No se pudo conectar con el servidor. Probá de nuevo en un momento.'; return; }
+  if (r.status === 401 || r.status === 403) return salir();
+  U = (await r.json()).usuario;
+  if (!U.puede_cargar) { location.replace('panel.html'); return; }
+  AUD = !!U.puede_ver_auditoria;
+  if (AUD) localStorage.setItem('cpn2_panel', 'operario');
+  $('uAv').textContent = U.nombre.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  $('uNom').textContent = U.nombre + ' · ' + U.rol_nombre;
+  if (AUD) { document.querySelectorAll('.aud').forEach(e => e.classList.remove('hide')); if (U.puede_ver_reportes) $('swPanel').classList.remove('hide'); }
+  await cargarInicio();
+  $('cargando').remove();
+  ir(location.hash.slice(1) || 'cargar');
+  if (AUD) contarPendientes();
+})();
+
+async function cargarInicio() {
+  INI = await api('/api/carga/inicio');
+  if (!INI.ok) { toast(INI.error || 'No se pudo cargar', true); return; }
+  const P = INI.parametros;
+  $('fMedio').innerHTML = (P.medios_pago || []).map(m => `<option>${esc(m)}</option>`).join('');
+  $('fTurno').innerHTML = '<option value="">Elegí…</option>' + (P.turnos || []).map(m => `<option>${esc(m)}</option>`).join('');
+  $('fFecha').max = INI.hoy;
+  if (!AUD) $('fFecha').min = isoMas(INI.hoy, -(+P.dias_retroactivos || 0));
+  if (!$('fFecha').value) $('fFecha').value = INI.hoy;
+  $('hintFecha').textContent = AUD ? 'Como auditor tus cargas quedan aprobadas.' : `Podés cargar hasta ${P.dias_retroactivos} días para atrás y anular lo tuyo durante ${P.horas_edicion} h.`;
+  $('hoyTxt').textContent = dd(INI.hoy);
+  if (!INI.fuentes.some(x => x.id === CAJA)) CAJA = INI.fuentes.length === 1 ? INI.fuentes[0].id : null;
+  dibujarCajas(); dibujarConceptos();
+}
+
+// ---------- formulario ----------
+function dibujarCajas() {
+  $('cajas').innerHTML = INI.fuentes.map(x => `<button type="button" data-id="${x.id}" class="${x.id === CAJA ? 'on' : ''}">${esc(x.nombre)}</button>`).join('') || '<span class="hint">No hay cajas habilitadas</span>';
+}
+$('cajas').onclick = e => { const b = e.target.closest('button'); if (!b) return; CAJA = +b.dataset.id; localStorage.setItem('cpn2_caja', CAJA); dibujarCajas(); };
+$('segTipo').onclick = e => { const b = e.target.closest('button'); if (!b) return; TIPO = b.dataset.t; CONC = null; $('segTipo').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); dibujarConceptos(); camposConcepto(); };
+$('bConc').oninput = dibujarConceptos;
+function dibujarConceptos() {
+  const q = $('bConc').value.trim().toLowerCase();
+  const L = INI.conceptos.filter(c => c.activo && c.tipo === TIPO && (!q || c.nombre.toLowerCase().includes(q)));
+  const grupos = [['Del día', L.filter(c => c.frecuencia === 'diaria')], ['Del mes y periódicos', L.filter(c => ['semanal', 'quincenal', 'mensual', 'bimestral', 'anual'].includes(c.frecuencia))], ['Cuando ocurren', L.filter(c => c.frecuencia === 'eventual')]];
+  $('conc').innerHTML = grupos.filter(g => g[1].length).map(([t, cs]) => `<div class="sep">${t}</div>` + cs.map(c =>
+    `<button type="button" data-id="${c.id}" class="${CONC && CONC.id === c.id ? 'on' : ''}">${esc(c.nombre)}<small>${ETQ.frecuencia[c.frecuencia]}${c.quien_carga === 'auditor' ? ' · auditor' : ''}</small></button>`).join('')).join('') || '<div class="vacio">No hay conceptos para mostrar</div>';
+}
+$('conc').onclick = e => { const b = e.target.closest('button'); if (!b) return; CONC = INI.conceptos.find(c => c.id === +b.dataset.id); dibujarConceptos(); camposConcepto(); if (CONC.fuente_id && INI.fuentes.some(x => x.id === CONC.fuente_id)) { CAJA = CONC.fuente_id; dibujarCajas(); } if (matchMedia('(max-width:760px)').matches) $('fImp').focus({ preventScroll: true }); };
+function camposConcepto() {
+  const c = CONC;
+  $('ayuda').classList.toggle('on', !!(c && (c.ayuda || c.monto_referencia || c.dia_vencimiento)));
+  if (c) $('ayuda').innerHTML = [c.ayuda ? esc(c.ayuda) : '', c.dia_vencimiento ? `Vence el día ${c.dia_vencimiento} de cada mes.` : '', c.monto_referencia ? `Monto habitual: ${f$(c.monto_referencia)}.` : ''].filter(Boolean).join(' ');
+  $('wComp').classList.toggle('hide', !(c && c.pide_comprobante));
+  $('wTurno').classList.toggle('hide', !(c && c.pide_turno));
+  const per = c && ['mensual', 'bimestral', 'anual', 'quincenal'].includes(c.frecuencia);
+  $('wPeriodo').classList.toggle('hide', !per);
+  if (per && !$('fPeriodo').value) $('fPeriodo').value = ($('fFecha').value || INI.hoy).slice(0, 7);
+  $('lObs').className = c && c.pide_observacion ? 'req' : '';
+  $('fObs').placeholder = c && c.pide_observacion ? 'Obligatoria para este concepto' : 'Opcional';
+}
+$('fImp').addEventListener('blur', () => { const v = parseImporte($('fImp').value); if (!isNaN(v)) $('fImp').value = v.toLocaleString('es-AR', { maximumFractionDigits: 2 }); });
+$('fCarga').onsubmit = async e => {
+  e.preventDefault();
+  if (!CAJA) return toast('Elegí la caja', true);
+  if (!CONC) return toast('Elegí el concepto', true);
+  const imp = parseImporte($('fImp').value);
+  if (!(imp > 0)) { $('fImp').focus(); return toast('Revisá el importe', true); }
+  const d = { concepto_id: CONC.id, fuente_id: CAJA, fecha: $('fFecha').value, importe: imp, medio_pago: $('fMedio').value,
+    turno: CONC.pide_turno ? $('fTurno').value : '', comprobante: $('fComp').value, observacion: $('fObs').value,
+    periodo: $('wPeriodo').classList.contains('hide') ? '' : $('fPeriodo').value };
+  const tipoTxt = CONC.tipo === 'ingreso' ? 'ingreso' : CONC.tipo === 'egreso' ? 'gasto' : 'movimiento';
+  if (imp >= 5e6 && !confirm(`¿Confirmás el ${tipoTxt} de ${f$(imp)} en ${CONC.nombre}?`)) return;
+  $('bGuardar').disabled = true;
+  const r = await api('/api/carga', d);
+  $('bGuardar').disabled = false;
+  if (!r.ok) return toast(r.error || 'No se pudo guardar', true);
+  toast(r.alertas && r.alertas.length ? `Guardado. Queda para revisión: ${r.alertas.map(a => a.msg).join(' · ')}` : `✓ Guardado: ${CONC.nombre} ${f$(imp)}`, false);
+  $('fImp').value = ''; $('fComp').value = ''; $('fObs').value = ''; $('fPeriodo').value = '';
+  camposConcepto(); verLateral(); if (AUD) contarPendientes();
+};
+
+// columna derecha de "Cargar": lo diario de hoy, vencimientos y últimas cargas
+async function verLateral() {
+  const [res, li] = await Promise.all([api('/api/carga/resumen', {}, 'GET'), api('/api/carga/lista', { desde: INI.hoy }, 'GET')]);
+  if (res.ok) {
+    const dia = +INI.hoy.slice(8, 10);
+    $('listaHoy').innerHTML = res.diarios.map(c => `<span class="${c.dias[dia] != null ? 'ok' : ''}">${c.dias[dia] != null ? '✓ ' : ''}${esc(c.nombre)}</span>`).join('') || '<span class="hint">Sin conceptos diarios</span>';
+    const pend = res.periodicos.filter(c => !c.cargas && c.vence).sort((a, b) => a.vence.localeCompare(b.vence)).slice(0, 6);
+    $('proxVenc').innerHTML = pend.map(c => { const dias = Math.round((new Date(c.vence) - new Date(INI.hoy)) / 864e5);
+      return `<div class="it"><div class="t"><b>${esc(c.nombre)}</b><small>${c.monto_referencia ? 'aprox. ' + f$(c.monto_referencia) : ''}</small></div><div>${dias < 0 ? `<span class="chip dn">Venció ${dd(c.vence)}</span>` : dias <= 5 ? `<span class="chip wn">Vence ${dd(c.vence)}</span>` : `<span class="chip gr">${dd(c.vence)}</span>`}</div></div>`; }).join('') || '<div class="vacio">Nada pendiente con vencimiento 🎉</div>';
+  }
+  if (li.ok) $('ultimas').innerHTML = li.movimientos.slice(0, 5).map(m => itemMov(m, false)).join('') || '<div class="vacio">Todavía no cargaste nada hoy</div>';
+}
+
+function itemMov(m, acciones, revisar) {
+  const cls = m.tipo === 'ingreso' ? 'ing' : m.tipo === 'interno' ? 'int' : 'egr';
+  const [ec, et] = ETQ.estado[m.estado] || ['gr', m.estado];
+  const al = (m.alertas || []).map(a => `<span class="chip wn">⚠ ${esc(a.msg)}</span>`).join(' ');
+  return `<div class="it ${m.estado === 'anulado' ? 'anul' : ''}" data-id="${m.id}">
+    <div class="t">${revisar ? `<label class="chk"><input type="checkbox" class="selrev" value="${m.id}" ${m.estado === 'anulado' ? 'disabled' : ''}> <b>${esc(m.imputacion || m.concepto)}</b></label>` : `<b>${esc(m.imputacion || m.concepto)}</b>`}
+      <small>${dd(m.fecha)}${m.origen === 'carga' ? ' · ' + hora(m.creado_en) : ' · importado'} · ${esc(m.fuente || '')}${m.medio_pago ? ' · ' + esc(m.medio_pago) : ''}${m.turno ? ' · ' + esc(m.turno) : ''}${m.comprobante ? ' · Comp. ' + esc(m.comprobante) : ''}${m.periodo && m.periodo !== String(m.fecha).slice(0, 7) ? ' · corresponde a ' + esc(m.periodo) : ''}${revisar && m.cargado_por_nombre ? ' · ' + esc(m.cargado_por_nombre) : ''}</small>
+      ${m.observacion ? `<small>“${esc(m.observacion)}”</small>` : ''}
+      <span class="chip ${ec}">${et}</span> ${al}</div>
+    <div class="r ${cls}">${f$(m.importe)}</div>
+    ${m.nota_revision ? `<div class="nota">${m.estado === 'anulado' ? 'Motivo' : 'Auditor'}: ${esc(m.nota_revision)}${m.revisado_por_nombre ? ' — ' + esc(m.revisado_por_nombre) : ''}</div>` : ''}
+    ${acciones ? `<div class="acc">${revisar && m.estado !== 'anulado' ? `${m.estado !== 'aprobado' ? '<button class="btn ok sm" data-a="aprobado">✓ Aprobar</button>' : ''}${m.estado !== 'observado' ? '<button class="btn sm" data-a="observado">✎ Observar</button>' : ''}` : ''}${m.puede_anular ? '<button class="btn r sm" data-a="anular">Anular</button>' : ''}</div>` : ''}
+  </div>`;
+}
+async function accionMov(e, recargar) {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const id = +b.closest('.it').dataset.id, a = b.dataset.a;
+  let r;
+  if (a === 'anular') {
+    const motivo = prompt('¿Por qué se anula? (queda registrado)'); if (!motivo || !motivo.trim()) return;
+    r = await api('/api/carga/anular', { id, motivo });
+  } else {
+    let nota = '';
+    if (a === 'observado') { nota = prompt('¿Qué tiene que corregir el operario?'); if (!nota || !nota.trim()) return; }
+    r = await api('/api/carga/revisar', { ids: [id], estado: a, nota });
+  }
+  if (!r.ok) return toast(r.error || 'No se pudo', true);
+  toast('Listo'); recargar(); if (AUD) contarPendientes();
+}
+
+// ---------- registro ----------
+function rango(d) { $('rHasta').value = d === 1 ? isoMas(INI.hoy, -1) : INI.hoy; $('rDesde').value = isoMas(INI.hoy, d === 0 ? 0 : -d); }
+$('pillReg').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('pillReg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); rango(+b.dataset.d); verRegistro(); };
+['rDesde', 'rHasta'].forEach(i => $(i).onchange = () => { $('pillReg').querySelectorAll('button').forEach(x => x.classList.remove('on')); verRegistro(); });
+async function verRegistro() {
+  if (!$('rDesde').value) rango(0);
+  const r = await api('/api/carga/lista', { desde: $('rDesde').value, hasta: $('rHasta').value }, 'GET');
+  if (!r.ok) return toast(r.error, true);
+  const L = r.movimientos.filter(m => m.estado !== 'anulado');
+  const s = t => L.filter(m => m.tipo === t).reduce((a, m) => a + +m.importe, 0);
+  const ing = s('ingreso'), egr = s('egreso'), intr = s('interno');
+  $('regKpi').innerHTML = [['Ingresos', ing, 'ing'], ['Gastos y pagos', egr, 'egr'], ['Resultado de caja', ing + egr, ing + egr >= 0 ? 'ing' : 'egr'], ['Depósitos y pases', intr, 'int']]
+    .map(([t, v, c]) => `<div class="pn kpi"><small>${t}</small><b class="${c}">${f$(v)}</b></div>`).join('');
+  $('regN').textContent = r.movimientos.length + ' cargas';
+  $('regLista').innerHTML = r.movimientos.map(m => itemMov(m, true)).join('') || '<div class="vacio">No hay cargas en estas fechas</div>';
+}
+$('regLista').onclick = e => accionMov(e, verRegistro);
+
+// ---------- pendientes del mes ----------
+$('cMes').onchange = verCumpl;
+async function verCumpl() {
+  if (!$('cMes').value) $('cMes').value = INI.hoy.slice(0, 7);
+  const [y, m] = $('cMes').value.split('-');
+  const r = await api('/api/carga/resumen', { anio: y, mes: +m }, 'GET');
+  if (!r.ok) return toast(r.error, true);
+  const hoy = r.hoy;
+  const P = r.periodicos;
+  $('cTxt').textContent = `${P.filter(c => c.cargas).length} de ${P.length} conceptos del mes cargados`;
+  $('cPer').innerHTML = P.map(c => {
+    let st;
+    if (c.cargas) st = `<span class="chip up">✓ ${f$(c.cargado)}</span>`;
+    else if (!c.vence) st = '<span class="chip gr">Sin cargar</span>';
+    else if (c.vence < hoy) st = `<span class="chip dn">Venció ${dd(c.vence)}</span>`;
+    else if ((new Date(c.vence) - new Date(hoy)) / 864e5 <= 5) st = `<span class="chip wn">Vence ${dd(c.vence)}</span>`;
+    else st = `<span class="chip gr">Vence ${dd(c.vence)}</span>`;
+    const ref = c.monto_referencia ? Math.min(100, c.cargado / c.monto_referencia * 100) : 0;
+    return `<div class="it"><div class="t"><b>${esc(c.nombre)}</b><small>${ETQ.frecuencia[c.frecuencia]}${c.quien_carga === 'auditor' ? ' · lo carga el auditor' : ''}${c.monto_referencia ? ' · referencia ' + f$(c.monto_referencia) : ''}${c.ultima ? ' · última ' + dd(c.ultima) : ''}</small>
+      ${c.monto_referencia ? `<div class="bar"><i class="${c.cargado > c.monto_referencia * 1.2 ? 'dn' : 'up'}" style="width:${ref}%"></i></div>` : ''}</div><div>${st}</div></div>`;
+  }).join('') || '<div class="vacio">No hay conceptos mensuales</div>';
+  const N = r.dias_mes, hd = +hoy.slice(8, 10), mesActual = hoy.slice(0, 7) === $('cMes').value, pasado = $('cMes').value < hoy.slice(0, 7);
+  $('cDia').innerHTML = '<tr><th></th>' + Array.from({ length: N }, (_, i) => `<th class="mono">${i + 1}</th>`).join('') + '</tr>' +
+    r.diarios.map(c => `<tr><td class="nm">${esc(c.nombre)}</td>` + Array.from({ length: N }, (_, i) => {
+      const d = i + 1, v = c.dias[d], vence = pasado || (mesActual && d < hd);
+      return `<td title="${d}/${$('cMes').value.slice(5)}${v != null ? ': ' + f$(v) : ''}"><i class="${v != null ? 'ok' : vence ? 'no' : ''} ${mesActual && d === hd ? 'hoy' : ''}"></i></td>`;
+    }).join('') + '</tr>').join('');
+}
+
+// ---------- revisión (auditor) ----------
+async function contarPendientes() {
+  const r = await api('/api/carga/lista', { desde: isoMas(INI.hoy, -400), hasta: INI.hoy, estado: 'pendiente', origen: 'carga' }, 'GET');
+  const n = r.ok ? r.movimientos.length : 0;
+  ['bdgRev', 'bdgRev2'].forEach(i => { $(i).textContent = n; $(i).classList.toggle('hide', !n); });
+}
+['vEst', 'vOri', 'vDesde', 'vHasta', 'vCaja', 'vUsr'].forEach(i => $(i).onchange = verRevision);
+async function verRevision() {
+  if (!$('vDesde').value) { $('vDesde').value = isoMas(INI.hoy, -30); $('vHasta').value = INI.hoy; }
+  if (!$('vCaja').options.length) {
+    $('vCaja').innerHTML = '<option value="">Todas</option>' + INI.fuentes.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
+    const u = await api('/api/usuarios'); USRS = u.ok ? u.usuarios : [];
+    $('vUsr').innerHTML = '<option value="">Todos</option>' + USRS.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
+  }
+  const r = await api('/api/carga/lista', { desde: $('vDesde').value, hasta: $('vHasta').value, estado: $('vEst').value, origen: $('vOri').value, fuente_id: $('vCaja').value, usuario_id: $('vUsr').value }, 'GET');
+  if (!r.ok) return toast(r.error, true);
+  $('vN').textContent = r.movimientos.length + ' cargas';
+  $('vLista').innerHTML = r.movimientos.slice(0, 400).map(m => itemMov(m, true, true)).join('') || '<div class="vacio">No hay cargas con estos filtros ✓</div>';
+  $('vTodos').checked = false; selRev();
+}
+function selRev() { const n = document.querySelectorAll('.selrev:checked').length; $('vAprobar').disabled = !n; $('vAprobar').textContent = n ? `✓ Aprobar ${n}` : '✓ Aprobar seleccionadas'; }
+$('vLista').addEventListener('change', selRev);
+$('vTodos').onchange = e => { document.querySelectorAll('.selrev:not(:disabled)').forEach(c => c.checked = e.target.checked); selRev(); };
+$('vLista').onclick = e => accionMov(e, verRevision);
+$('vAprobar').onclick = async () => {
+  const ids = [...document.querySelectorAll('.selrev:checked')].map(c => +c.value);
+  if (!ids.length || !confirm(`¿Aprobar ${ids.length} cargas?`)) return;
+  const r = await api('/api/carga/revisar', { ids, estado: 'aprobado' });
+  if (!r.ok) return toast(r.error, true);
+  toast(`${r.actualizados} cargas aprobadas`); verRevision(); contarPendientes();
+};
+
+// ---------- análisis (auditor) ----------
+$('aMes').onchange = verAnalisis;
+function barras(obj, etq, total) {
+  const L = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
+  return L.map(([k, v]) => `<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(etq[k] || k)}</span><span><b>${pc(v / total)}</b> <span class="mono">${fM(v)}</span></span></div><div class="bar"><i style="width:${Math.max(1, v / total * 100)}%"></i></div></div>`).join('') || '<div class="vacio">Sin datos en el mes</div>';
+}
+async function verAnalisis() {
+  if (!$('aMes').value) $('aMes').value = INI.hoy.slice(0, 7);
+  const [y, m] = $('aMes').value.split('-');
+  const r = await api('/api/carga/resumen', { anio: y, mes: +m }, 'GET');
+  if (!r.ok || !r.analisis) return toast(r.error || 'Sin permiso', true);
+  const A = r.analisis, C = A.por_comportamiento || {};
+  const egr = Object.values(C).reduce((a, b) => a + +b, 0), fijo = +(C.fijo || 0), vari = +(C.variable || 0) + +(C.semivariable || 0), ing = +A.ingresos;
+  const margen = ing ? 1 - vari / ing : NaN, equil = margen > 0 ? fijo / margen : NaN;
+  $('aKpi').innerHTML = [['Ingresos', fM(ing), 'ing', 'cobrado en cajas'], ['Egresos', fM(egr), 'egr', 'sin movimientos de caja'], ['Costos fijos', fM(fijo), '', pc(fijo / egr) + ' de los egresos'], ['Costos variables', fM(vari), '', 'incluye semivariables · ' + pc(vari / (ing || 1)) + ' de los ingresos']]
+    .map(([t, v, c, s]) => `<div class="pn kpi"><small>${t}</small><b class="${c}">${v}</b><small>${s}</small></div>`).join('');
+  $('aComp').innerHTML = barras(C, ETQ.comportamiento, egr);
+  $('aEq').innerHTML = isFinite(equil) ? `<b>Punto de equilibrio estimado:</b> ${fM(equil)} de ingresos en el mes (costos fijos ÷ margen de contribución de ${pc(margen)}). Controlable por la gestión: ${fM(A.controlable.si)} · no controlable: ${fM(A.controlable.no)}.` : 'Sin ingresos cargados para estimar el punto de equilibrio.';
+  $('aNat').innerHTML = barras(A.por_naturaleza, ETQ.naturaleza, egr);
+  const cen = Object.entries(A.por_centro || {});
+  $('aCen').innerHTML = '<tr><th>Centro</th><th class="n">Ingresos</th><th class="n">Egresos</th><th class="n">Resultado</th></tr>' + cen.map(([k, v]) => { const i = +(v.ingresos || 0), e = +(v.egresos || 0);
+    return `<tr><td>${esc(k)}</td><td class="n">${fM(i)}</td><td class="n">${fM(e)}</td><td class="n ${i - e >= 0 ? 'ing' : 'egr'}">${fM(i - e)}</td></tr>`; }).join('');
+  $('aUsr').innerHTML = A.por_usuario.map(u => `<div class="it"><div class="t"><b>${esc(u.nombre)}</b><small>última carga ${new Date(u.ultima).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</small></div><div class="r">${u.n} cargas</div></div>`).join('') +
+    `<div class="hint" style="margin-top:8px">Estados: ${Object.entries(A.estados).map(([k, v]) => `${(ETQ.estado[k] || [, k])[1]}: ${v}`).join(' · ') || 'sin cargas en el portal'}</div>` || '';
+  $('aCon').innerHTML = '<tr><th>Concepto</th><th>Tipo</th><th>Costo</th><th>Naturaleza</th><th>Centro</th><th>Frecuencia</th><th class="n">Cargas</th><th class="n">Total</th><th class="n">Referencia</th><th class="n">Desvío</th></tr>' +
+    A.por_concepto.map(c => { const dv = c.monto_referencia ? c.total / c.monto_referencia - 1 : null;
+      return `<tr><td><b>${esc(c.nombre)}</b></td><td>${ETQ.tipo[c.tipo]}</td><td>${c.tipo === 'egreso' ? ETQ.comportamiento[c.comportamiento] : '–'}</td><td>${ETQ.naturaleza[c.naturaleza]}</td><td>${esc(c.centro)}</td><td>${ETQ.frecuencia[c.frecuencia]}</td><td class="n">${c.n}</td><td class="n">${f$(c.total)}</td><td class="n">${c.monto_referencia ? f$(c.monto_referencia) : '–'}</td><td class="n">${dv == null ? '–' : `<span class="chip ${dv > .2 ? 'dn' : dv < -.2 ? 'wn' : 'up'}">${dv > 0 ? '+' : ''}${pc(dv)}</span>`}</td></tr>`; }).join('');
+}
+
+// ---------- parámetros (auditor) ----------
+let PARAM;
+['pBus', 'pFil'].forEach(i => $(i).oninput = dibujarParam);
+async function verParam() {
+  PARAM = await api('/api/carga/inicio', { todos: true }, 'GET');
+  if (!PARAM.ok) return toast(PARAM.error, true);
+  dibujarParam();
+  const P = PARAM.parametros, F = $('fGen');
+  F.dias_retroactivos.value = P.dias_retroactivos; F.horas_edicion.value = P.horas_edicion; F.revision.value = P.revision;
+  F.medios_pago.value = (P.medios_pago || []).join('\n'); F.turnos.value = (P.turnos || []).join('\n');
+  $('pFuentes').innerHTML = PARAM.fuentes.map(x => `<div class="it" data-f="${x.id}" style="cursor:pointer"><div class="t"><b>${esc(x.nombre)}</b><small>${esc(x.tipo)} · ${esc(x.centro)}${x.solo_auditor ? ' · solo auditor' : ''}</small></div><div>${x.activo ? '<span class="chip up">Activa</span>' : '<span class="chip gr">Desactivada</span>'}</div></div>`).join('');
+}
+function dibujarParam() {
+  const q = $('pBus').value.trim().toLowerCase(), fl = $('pFil').value;
+  const L = PARAM.conceptos.filter(c => (!q || (c.nombre + ' ' + c.categoria).toLowerCase().includes(q)) && (fl === 'inactivo' ? !c.activo : (!fl || c.tipo === fl)));
+  $('pTabla').innerHTML = '<tr><th>Concepto</th><th>Tipo</th><th>Costo</th><th>Frecuencia</th><th>Naturaleza</th><th>Centro</th><th class="n">Vence</th><th class="n">Referencia</th><th>Pide</th><th>Carga</th></tr>' +
+    L.map(c => `<tr data-c="${c.id}" style="cursor:pointer;${c.activo ? '' : 'opacity:.5'}"><td><b>${esc(c.nombre)}</b><br><span class="mono">${esc(c.categoria)}${c.linea_cf ? ' → ' + esc(c.linea_cf) : ''}</span></td><td>${ETQ.tipo[c.tipo]}</td>
+      <td>${c.tipo === 'egreso' ? `<span class="chip ${c.comportamiento === 'fijo' ? 'nt' : c.comportamiento === 'variable' ? 'wn' : 'gr'}">${ETQ.comportamiento[c.comportamiento]}</span>` : '–'}</td><td>${ETQ.frecuencia[c.frecuencia]}</td><td>${ETQ.naturaleza[c.naturaleza]}</td><td>${esc(c.centro)}</td>
+      <td class="n">${c.dia_vencimiento ? 'día ' + c.dia_vencimiento : '–'}</td><td class="n">${c.monto_referencia ? f$(c.monto_referencia) : '–'}</td>
+      <td class="mono">${[c.pide_comprobante && 'comprob.', c.pide_observacion && 'observ.', c.pide_turno && 'turno'].filter(Boolean).join(', ') || '–'}</td><td>${c.quien_carga === 'auditor' ? 'Auditor' : 'Operario'}</td></tr>`).join('');
+}
+$('pTabla').onclick = e => { const tr = e.target.closest('tr[data-c]'); if (tr) editarConcepto(PARAM.conceptos.find(c => c.id === +tr.dataset.c)); };
+$('pNuevo').onclick = () => editarConcepto({ tipo: 'egreso', comportamiento: 'variable', naturaleza: 'operativo', frecuencia: 'eventual', centro: 'General', controlable: true, quien_carga: 'operario', activo: true, orden: 100 });
+const opts = (obj, v) => Object.entries(obj).filter(([k]) => k !== 'sin_clasificar').map(([k, t]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${t}</option>`).join('');
+function editarConcepto(c) {
+  const lineas = ['Ventas en efectivo', 'Ventas tienda/lubricantes', 'Otros ingresos', 'Compra combustible', 'Compra tienda/lubricantes', 'Sueldos + Cargas Sociales', 'Servicios (luz,agua,teléfono)', 'Flete', 'Camión propio', 'Honorarios', 'Mantenimiento', 'Seguro', 'Varios', 'Gastos bancarios', 'Proyecto de Inversión', 'Cambio de Imagen REFIPLUS', 'Impuestos', 'Préstamos recibidos', 'Pago préstamo BANCARIO', 'Pago préstamo NO BANCARIO', 'Aportes / Retiros socios'];
+  const ck = (n, t) => `<label class="chk"><input type="checkbox" name="${n}" ${c[n] ? 'checked' : ''}> ${t}</label>`;
+  abrirSheet(`<h3>${c.id ? 'Editar concepto' : 'Nuevo concepto'}<button type="button" onclick="cerrarSheet()">✕</button></h3>
+   <form id="fConc" class="fgrid" autocomplete="off">
+    <label class="f"><span class="req">Nombre</span><input name="nombre" maxlength="60" value="${esc(c.nombre || '')}" required></label>
+    <label class="f"><span class="req">Categoría</span><input name="categoria" maxlength="60" value="${esc(c.categoria || '')}" required list="lCat"></label>
+    <label class="f"><span>Tipo</span><select name="tipo">${opts(ETQ.tipo, c.tipo)}</select></label>
+    <label class="f"><span>Comportamiento del costo</span><select name="comportamiento">${opts(ETQ.comportamiento, c.comportamiento)}</select></label>
+    <label class="f"><span>Frecuencia de carga</span><select name="frecuencia">${opts(ETQ.frecuencia, c.frecuencia)}</select></label>
+    <label class="f"><span>Naturaleza</span><select name="naturaleza">${opts(ETQ.naturaleza, c.naturaleza)}</select></label>
+    <label class="f"><span>Centro de costo</span><select name="centro">${CENTROS.map(x => `<option ${x === c.centro ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+    <label class="f"><span>Línea del cash flow</span><select name="linea_cf"><option value="">— ninguna —</option>${lineas.map(x => `<option ${x === c.linea_cf ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+    <label class="f"><span>Día de vencimiento (1–31)</span><input name="dia_vencimiento" type="number" min="1" max="31" value="${c.dia_vencimiento || ''}"></label>
+    <label class="f"><span>Monto de referencia por mes</span><input name="monto_referencia" inputmode="decimal" value="${c.monto_referencia != null ? (+c.monto_referencia).toLocaleString('es-AR') : ''}" placeholder="Lo esperado / presupuesto"></label>
+    <label class="f"><span>Tope de alerta por carga</span><input name="tope_alerta" inputmode="decimal" value="${c.tope_alerta != null ? (+c.tope_alerta).toLocaleString('es-AR') : ''}" placeholder="Si se supera, va a revisión"></label>
+    <label class="f"><span>Caja sugerida</span><select name="fuente_id"><option value="">— ninguna —</option>${PARAM.fuentes.map(x => `<option value="${x.id}" ${x.id === c.fuente_id ? 'selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select></label>
+    <label class="f"><span>¿Quién lo carga?</span><select name="quien_carga"><option value="operario" ${c.quien_carga === 'operario' ? 'selected' : ''}>Operario (y auditor)</option><option value="auditor" ${c.quien_carga === 'auditor' ? 'selected' : ''}>Solo el auditor</option></select></label>
+    <label class="f"><span>Orden en la lista</span><input name="orden" type="number" value="${c.orden || 100}"></label>
+    <label class="f full"><span>Ayuda para el operario</span><input name="ayuda" maxlength="200" value="${esc(c.ayuda || '')}" placeholder="Ej.: cargá el número de remito"></label>
+    <div class="full" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${ck('pide_comprobante', 'Pide n° de comprobante')}${ck('pide_observacion', 'Pide observación')}${ck('pide_turno', 'Pide turno')}${ck('controlable', 'Gasto controlable (se puede reducir)')}${ck('activo', 'Activo')}</div>
+    <button class="btn g full" type="submit">Guardar</button>
+   </form>
+   <datalist id="lCat">${[...new Set(PARAM.conceptos.map(x => x.categoria))].sort().map(x => `<option value="${esc(x)}">`).join('')}</datalist>`);
+  $('fConc').onsubmit = async e => {
+    e.preventDefault();
+    const F = e.target, d = { id: c.id || '' };
+    ['nombre', 'categoria', 'tipo', 'comportamiento', 'frecuencia', 'naturaleza', 'centro', 'linea_cf', 'dia_vencimiento', 'fuente_id', 'quien_carga', 'orden', 'ayuda'].forEach(k => d[k] = F[k].value);
+    for (const k of ['monto_referencia', 'tope_alerta']) { const v = F[k].value.trim(); if (v) { d[k] = parseImporte(v); if (isNaN(d[k])) return toast('Revisá el importe de ' + k.replace('_', ' '), true); } else d[k] = ''; }
+    ['pide_comprobante', 'pide_observacion', 'pide_turno', 'controlable', 'activo'].forEach(k => d[k] = F[k].checked);
+    const r = await api('/api/param/concepto', d);
+    if (!r.ok) return toast(r.error, true);
+    toast('Concepto guardado'); cerrarSheet(); verParam(); cargarInicio();
+  };
+}
+$('fGen').onsubmit = async e => {
+  e.preventDefault(); const F = e.target;
+  const lista = t => t.split('\n').map(x => x.trim()).filter(Boolean);
+  const r = await api('/api/param/general', { dias_retroactivos: +F.dias_retroactivos.value, horas_edicion: +F.horas_edicion.value, revision: F.revision.value, medios_pago: lista(F.medios_pago.value), turnos: lista(F.turnos.value) });
+  if (!r.ok) return toast(r.error, true);
+  toast('Reglas guardadas'); cargarInicio();
+};
+function editarFuente(x) {
+  abrirSheet(`<h3>${x.id ? 'Editar caja / cuenta' : 'Nueva caja / cuenta'}<button type="button" onclick="cerrarSheet()">✕</button></h3>
+   <form id="fFue" class="fgrid">
+    <label class="f full"><span class="req">Nombre</span><input name="nombre" maxlength="60" value="${esc(x.nombre || '')}" required></label>
+    <label class="f"><span>Tipo</span><select name="tipo">${['caja', 'banco', 'billetera'].map(t => `<option ${t === x.tipo ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label class="f"><span>Centro</span><select name="centro">${CENTROS.map(t => `<option ${t === x.centro ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label class="chk"><input type="checkbox" name="activo" ${x.activo !== false ? 'checked' : ''}> Activa</label>
+    <label class="chk"><input type="checkbox" name="solo_auditor" ${x.solo_auditor ? 'checked' : ''}> Solo la usa el auditor</label>
+    <button class="btn g full" type="submit">Guardar</button></form>`);
+  $('fFue').onsubmit = async e => {
+    e.preventDefault(); const F = e.target;
+    const r = await api('/api/param/fuente', { id: x.id || '', nombre: F.nombre.value, tipo: F.tipo.value, centro: F.centro.value, activo: F.activo.checked, solo_auditor: F.solo_auditor.checked });
+    if (!r.ok) return toast(r.error, true);
+    toast('Guardado'); cerrarSheet(); verParam(); cargarInicio();
+  };
+}
+$('pFuentes').onclick = e => { const it = e.target.closest('[data-f]'); if (it) editarFuente(PARAM.fuentes.find(x => x.id === +it.dataset.f)); };
+$('fNueva').onclick = () => editarFuente({ tipo: 'caja', centro: 'General' });
+
+// ---------- usuarios (auditor) ----------
+let USR;
+function verUsuarios() { if (!USR) USR = Usuarios.montar($('usrBox'), { api: API, token: TOK }); else USR.recargar(); }
+</script>
+</body></html>

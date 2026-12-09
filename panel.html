@@ -98,6 +98,8 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
 .chx button{border:0;background:none;cursor:pointer;color:var(--mu)}
 .foot{color:var(--mu);font-size:11px;text-align:center;padding:4px}
 .usr{display:flex;align-items:center;gap:8px;margin-left:6px}.usr .un{line-height:1.15}.usr .un b{display:block;font-size:12px}.usr .un small{display:block;font-size:10.5px;color:#7a7f8c}
+.sw{display:inline-flex;background:#f1f2f5;border-radius:9px;padding:2px;margin-left:6px}.sw button{border:0;background:none;font:inherit;padding:5px 10px;border-radius:7px;font-size:12px;color:#7a7f8c;cursor:pointer;white-space:nowrap}.sw button.on{background:#fff;color:#5b4ee6;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.solo-aud{display:none!important}body.es-aud .solo-aud{display:flex!important}
 .out{border:1px solid #e8e9ee;background:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:11.5px;cursor:pointer;color:#3a3f4b}.out:hover{border-color:#5b4ee6;color:#5b4ee6}
 
 /* ===== Celular: vista tipo aplicación ===== */
@@ -117,6 +119,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  .topbar .per{display:none}
  .usr{margin-left:0}.usr .av{display:none}
  .out{padding:6px 10px}
+ .sw{margin-left:0}.sw button{padding:5px 7px;font-size:11.5px}
  /* tarjetas: indicadores en carrusel horizontal, el resto en una columna */
  .c4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -10px;padding:0 10px 4px;gap:10px;scrollbar-width:none}
  .c4::-webkit-scrollbar{display:none}
@@ -191,6 +194,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  <div class="nv" data-p="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg>Impuestos<span class="pro">CPN²</span></div>
  <div class="grp">Operación</div>
  <div class="nv" data-p="mov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>Movimientos</div>
+ <div class="nv solo-aud" data-p="usuarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg>Usuarios</div>
  <div class="nv" data-p="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Control de calidad<span class="pro">CPN²</span></div>
  <div class="aside-bot">
   <div class="nv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 00-1.7-1L14.5 3h-5l-.3 2.6a7 7 0 00-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 000 2l-2 1.6 2 3.4 2.4-1a7 7 0 001.7 1l.3 2.4h5l.3-2.6a7 7 0 001.7-1l2.4 1 2-3.4-2-1.6c.1-.3.1-.6.1-1z"/></svg>Configuración</div>
@@ -205,7 +209,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
   <span class="crumb">Inicio › <b id="crumb">Resumen</b></span>
   <span class="chip nt per" style="margin-left:8px">Septiembre 2026 · Sem 36–40</span>
   <div class="search">⌕<input placeholder="Buscar movimiento, concepto…" id="gsearch"></div>
-  <span class="ib">☆</span><span class="ib">🔔</span><span class="ib">⤴</span><div class="usr"><div class="av" id="uAv" title="">··</div><div class="un"><b id="uNom">…</b><small id="uRol"></small></div><button class="out" id="btnSalir" title="Cerrar sesión">Salir</button></div>
+  <span class="ib">☆</span><span class="ib">🔔</span><span class="ib">⤴</span><div class="usr"><div class="av" id="uAv" title="">··</div><div class="un"><b id="uNom">…</b><small id="uRol"></small></div><div class="sw hide-sw" id="swPanel" style="display:none"><button class="on" data-panel="admin">Administración</button><button data-panel="operario">Operario</button></div><button class="out" id="btnSalir" title="Cerrar sesión">Salir</button></div>
  </div>
 
  <!-- RESUMEN -->
@@ -292,6 +296,11 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
   <div class="pn"><div class="alert"><span class="ic" style="background:#e9f9ef">✓</span><div><b>Con CPN²</b> el informe se genera desde los mismos datos validados del tablero: el PDF, el tablero y el asistente IA siempre dicen lo mismo.</div></div></div>
  </section>
 
+ <!-- USUARIOS (solo auditor) -->
+ <section class="page" id="p-usuarios">
+  <div class="pn"><div class="ph">Usuarios del portal <span class="r mono">alta con DNI · clave inicial 12345</span></div><div id="usrBox"></div></div>
+ </section>
+
  <!-- IA page -->
  <section class="page" id="p-ia">
   <div class="pn"><div class="ph">Asistente IA 24 h <span class="r chip nt" id="iaMode">Modo demo</span></div>
@@ -324,7 +333,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
 // Navegación del celular: reusa el menú lateral (mismo comportamiento) en una barra de pestañas y una hoja "Más".
 (function(){
  const tabbar=document.getElementById('tabbar'),sheet=document.getElementById('sheet'),bg=document.getElementById('sheetbg');
- const TIT={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA'};
+ const TIT={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',usuarios:'Usuarios'};
  const ENTAB=['resumen','caja','anual','mov'];
  // la hoja "Más" muestra todas las secciones del menú lateral
  document.querySelectorAll('aside .nv[data-p], aside .grp').forEach(el=>{
@@ -370,8 +379,8 @@ const M=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'
 const I=D.ppto.INGRESOS,E=D.ppto.EGRESOS,s9=a=>a.slice(0,9).reduce((x,y)=>x+y,0),s12=a=>a.reduce((x,y)=>x+y,0);
 
 // nav
-const NAMES={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA'};
-function go(p){document.querySelectorAll('.nv').forEach(x=>x.classList.toggle('on',x.dataset.p===p&&(p!=='resumen'||x.classList.contains('sub'))));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));crumb.textContent=NAMES[p];history.replaceState(null,'','#'+p);Object.values(Chart.instances).forEach(c=>{c.resize();c.update('none')});if(p==='ia')openChat();window.scrollTo(0,0)}
+const NAMES={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',usuarios:'Usuarios'};
+function go(p){document.querySelectorAll('.nv').forEach(x=>x.classList.toggle('on',x.dataset.p===p&&(p!=='resumen'||x.classList.contains('sub'))));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));crumb.textContent=NAMES[p];history.replaceState(null,'','#'+p);Object.values(Chart.instances).forEach(c=>{c.resize();c.update('none')});if(p==='ia')openChat();if(p==='usuarios'&&window.montarUsuarios)montarUsuarios();window.scrollTo(0,0)}
 document.querySelectorAll('.nv[data-p]').forEach(a=>a.onclick=()=>go(a.dataset.p));
 window.addEventListener('load',()=>{const h=location.hash.slice(1);if(NAMES[h])go(h)});
 
@@ -496,8 +505,10 @@ add('¡Hola! Soy el asistente de CPN². Tengo cargados todos los movimientos de 
 fetch(API+'/api/status').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ia)iaMode.textContent='IA conectada'}).catch(()=>{});
 
 </script>
+<script src="usuarios.js"></script>
 <script>
-const API='https://api.elportaldecafayate.com.ar';
+const API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  ? 'http://localhost:8787' : 'https://api.elportaldecafayate.com.ar';
 const TOK=sessionStorage.getItem('cpn2_token');
 const salir=()=>{sessionStorage.removeItem('cpn2_token');location.replace('./');};
 (async()=>{
@@ -512,8 +523,19 @@ const salir=()=>{sessionStorage.removeItem('cpn2_token');location.replace('./');
   document.getElementById('uNom').textContent=u.nombre; document.getElementById('uRol').textContent=u.rol_nombre;
   document.getElementById('btnSalir').onclick=async()=>{try{await fetch(API+'/api/auth/logout',{method:'POST',headers:H});}catch(e){} salir();};
   if(!u.puede_ver_reportes){
-    document.getElementById('cargando').innerHTML='<div style="text-align:center;max-width:380px"><b style="color:#111322;font-size:16px">Hola, '+u.nombre.split(' ')[0]+'</b><br><br>Tu usuario es de <b>'+u.rol_nombre+'</b>. El módulo de carga de datos está en preparación.<br><br><a href="#" onclick="salir();return false" style="color:#5b4ee6">Cerrar sesión</a></div>';
+    if(u.puede_cargar) return location.replace('carga.html');
+    document.getElementById('cargando').innerHTML='<div style="text-align:center;max-width:380px"><b style="color:#111322;font-size:16px">Hola, '+u.nombre.split(' ')[0]+'</b><br><br>Tu usuario todavía no tiene un panel asignado. Consultá al estudio.<br><br><a href="#" onclick="salir();return false" style="color:#5b4ee6">Cerrar sesión</a></div>';
     return;
+  }
+  // auditor: trabaja en dos paneles (Administración = este tablero, Operario = carga de datos); entra al último que usó
+  if(u.puede_cargar){
+    if(localStorage.getItem('cpn2_panel')==='operario') return location.replace('carga.html');
+    const sw=document.getElementById('swPanel'); sw.style.display='';
+    sw.onclick=e=>{const b=e.target.closest('button[data-panel]');if(b&&b.dataset.panel==='operario'){localStorage.setItem('cpn2_panel','operario');location.href='carga.html';}};
+  }
+  if(u.puede_gestionar_usuarios){
+    document.body.classList.add('es-aud');
+    let us; window.montarUsuarios=()=>{if(!window.Usuarios)return;if(us)us.recargar();else us=Usuarios.montar(document.getElementById('usrBox'),{api:API,token:TOK});};
   }
   r=await fetch(API+'/api/data',{headers:H});
   if(!r.ok) return salir();
