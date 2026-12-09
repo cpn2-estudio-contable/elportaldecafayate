@@ -45,6 +45,7 @@ label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px;color:#3a3f
 .wa svg{width:16px;height:16px}.wa:hover{background:#dcf5e5}
 .ml{color:var(--mu);font-size:11.5px;text-align:center;text-decoration:none}.ml:hover{color:var(--ac)}
 @media (max-width:480px){.main{padding:24px 20px}}
+.hint{font-size:12.5px;color:#5b4ee6;min-height:0;margin-top:4px;cursor:pointer}.hint:empty{display:none}
 </style>
 </head>
 <body>
@@ -84,6 +85,13 @@ label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px;color:#3a3f
     <ul class="rules" id="r-cambio">
      <li data-r="len">Al menos 8 caracteres</li><li data-r="mix">Letras y números</li>
      <li data-r="dni">Distinta a tu DNI</li><li data-r="eq">Las dos coinciden</li></ul>
+    <div id="f-mail1" hidden>
+     <label for="mail1">Tu mail</label>
+     <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+      <input id="mail1" type="email" inputmode="email" list="dl-mail" autocomplete="email" placeholder="nombre@gmail.com"></div>
+     <div class="hint" id="h-mail1"></div>
+     <p class="sub" style="margin:6px 0 0;font-size:12.5px">Te vamos a mandar un código para confirmarlo. Ahí te llega la recuperación de contraseña.</p>
+    </div>
     <button class="btn" id="b-cambio">Guardar y entrar</button>
     <div class="msg" id="m-cambio"></div>
    </form>
@@ -116,6 +124,32 @@ label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px;color:#3a3f
     <div class="msg" id="m-codigo"></div>
    </form>
 
+   <!-- 5. Registrar mail -->
+   <form class="view" id="v-mail" autocomplete="off">
+    <h1>Registrá tu mail</h1>
+    <p class="sub">Lo usamos para recuperar tu contraseña y avisos del portal. Te mandamos un código para confirmar que es tuyo.</p>
+    <label for="mail2">Tu mail</label>
+    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+     <input id="mail2" type="email" inputmode="email" list="dl-mail" required autocomplete="email" placeholder="nombre@gmail.com"></div>
+    <div class="hint" id="h-mail2"></div>
+    <button class="btn" id="b-mail">Enviar código</button>
+    <div class="row"><span></span><button type="button" class="lnk" id="l-salir1">Salir</button></div>
+    <div class="msg" id="m-mail"></div>
+   </form>
+
+   <!-- 6. Confirmar mail con código -->
+   <form class="view" id="v-mailcod" autocomplete="off">
+    <h1>Confirmá tu mail</h1>
+    <p class="sub" id="s-mailcod">Te enviamos un código de 6 dígitos. Revisá también spam. Vence en 30 minutos.</p>
+    <label for="codmail">Código</label>
+    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+     <input id="codmail" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="one-time-code"></div>
+    <button class="btn" id="b-mailcod">Confirmar y entrar</button>
+    <div class="row"><button type="button" class="lnk" id="l-reenviar">Reenviar código</button><button type="button" class="lnk" data-go="v-mail">Cambiar mail</button></div>
+    <div class="msg" id="m-mailcod"></div>
+   </form>
+   <datalist id="dl-mail"></datalist>
+
    <div class="sup">
     <div class="sup-t">Soporte y asistencia</div>
     <div class="sup-r"><img src="data:image/webp;base64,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" alt="CPN² Estudio Contable"><div><b>Chaile Pablo Nahuel</b><small>CPN² Estudio Contable</small></div></div>
@@ -135,7 +169,13 @@ const API = (location.hostname === 'localhost' || location.hostname === '127.0.0
 const PANEL = 'panel.html';  // tablero (se agrega cuando esté la API)
 const $ = id => document.getElementById(id);
 let token = sessionStorage.getItem('cpn2_token');
-if (token) fetch(API + '/api/me', { headers: { Authorization: 'Bearer ' + token } }).then(r => { if (r.ok) location.replace(PANEL); }).catch(() => {});
+if (token) fetch(API + '/api/me', { headers: { Authorization: 'Bearer ' + token } }).then(async r => {
+  if (r.ok) return location.replace(PANEL);
+  const j = await r.json().catch(() => ({}));
+  if (j.verificar_mail) ver('v-mail');
+  else if (r.status === 401) sessionStorage.removeItem('cpn2_token');
+}).catch(() => {});
+let needMail = false, mailPend = '';
 let actual = '';   // contraseña usada al entrar, para el cambio obligatorio
 let dniActual = '';
 
@@ -164,17 +204,25 @@ $('v-login').onsubmit = async e => { e.preventDefault(); bloquear('b-login', tru
   try { const r = await api('/api/auth/login', { dni: dniActual, password: actual });
     if (!r.ok) return msg('m-login', r.error || 'No se pudo ingresar');
     token = r.token; sessionStorage.setItem('cpn2_token', token);
+    needMail = !!r.debe_verificar_mail;
+    $('f-mail1').hidden = !needMail; $('mail1').required = needMail;
     if (r.debe_cambiar_pass) return ver('v-cambio');
+    if (needMail) return ver('v-mail');
     location.href = PANEL;
   } finally { bloquear('b-login', false); } };
 
 $('v-cambio').onsubmit = async e => { e.preventDefault();
   if (!reglas()) return msg('m-cambio', 'Revisá los requisitos de la contraseña');
+  if (needMail && !mailOk($('mail1').value.trim())) return msg('m-cambio', 'Revisá el mail: no parece válido.');
   bloquear('b-cambio', true);
   try { const r = await api('/api/auth/cambiar-pass', { actual, nueva: $('nueva').value });
     if (!r.ok) return msg('m-cambio', r.error);
-    actual = ''; msg('m-cambio', 'Listo, contraseña actualizada', 'ok');
-    setTimeout(() => location.href = PANEL, 700);
+    actual = '';
+    if (!needMail) { msg('m-cambio', 'Listo, contraseña actualizada', 'ok'); return setTimeout(() => location.href = PANEL, 700); }
+    const m = await api('/api/auth/mail/registrar', { email: $('mail1').value.trim() });
+    if (!m.ok) { ver('v-mail'); $('mail2').value = $('mail1').value;
+      return msg('m-mail', 'Tu contraseña ya quedó guardada. ' + (m.error || 'No pudimos enviar el código.')); }
+    irCodigo(m.email);
   } finally { bloquear('b-cambio', false); } };
 
 $('v-olvido').onsubmit = async e => { e.preventDefault(); bloquear('b-olvido', true);
@@ -190,6 +238,43 @@ $('v-codigo').onsubmit = async e => { e.preventDefault(); bloquear('b-codigo', t
     if (!r.ok) return msg('m-codigo', r.error);
     ver('v-login'); $('dni').value = $('dni2').value; msg('m-login', 'Contraseña actualizada. Ya podés ingresar.', 'ok');
   } finally { bloquear('b-codigo', false); } };
+
+// ---------- mail: sugerencias, registro y confirmación ----------
+const DOMS = ['gmail.com','hotmail.com','outlook.com','yahoo.com.ar','yahoo.com','live.com','icloud.com','hotmail.com.ar'];
+const TYPOS = { 'gmial.com':'gmail.com','gmal.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gamil.com':'gmail.com',
+  'gmail.com.ar':'gmail.com','hotmial.com':'hotmail.com','hotmal.com':'hotmail.com','hotmail.con':'hotmail.com',
+  'outlok.com':'outlook.com','yaho.com.ar':'yahoo.com.ar','yahoo.con':'yahoo.com' };
+const mailOk = m => /^[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}$/i.test(m) && m.length <= 120;
+function ayudaMail(inp, hint){
+  const v = inp.value.trim(), [u, d = ''] = v.split('@');
+  $('dl-mail').innerHTML = (v.includes('@') && u) ? DOMS.filter(x => x.startsWith(d.toLowerCase())).map(x => `<option value="${u}@${x}">`).join('') : '';
+  const fix = TYPOS[d.toLowerCase()];
+  $(hint).textContent = fix ? `¿Quisiste decir ${u}@${fix}? Tocá para corregir.` : '';
+  $(hint).onclick = () => { if (fix) { inp.value = u + '@' + fix; $(hint).textContent = ''; } };
+}
+$('mail1').oninput = () => ayudaMail($('mail1'), 'h-mail1');
+$('mail2').oninput = () => ayudaMail($('mail2'), 'h-mail2');
+
+function irCodigo(email){ mailPend = email; ver('v-mailcod'); $('codmail').value = '';
+  $('s-mailcod').textContent = `Te enviamos un código de 6 dígitos a ${email}. Revisá también spam. Vence en 30 minutos.`;
+  $('codmail').focus(); }
+async function registrar(email, msgId){
+  if (!mailOk(email)) { msg(msgId, 'Ese mail no parece válido. Revisalo.'); return null; }
+  return api('/api/auth/mail/registrar', { email });
+}
+$('v-mail').onsubmit = async e => { e.preventDefault(); bloquear('b-mail', true);
+  try { const r = await registrar($('mail2').value.trim(), 'm-mail'); if (!r) return;
+    if (!r.ok) return msg('m-mail', r.error || 'No se pudo enviar el código');
+    irCodigo(r.email);
+  } finally { bloquear('b-mail', false); } };
+$('l-reenviar').onclick = async () => { const r = await api('/api/auth/mail/registrar', { email: mailPend });
+  msg('m-mailcod', r.ok ? 'Te mandamos un código nuevo.' : (r.error || 'No se pudo reenviar'), r.ok ? 'ok' : 'err'); };
+$('v-mailcod').onsubmit = async e => { e.preventDefault(); bloquear('b-mailcod', true);
+  try { const r = await api('/api/auth/mail/confirmar', { codigo: $('codmail').value.trim() });
+    if (!r.ok) return msg('m-mailcod', r.error || 'No se pudo confirmar');
+    msg('m-mailcod', 'Mail confirmado ✔', 'ok'); setTimeout(() => location.href = PANEL, 700);
+  } finally { bloquear('b-mailcod', false); } };
+$('l-salir1').onclick = async () => { await api('/api/auth/logout', {}); sessionStorage.removeItem('cpn2_token'); token = null; ver('v-login'); };
 </script>
 </body>
 </html>
