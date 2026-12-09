@@ -200,7 +200,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  <div class="nv" data-p="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Control de calidad<span class="pro">CPN²</span></div>
  <div class="aside-bot">
   <div class="nv solo-aud" data-p="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 00-1.7-1L14.5 3h-5l-.3 2.6a7 7 0 00-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 000 2l-2 1.6 2 3.4 2.4-1a7 7 0 001.7 1l.3 2.4h5l.3-2.6a7 7 0 001.7-1l2.4 1 2-3.4-2-1.6c.1-.3.1-.6.1-1z"/></svg>Configuración</div>
-  <div class="nv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4M12 17h.01"/></svg>Ayuda del estudio</div>
+  <div class="nv" data-ayuda role="button" tabindex="0" title="Escribile al estudio por mail o WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4M12 17h.01"/></svg>Ayuda del estudio</div>
   <div class="cli"><div class="av">PC</div><div><b>El Portal de Cafayate</b><small>Estación · Refishop</small></div></div>
  </div>
 </aside>
@@ -338,7 +338,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  const TIT={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',config:'Configuración'};
  const ENTAB=['resumen','caja','anual','mov'];
  // la hoja "Más" muestra todas las secciones del menú lateral
- document.querySelectorAll('aside .nv[data-p], aside .grp').forEach(el=>{
+ document.querySelectorAll('aside .nv[data-p], aside .nv[data-ayuda], aside .grp').forEach(el=>{
   if(el.classList.contains('nv')&&el.dataset.p==='resumen'&&!el.classList.contains('sub'))return;
   const c=el.cloneNode(true);c.classList.remove('sub','on');sheet.appendChild(c);
  });
@@ -350,7 +350,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  }
  function ir(p){const n=document.querySelector('aside .nv[data-p="'+p+'"]'+(p==='resumen'?'.sub':''));if(n&&n.onclick)n.onclick();marcar(p);cerrar();window.scrollTo(0,0)}
  tabbar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.hasAttribute('data-mas')?abrir():ir(b.dataset.p)});
- sheet.addEventListener('click',e=>{const n=e.target.closest('.nv[data-p]');if(n)ir(n.dataset.p)});
+ sheet.addEventListener('click',e=>{if(e.target.closest('[data-ayuda]'))return cerrar();const n=e.target.closest('.nv[data-p]');if(n)ir(n.dataset.p)});
  bg.addEventListener('click',cerrar);
  if(matchMedia('(max-width:760px)').matches){const q=document.getElementById('q');if(q)q.placeholder='Preguntale a la IA sobre tu negocio…'}
  // si se entra con #seccion en la dirección, marcar la pestaña que corresponde
@@ -504,7 +504,7 @@ function local(q){q=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,
  if(/proyecc|cierre|diciembre|ano|futuro/.test(q))return `Con el presupuesto de octubre a diciembre, el año cerraría con un resultado de ${fm(s12(I)-s12(E))}. Diciembre es el mes más exigente: egresos proyectados por ${fm(E[11])}.`;
  if(/socio|retiro|prestamo/.test(q))return 'Movimientos financieros de septiembre:\n'+finRows.filter(r=>r.t).map(r=>`• ${r.c}: ${f(r.t)}`).join('\n');
  return 'Puedo responderte sobre caja, ventas por medio de pago, combustible, deuda con Refinor y SSR, impuestos, sueldos, rentabilidad, proyección del año o cualquier semana (por ejemplo, "semana 38").'}
-async function ask(q){q=String(q||'').trim();if(!q||pensando)return;openChat();add(q,'u');document.getElementById('q').value='';sug.style.display='none';
+async function ask(q){q=String(q||'').trim();if(!q||pensando)return;window.__cpn2UltimaQ=q;openChat();add(q,'u');document.getElementById('q').value='';sug.style.display='none';
  pensando=true;const esp=add('','a');esp.innerHTML='<span class="mu">CPN² IA está pensando…</span>';
  const vista=(location.hash.slice(1)||'resumen');
  const panel={deuda_proveedores_combustible_al_30_09:DEUDA,egresos_devengados_criterio_economico:ECON,ventas_devengadas_criterio_economico:INGECON,semanas_con_resultado_negativo:neg};
@@ -514,7 +514,7 @@ async function ask(q){q=String(q||'').trim();if(!q||pensando)return;openChat();a
   if(r.status===401)return add('Tu sesión venció. Volvé a ingresar para seguir charlando.','a');
   if(j.error&&r.status!==404&&r.status<500)return add(j.error,'a');
  }catch(e){esp.remove()}finally{pensando=false}
- add(local(q)+'\n\n(Respuesta rápida sin IA: el asistente no está disponible en este momento.)','a')}
+ const l=local(q);add(l+'\n\n(Respuesta rápida sin IA: el asistente no está disponible en este momento.)'+(l.startsWith('Puedo responderte')?'\nESTUDIO: '+q:''),'a')}
 send.onclick=()=>ask(q.value);q.onkeydown=e=>{if(e.key==='Enter')ask(e.target.value)};q.onfocus=openChat;
 ['Hacé un análisis financiero del mes','Explicame lo que estoy viendo','¿Cómo cerró la caja?','¿Qué alertas ves?','¿Cómo venimos contra el presupuesto?','¿Cómo cierra el año?'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>ask(s);sug.appendChild(b)});
 {const n=((window.__U&&window.__U.nombre)||'').trim().split(/\s+/)[0];
@@ -523,6 +523,7 @@ fetch(API+'/api/status').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ia)iaMode.text
 
 </script>
 <script src="explicador.js"></script>
+<script src="ayuda.js"></script>
 <script src="usuarios.js"></script>
 <script src="parametros.js"></script>
 <script>

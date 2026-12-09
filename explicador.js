@@ -133,7 +133,8 @@
   const titulos = () => Object.keys(P).filter(t => document.querySelector('.ph, .tk') && t.length > 6);
 
   function render(texto) {
-    let t = String(texto || ''), seguir = [];
+    let t = String(texto || ''), seguir = [], estudio = '';
+    t = t.replace(/^\s*ESTUDIO:\s*(.+)$/gim, (_, l) => { estudio = l.trim(); return ''; });
     t = t.replace(/^\s*SEGUIR:\s*(.+)$/gim, (_, l) => { seguir = l.split('|').map(s => s.trim()).filter(Boolean).slice(0, 3); return ''; }).trim();
     let h = esc(t).replace(/^#{1,4}\s+(.*)$/gm, '**$1**').replace(/^\s*[-*]\s+/gm, '• ');
     const vistos = new Set();
@@ -144,7 +145,7 @@
     const lower = t.toLowerCase(), ver = [];
     for (const [k, nombre] of Object.entries(SECC)) if (lower.includes(nombre.toLowerCase()) && document.getElementById('p-' + k)) ver.push({ k, nombre });
     for (const ti of titulos()) if (lower.includes(ti.toLowerCase()) && ver.length < 4 && !ver.some(v => v.nombre === ti)) ver.push({ titulo: ti, nombre: ti });
-    return { html: h, texto: t, seguir, ver: ver.slice(0, 3) };
+    return { html: h, texto: t, seguir, estudio, ver: ver.slice(0, 3) };
   }
 
   function irA(v) {
@@ -166,8 +167,12 @@
     const r = render(texto);
     div.innerHTML = r.html;
     div.querySelectorAll('.xg').forEach(s => engancharCartel(s, () => mostrar(s, s.textContent, G[s.dataset.g] || '', '', `¿Qué es "${s.textContent}" y cómo me afecta?`)));
-    if (r.ver.length || r.seguir.length) {
+    if (r.ver.length || r.seguir.length || r.estudio) {
       const acc = document.createElement('div'); acc.className = 'xacc';
+      if (r.estudio) { const pregunta = window.__cpn2UltimaQ || '';
+        const b = Object.assign(document.createElement('button'), { type: 'button', className: 'est', textContent: '✉ Consultar al estudio' });
+        b.title = 'Te armé la consulta: revisala y enviala por mail o WhatsApp';
+        b.onclick = () => window.cpn2Ayuda && window.cpn2Ayuda.abrir({ consulta: r.estudio, origen: 'ia', pregunta }); acc.appendChild(b); }
       r.ver.forEach(v => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'ver', textContent: '📍 Ver ' + v.nombre }); b.onclick = () => irA(v); acc.appendChild(b); });
       r.seguir.forEach(s => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: s }); b.onclick = () => window.ask && window.ask(s); acc.appendChild(b); });
       div.after(acc);
