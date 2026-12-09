@@ -131,8 +131,7 @@ td{padding:7px 8px;border-bottom:1px solid #f1f2f5}
   <div class="grp">Auditor</div>
   <div class="nv" data-p="revision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Revisión<span class="bdg hide" id="bdgRev"></span></div>
   <div class="nv" data-p="analisis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Análisis de costos</div>
-  <div class="nv" data-p="param"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Parámetros</div>
-  <div class="nv" data-p="usuarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg>Usuarios</div>
+  <div class="nv" data-p="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 00-1.7-1L14.5 3h-5l-.3 2.6a7 7 0 00-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 000 2l-2 1.6 2 3.4 2.4-1a7 7 0 001.7 1l.3 2.4h5l.3-2.6a7 7 0 001.7-1l2.4 1 2-3.4-2-1.6c.1-.3.1-.6.1-1z"/></svg>Configuración</div>
  </div>
 </aside>
 
@@ -226,31 +225,9 @@ td{padding:7px 8px;border-bottom:1px solid #f1f2f5}
   <div class="pn"><div class="ph">Por concepto <span class="r hint">desvío contra el monto de referencia</span></div><div class="scroll"><table id="aCon"></table></div></div>
  </section>
 
- <!-- ===== PARÁMETROS (auditor) ===== -->
- <section class="page" id="p-param">
-  <div class="pn">
-   <div class="ph">Conceptos <span class="r" style="display:flex;gap:6px;flex-wrap:wrap"><input class="inp" id="pBus" placeholder="Buscar…" style="width:150px;padding:6px 9px"><select class="inp" id="pFil" style="width:auto;padding:6px 9px"><option value="">Todos</option><option value="ingreso">Ingresos</option><option value="egreso">Egresos</option><option value="interno">Mov. de caja</option><option value="inactivo">Desactivados</option></select><button class="btn g sm" id="pNuevo">＋ Nuevo concepto</button></span></div>
-   <div class="hint" style="margin-bottom:8px">Tocá un concepto para cambiar sus parámetros: si es costo fijo o variable, cada cuánto se carga, el centro de costo, el vencimiento, el monto esperado, el tope de alerta y qué datos se le piden al operario.</div>
-   <div class="scroll"><table id="pTabla"></table></div>
-  </div>
-  <div class="row c2">
-   <div class="pn"><div class="ph">Reglas de carga</div>
-    <form id="fGen" class="fgrid">
-     <label class="f"><span>Días para atrás que puede cargar el operario</span><input type="number" min="0" max="365" name="dias_retroactivos"></label>
-     <label class="f"><span>Horas para anular su propia carga</span><input type="number" min="0" max="365" name="horas_edicion"></label>
-     <label class="f full"><span>¿Qué cargas revisa el auditor?</span><select name="revision"><option value="alertas">Solo las que tienen alertas (tope, duplicadas, atrasadas, fuera de referencia)</option><option value="todas">Todas: quedan pendientes hasta aprobarlas</option><option value="ninguna">Ninguna: se aprueban solas</option></select></label>
-     <label class="f"><span>Medios de pago (uno por renglón)</span><textarea name="medios_pago" rows="6"></textarea></label>
-     <label class="f"><span>Turnos (uno por renglón)</span><textarea name="turnos" rows="6"></textarea></label>
-     <button class="btn g full" type="submit">Guardar reglas</button>
-    </form>
-   </div>
-   <div class="pn"><div class="ph">Cajas y cuentas <span class="r"><button class="btn sm" id="fNueva">＋ Nueva</button></span></div><div class="lst" id="pFuentes"></div></div>
-  </div>
- </section>
-
- <!-- ===== USUARIOS (auditor) ===== -->
- <section class="page" id="p-usuarios">
-  <div class="pn"><div class="ph">Usuarios del portal</div><div id="usrBox"></div></div>
+ <!-- ===== CONFIGURACIÓN (auditor): conceptos, reglas, cajas y usuarios — parametros.js ===== -->
+ <section class="page" id="p-config">
+  <div class="pn"><div id="cfgBox"></div></div>
  </section>
 </div>
 </div>
@@ -268,6 +245,7 @@ td{padding:7px 8px;border-bottom:1px solid #f1f2f5}
 <div class="toast" id="toast"></div>
 
 <script src="usuarios.js"></script>
+<script src="parametros.js"></script>
 <script>
 const API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
   ? 'http://localhost:8787' : 'https://api.elportaldecafayate.com.ar';
@@ -288,7 +266,6 @@ const ETQ = {
   tipo: { ingreso: 'Ingreso', egreso: 'Egreso', interno: 'Mov. de caja' },
   estado: { pendiente: ['wn', 'Pendiente de revisión'], aprobado: ['up', 'Aprobada'], observado: ['dn', 'Observada'], anulado: ['gr', 'Anulada'] },
 };
-const CENTROS = ['Playa', 'Refishop', 'Administración', 'General'];
 
 async function api(ruta, datos, metodo) {
   const o = { headers: { Authorization: 'Bearer ' + TOK } };
@@ -318,23 +295,23 @@ function parseImporte(s) {
 let U, INI, TIPO = 'egreso', CONC = null, CAJA = +localStorage.getItem('cpn2_caja') || null, AUD = false, USRS = [];
 
 // ---------- navegación ----------
-const TIT = { cargar: 'Cargar', registro: 'Mis cargas', cumpl: 'Pendientes del mes', revision: 'Revisión de cargas', analisis: 'Análisis de costos', param: 'Parámetros', usuarios: 'Usuarios' };
-const SOLO_AUD = ['revision', 'analisis', 'param', 'usuarios'];
+const TIT = { cargar: 'Cargar', registro: 'Mis cargas', cumpl: 'Pendientes del mes', revision: 'Revisión de cargas', analisis: 'Análisis de costos', config: 'Configuración' };
+const SOLO_AUD = ['revision', 'analisis', 'config'];
 const cargados = {};
 function ir(p) {
   if (!TIT[p] || (SOLO_AUD.includes(p) && !AUD)) p = 'cargar';
   document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
   document.querySelectorAll('aside .nv[data-p]').forEach(n => n.classList.toggle('on', n.dataset.p === p));
-  document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.p === p || (b.hasAttribute('data-mas') && ['analisis', 'param', 'usuarios'].includes(p))));
+  document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.p === p || (b.hasAttribute('data-mas') && ['analisis', 'config'].includes(p))));
   $('tit').textContent = TIT[p]; history.replaceState(null, '', '#' + p); window.scrollTo(0, 0); cerrarSheet();
-  ({ registro: verRegistro, cumpl: verCumpl, revision: verRevision, analisis: verAnalisis, param: verParam, usuarios: verUsuarios, cargar: verLateral })[p]();
+  ({ registro: verRegistro, cumpl: verCumpl, revision: verRevision, analisis: verAnalisis, config: verConfig, cargar: verLateral })[p]();
 }
 document.querySelectorAll('aside .nv[data-p]').forEach(n => n.onclick = () => ir(n.dataset.p));
 document.addEventListener('click', e => { const a = e.target.closest('[data-ir]'); if (a) { e.preventDefault(); ir(a.dataset.ir); } });
 $('tabbar').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.hasAttribute('data-mas')) {
-    abrirSheet(`<h3>Más opciones<button onclick="cerrarSheet()">✕</button></h3>` + ['analisis', 'param', 'usuarios'].map(p => `<div class="nv" data-ir="${p}" style="padding:13px 10px;font-size:15px">${TIT[p]}</div>`).join('') +
+    abrirSheet(`<h3>Más opciones<button onclick="cerrarSheet()">✕</button></h3>` + ['analisis', 'config'].map(p => `<div class="nv" data-ir="${p}" style="padding:13px 10px;font-size:15px">${TIT[p]}</div>`).join('') +
       `<div class="nv" id="mAdm" style="padding:13px 10px;font-size:15px">↗ Ir al panel de Administración</div>`);
     $('mAdm').onclick = () => cambiarPanel('admin');
   } else ir(b.dataset.p);
@@ -576,93 +553,8 @@ async function verAnalisis() {
       return `<tr><td><b>${esc(c.nombre)}</b></td><td>${ETQ.tipo[c.tipo]}</td><td>${c.tipo === 'egreso' ? ETQ.comportamiento[c.comportamiento] : '–'}</td><td>${ETQ.naturaleza[c.naturaleza]}</td><td>${esc(c.centro)}</td><td>${ETQ.frecuencia[c.frecuencia]}</td><td class="n">${c.n}</td><td class="n">${f$(c.total)}</td><td class="n">${c.monto_referencia ? f$(c.monto_referencia) : '–'}</td><td class="n">${dv == null ? '–' : `<span class="chip ${dv > .2 ? 'dn' : dv < -.2 ? 'wn' : 'up'}">${dv > 0 ? '+' : ''}${pc(dv)}</span>`}</td></tr>`; }).join('');
 }
 
-// ---------- parámetros (auditor) ----------
-let PARAM;
-['pBus', 'pFil'].forEach(i => $(i).oninput = dibujarParam);
-async function verParam() {
-  PARAM = await api('/api/carga/inicio', { todos: true }, 'GET');
-  if (!PARAM.ok) return toast(PARAM.error, true);
-  dibujarParam();
-  const P = PARAM.parametros, F = $('fGen');
-  F.dias_retroactivos.value = P.dias_retroactivos; F.horas_edicion.value = P.horas_edicion; F.revision.value = P.revision;
-  F.medios_pago.value = (P.medios_pago || []).join('\n'); F.turnos.value = (P.turnos || []).join('\n');
-  $('pFuentes').innerHTML = PARAM.fuentes.map(x => `<div class="it" data-f="${x.id}" style="cursor:pointer"><div class="t"><b>${esc(x.nombre)}</b><small>${esc(x.tipo)} · ${esc(x.centro)}${x.solo_auditor ? ' · solo auditor' : ''}</small></div><div>${x.activo ? '<span class="chip up">Activa</span>' : '<span class="chip gr">Desactivada</span>'}</div></div>`).join('');
-}
-function dibujarParam() {
-  const q = $('pBus').value.trim().toLowerCase(), fl = $('pFil').value;
-  const L = PARAM.conceptos.filter(c => (!q || (c.nombre + ' ' + c.categoria).toLowerCase().includes(q)) && (fl === 'inactivo' ? !c.activo : (!fl || c.tipo === fl)));
-  $('pTabla').innerHTML = '<tr><th>Concepto</th><th>Tipo</th><th>Costo</th><th>Frecuencia</th><th>Naturaleza</th><th>Centro</th><th class="n">Vence</th><th class="n">Referencia</th><th>Pide</th><th>Carga</th></tr>' +
-    L.map(c => `<tr data-c="${c.id}" style="cursor:pointer;${c.activo ? '' : 'opacity:.5'}"><td><b>${esc(c.nombre)}</b><br><span class="mono">${esc(c.categoria)}${c.linea_cf ? ' → ' + esc(c.linea_cf) : ''}</span></td><td>${ETQ.tipo[c.tipo]}</td>
-      <td>${c.tipo === 'egreso' ? `<span class="chip ${c.comportamiento === 'fijo' ? 'nt' : c.comportamiento === 'variable' ? 'wn' : 'gr'}">${ETQ.comportamiento[c.comportamiento]}</span>` : '–'}</td><td>${ETQ.frecuencia[c.frecuencia]}</td><td>${ETQ.naturaleza[c.naturaleza]}</td><td>${esc(c.centro)}</td>
-      <td class="n">${c.dia_vencimiento ? 'día ' + c.dia_vencimiento : '–'}</td><td class="n">${c.monto_referencia ? f$(c.monto_referencia) : '–'}</td>
-      <td class="mono">${[c.pide_comprobante && 'comprob.', c.pide_observacion && 'observ.', c.pide_turno && 'turno'].filter(Boolean).join(', ') || '–'}</td><td>${c.quien_carga === 'auditor' ? 'Auditor' : 'Operario'}</td></tr>`).join('');
-}
-$('pTabla').onclick = e => { const tr = e.target.closest('tr[data-c]'); if (tr) editarConcepto(PARAM.conceptos.find(c => c.id === +tr.dataset.c)); };
-$('pNuevo').onclick = () => editarConcepto({ tipo: 'egreso', comportamiento: 'variable', naturaleza: 'operativo', frecuencia: 'eventual', centro: 'General', controlable: true, quien_carga: 'operario', activo: true, orden: 100 });
-const opts = (obj, v) => Object.entries(obj).filter(([k]) => k !== 'sin_clasificar').map(([k, t]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${t}</option>`).join('');
-function editarConcepto(c) {
-  const lineas = ['Ventas en efectivo', 'Ventas tienda/lubricantes', 'Otros ingresos', 'Compra combustible', 'Compra tienda/lubricantes', 'Sueldos + Cargas Sociales', 'Servicios (luz,agua,teléfono)', 'Flete', 'Camión propio', 'Honorarios', 'Mantenimiento', 'Seguro', 'Varios', 'Gastos bancarios', 'Proyecto de Inversión', 'Cambio de Imagen REFIPLUS', 'Impuestos', 'Préstamos recibidos', 'Pago préstamo BANCARIO', 'Pago préstamo NO BANCARIO', 'Aportes / Retiros socios'];
-  const ck = (n, t) => `<label class="chk"><input type="checkbox" name="${n}" ${c[n] ? 'checked' : ''}> ${t}</label>`;
-  abrirSheet(`<h3>${c.id ? 'Editar concepto' : 'Nuevo concepto'}<button type="button" onclick="cerrarSheet()">✕</button></h3>
-   <form id="fConc" class="fgrid" autocomplete="off">
-    <label class="f"><span class="req">Nombre</span><input name="nombre" maxlength="60" value="${esc(c.nombre || '')}" required></label>
-    <label class="f"><span class="req">Categoría</span><input name="categoria" maxlength="60" value="${esc(c.categoria || '')}" required list="lCat"></label>
-    <label class="f"><span>Tipo</span><select name="tipo">${opts(ETQ.tipo, c.tipo)}</select></label>
-    <label class="f"><span>Comportamiento del costo</span><select name="comportamiento">${opts(ETQ.comportamiento, c.comportamiento)}</select></label>
-    <label class="f"><span>Frecuencia de carga</span><select name="frecuencia">${opts(ETQ.frecuencia, c.frecuencia)}</select></label>
-    <label class="f"><span>Naturaleza</span><select name="naturaleza">${opts(ETQ.naturaleza, c.naturaleza)}</select></label>
-    <label class="f"><span>Centro de costo</span><select name="centro">${CENTROS.map(x => `<option ${x === c.centro ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
-    <label class="f"><span>Línea del cash flow</span><select name="linea_cf"><option value="">— ninguna —</option>${lineas.map(x => `<option ${x === c.linea_cf ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
-    <label class="f"><span>Día de vencimiento (1–31)</span><input name="dia_vencimiento" type="number" min="1" max="31" value="${c.dia_vencimiento || ''}"></label>
-    <label class="f"><span>Monto de referencia por mes</span><input name="monto_referencia" inputmode="decimal" value="${c.monto_referencia != null ? (+c.monto_referencia).toLocaleString('es-AR') : ''}" placeholder="Lo esperado / presupuesto"></label>
-    <label class="f"><span>Tope de alerta por carga</span><input name="tope_alerta" inputmode="decimal" value="${c.tope_alerta != null ? (+c.tope_alerta).toLocaleString('es-AR') : ''}" placeholder="Si se supera, va a revisión"></label>
-    <label class="f"><span>Caja sugerida</span><select name="fuente_id"><option value="">— ninguna —</option>${PARAM.fuentes.map(x => `<option value="${x.id}" ${x.id === c.fuente_id ? 'selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select></label>
-    <label class="f"><span>¿Quién lo carga?</span><select name="quien_carga"><option value="operario" ${c.quien_carga === 'operario' ? 'selected' : ''}>Operario (y auditor)</option><option value="auditor" ${c.quien_carga === 'auditor' ? 'selected' : ''}>Solo el auditor</option></select></label>
-    <label class="f"><span>Orden en la lista</span><input name="orden" type="number" value="${c.orden || 100}"></label>
-    <label class="f full"><span>Ayuda para el operario</span><input name="ayuda" maxlength="200" value="${esc(c.ayuda || '')}" placeholder="Ej.: cargá el número de remito"></label>
-    <div class="full" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${ck('pide_comprobante', 'Pide n° de comprobante')}${ck('pide_observacion', 'Pide observación')}${ck('pide_turno', 'Pide turno')}${ck('controlable', 'Gasto controlable (se puede reducir)')}${ck('activo', 'Activo')}</div>
-    <button class="btn g full" type="submit">Guardar</button>
-   </form>
-   <datalist id="lCat">${[...new Set(PARAM.conceptos.map(x => x.categoria))].sort().map(x => `<option value="${esc(x)}">`).join('')}</datalist>`);
-  $('fConc').onsubmit = async e => {
-    e.preventDefault();
-    const F = e.target, d = { id: c.id || '' };
-    ['nombre', 'categoria', 'tipo', 'comportamiento', 'frecuencia', 'naturaleza', 'centro', 'linea_cf', 'dia_vencimiento', 'fuente_id', 'quien_carga', 'orden', 'ayuda'].forEach(k => d[k] = F[k].value);
-    for (const k of ['monto_referencia', 'tope_alerta']) { const v = F[k].value.trim(); if (v) { d[k] = parseImporte(v); if (isNaN(d[k])) return toast('Revisá el importe de ' + k.replace('_', ' '), true); } else d[k] = ''; }
-    ['pide_comprobante', 'pide_observacion', 'pide_turno', 'controlable', 'activo'].forEach(k => d[k] = F[k].checked);
-    const r = await api('/api/param/concepto', d);
-    if (!r.ok) return toast(r.error, true);
-    toast('Concepto guardado'); cerrarSheet(); verParam(); cargarInicio();
-  };
-}
-$('fGen').onsubmit = async e => {
-  e.preventDefault(); const F = e.target;
-  const lista = t => t.split('\n').map(x => x.trim()).filter(Boolean);
-  const r = await api('/api/param/general', { dias_retroactivos: +F.dias_retroactivos.value, horas_edicion: +F.horas_edicion.value, revision: F.revision.value, medios_pago: lista(F.medios_pago.value), turnos: lista(F.turnos.value) });
-  if (!r.ok) return toast(r.error, true);
-  toast('Reglas guardadas'); cargarInicio();
-};
-function editarFuente(x) {
-  abrirSheet(`<h3>${x.id ? 'Editar caja / cuenta' : 'Nueva caja / cuenta'}<button type="button" onclick="cerrarSheet()">✕</button></h3>
-   <form id="fFue" class="fgrid">
-    <label class="f full"><span class="req">Nombre</span><input name="nombre" maxlength="60" value="${esc(x.nombre || '')}" required></label>
-    <label class="f"><span>Tipo</span><select name="tipo">${['caja', 'banco', 'billetera'].map(t => `<option ${t === x.tipo ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <label class="f"><span>Centro</span><select name="centro">${CENTROS.map(t => `<option ${t === x.centro ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <label class="chk"><input type="checkbox" name="activo" ${x.activo !== false ? 'checked' : ''}> Activa</label>
-    <label class="chk"><input type="checkbox" name="solo_auditor" ${x.solo_auditor ? 'checked' : ''}> Solo la usa el auditor</label>
-    <button class="btn g full" type="submit">Guardar</button></form>`);
-  $('fFue').onsubmit = async e => {
-    e.preventDefault(); const F = e.target;
-    const r = await api('/api/param/fuente', { id: x.id || '', nombre: F.nombre.value, tipo: F.tipo.value, centro: F.centro.value, activo: F.activo.checked, solo_auditor: F.solo_auditor.checked });
-    if (!r.ok) return toast(r.error, true);
-    toast('Guardado'); cerrarSheet(); verParam(); cargarInicio();
-  };
-}
-$('pFuentes').onclick = e => { const it = e.target.closest('[data-f]'); if (it) editarFuente(PARAM.fuentes.find(x => x.id === +it.dataset.f)); };
-$('fNueva').onclick = () => editarFuente({ tipo: 'caja', centro: 'General' });
-
-// ---------- usuarios (auditor) ----------
-let USR;
-function verUsuarios() { if (!USR) USR = Usuarios.montar($('usrBox'), { api: API, token: TOK }); else USR.recargar(); }
+// ---------- configuración (auditor): módulo compartido con el panel de Administración ----------
+let CFG;
+function verConfig() { if (!CFG) CFG = Parametros.montar($('cfgBox'), { api: API, token: TOK, alGuardar: cargarInicio }); else CFG.recargar(); }
 </script>
 </body></html>

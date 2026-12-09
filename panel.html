@@ -194,10 +194,9 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  <div class="nv" data-p="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg>Impuestos<span class="pro">CPN²</span></div>
  <div class="grp">Operación</div>
  <div class="nv" data-p="mov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>Movimientos</div>
- <div class="nv solo-aud" data-p="usuarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg>Usuarios</div>
  <div class="nv" data-p="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Control de calidad<span class="pro">CPN²</span></div>
  <div class="aside-bot">
-  <div class="nv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 00-1.7-1L14.5 3h-5l-.3 2.6a7 7 0 00-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 000 2l-2 1.6 2 3.4 2.4-1a7 7 0 001.7 1l.3 2.4h5l.3-2.6a7 7 0 001.7-1l2.4 1 2-3.4-2-1.6c.1-.3.1-.6.1-1z"/></svg>Configuración</div>
+  <div class="nv solo-aud" data-p="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 00-1.7-1L14.5 3h-5l-.3 2.6a7 7 0 00-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 000 2l-2 1.6 2 3.4 2.4-1a7 7 0 001.7 1l.3 2.4h5l.3-2.6a7 7 0 001.7-1l2.4 1 2-3.4-2-1.6c.1-.3.1-.6.1-1z"/></svg>Configuración</div>
   <div class="nv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4M12 17h.01"/></svg>Ayuda del estudio</div>
   <div class="cli"><div class="av">PC</div><div><b>El Portal de Cafayate</b><small>Estación · Refishop</small></div></div>
  </div>
@@ -296,9 +295,9 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
   <div class="pn"><div class="alert"><span class="ic" style="background:#e9f9ef">✓</span><div><b>Con CPN²</b> el informe se genera desde los mismos datos validados del tablero: el PDF, el tablero y el asistente IA siempre dicen lo mismo.</div></div></div>
  </section>
 
- <!-- USUARIOS (solo auditor) -->
- <section class="page" id="p-usuarios">
-  <div class="pn"><div class="ph">Usuarios del portal <span class="r mono">alta con DNI · clave inicial 12345</span></div><div id="usrBox"></div></div>
+ <!-- CONFIGURACIÓN (solo auditor): conceptos y parámetros, reglas de carga, cajas y usuarios — parametros.js -->
+ <section class="page" id="p-config">
+  <div class="pn"><div class="ph">Configuración <span class="r mono">parámetros para la toma de decisión</span></div><div id="cfgBox"></div></div>
  </section>
 
  <!-- IA page -->
@@ -333,7 +332,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
 // Navegación del celular: reusa el menú lateral (mismo comportamiento) en una barra de pestañas y una hoja "Más".
 (function(){
  const tabbar=document.getElementById('tabbar'),sheet=document.getElementById('sheet'),bg=document.getElementById('sheetbg');
- const TIT={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',usuarios:'Usuarios'};
+ const TIT={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',config:'Configuración'};
  const ENTAB=['resumen','caja','anual','mov'];
  // la hoja "Más" muestra todas las secciones del menú lateral
  document.querySelectorAll('aside .nv[data-p], aside .grp').forEach(el=>{
@@ -352,7 +351,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  bg.addEventListener('click',cerrar);
  if(matchMedia('(max-width:760px)').matches){const q=document.getElementById('q');if(q)q.placeholder='Preguntale a la IA sobre tu negocio…'}
  // si se entra con #seccion en la dirección, marcar la pestaña que corresponde
- window.addEventListener('load',()=>{const h=location.hash.slice(1);if(TIT[h])marcar(h)});
+ {const f=()=>{const h=location.hash.slice(1);if(TIT[h])marcar(h)};document.readyState==='complete'?f():window.addEventListener('load',f)}
 })();
 </script>
 <div id="cargando" style="position:fixed;inset:0;background:#f4f5f7;display:grid;place-items:center;z-index:9999;font:14px Inter,system-ui,sans-serif;color:#7a7f8c">Cargando tu tablero…</div>
@@ -379,10 +378,10 @@ const M=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'
 const I=D.ppto.INGRESOS,E=D.ppto.EGRESOS,s9=a=>a.slice(0,9).reduce((x,y)=>x+y,0),s12=a=>a.reduce((x,y)=>x+y,0);
 
 // nav
-const NAMES={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',usuarios:'Usuarios'};
-function go(p){document.querySelectorAll('.nv').forEach(x=>x.classList.toggle('on',x.dataset.p===p&&(p!=='resumen'||x.classList.contains('sub'))));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));crumb.textContent=NAMES[p];history.replaceState(null,'','#'+p);Object.values(Chart.instances).forEach(c=>{c.resize();c.update('none')});if(p==='ia')openChat();if(p==='usuarios'&&window.montarUsuarios)montarUsuarios();window.scrollTo(0,0)}
+const NAMES={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',config:'Configuración'};
+function go(p){document.querySelectorAll('.nv').forEach(x=>x.classList.toggle('on',x.dataset.p===p&&(p!=='resumen'||x.classList.contains('sub'))));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));crumb.textContent=NAMES[p];history.replaceState(null,'','#'+p);Object.values(Chart.instances).forEach(c=>{c.resize();c.update('none')});if(p==='ia')openChat();if(p==='config'&&window.montarConfig)montarConfig();window.scrollTo(0,0)}
 document.querySelectorAll('.nv[data-p]').forEach(a=>a.onclick=()=>go(a.dataset.p));
-window.addEventListener('load',()=>{const h=location.hash.slice(1);if(NAMES[h])go(h)});
+{const f=()=>{const h=location.hash.slice(1);if(NAMES[h])go(h)};document.readyState==='complete'?f():window.addEventListener('load',f)}
 
 // tickers
 const spark=(el,data,col)=>new Chart(el,{type:'line',data:{labels:data.map((_,i)=>i),datasets:[{data,borderColor:col,borderWidth:1.6,pointRadius:0,tension:.35,fill:true,backgroundColor:col+'14'}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}});
@@ -506,6 +505,7 @@ fetch(API+'/api/status').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ia)iaMode.text
 
 </script>
 <script src="usuarios.js"></script>
+<script src="parametros.js"></script>
 <script>
 const API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
   ? 'http://localhost:8787' : 'https://api.elportaldecafayate.com.ar';
@@ -535,7 +535,7 @@ const salir=()=>{sessionStorage.removeItem('cpn2_token');location.replace('./');
   }
   if(u.puede_gestionar_usuarios){
     document.body.classList.add('es-aud');
-    let us; window.montarUsuarios=()=>{if(!window.Usuarios)return;if(us)us.recargar();else us=Usuarios.montar(document.getElementById('usrBox'),{api:API,token:TOK});};
+    let cf; window.montarConfig=()=>{if(!window.Parametros)return;if(cf)cf.recargar();else cf=Parametros.montar(document.getElementById('cfgBox'),{api:API,token:TOK});};
   }
   r=await fetch(API+'/api/data',{headers:H});
   if(!r.ok) return salir();
