@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Portal Cafayate"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" type="image/png" href="icono-192.png">
 <title>Ingresar · El Portal de Cafayate</title>
 <meta name="robots" content="noindex">
 <style>
@@ -45,6 +45,8 @@ label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px;color:#3a3f
 .wa svg{width:16px;height:16px}.wa:hover{background:#dcf5e5}
 .ml{color:var(--mu);font-size:11.5px;text-align:center;text-decoration:none}.ml:hover{color:var(--ac)}
 @media (max-width:480px){.main{padding:24px 20px}}
+/* celular: pantalla completa, como una app */
+@media (max-width:760px){html,body{background:#fff;-webkit-tap-highlight-color:transparent}.wrap{place-items:start center;padding:calc(28px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom))}.main{border:0;box-shadow:none;border-radius:0;padding:8px 22px}.fld input{font-size:16px;padding:13px 0}.btn{padding:14px;font-size:15px;border-radius:12px}.lnk{font-size:14px;padding:6px 0}}
 .hint{font-size:12.5px;color:#5b4ee6;min-height:0;margin-top:4px;cursor:pointer}.hint:empty{display:none}
 </style>
 </head>
