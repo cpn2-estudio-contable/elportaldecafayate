@@ -19,10 +19,15 @@
   .us-acc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
   .us-acc select{border:1px solid #e8e9ee;border-radius:8px;padding:6px 8px;font:inherit;font-size:12.5px;background:#fff}
   .us-acc .us-btn{padding:6px 9px;font-size:12px}
+  .us-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+  .us-rol{border:1px solid #e8e9ee;border-radius:11px;padding:10px 12px}.us-rol b{font-size:13.5px}.us-rol small{color:#7a7f8c;font-size:11.5px;margin-left:4px}
+  .us-rol ul{list-style:none;margin:6px 0 0;padding:0;font-size:12px}.us-rol li{padding:2px 0;color:#3a3f4b}.us-rol li.no{color:#b0b3bd;text-decoration:line-through}
+  .us-tit{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;text-transform:uppercase;color:#7a7f8c;margin:0 0 8px}
   .us-nota{font-size:12px;color:#7a7f8c;background:#f6f6f9;border-radius:9px;padding:9px 11px;margin-top:10px}
   @media (max-width:760px){
     .us-form{grid-template-columns:1fr 1fr}.us-form label:first-child{grid-column:1/-1}.us-form .us-btn{grid-column:1/-1;padding:12px}
     .us-form input,.us-form select{font-size:16px}
+    .us-roles{grid-template-columns:minmax(0,1fr)}
     .us-it{grid-template-columns:34px 1fr}.us-acc{grid-column:1/-1;justify-content:flex-start}
   }`;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,6 +42,9 @@
       return r.json().catch(() => ({ ok: false, error: 'Error de conexión' }));
     };
     el.innerHTML = `
+      <div class="us-tit">Roles y qué puede hacer cada uno</div>
+      <div class="us-roles"></div>
+      <div class="us-tit">Agregar persona</div>
       <form class="us-form" autocomplete="off">
         <label>Nombre y apellido<input name="nombre" required maxlength="80" placeholder="Ej.: Juan Pérez"></label>
         <label>DNI<input name="dni" required inputmode="numeric" maxlength="10" placeholder="Sin puntos"></label>
@@ -45,6 +53,7 @@
       </form>
       <div class="us-msg"></div>
       <div class="us-nota">Ingresa con su DNI y la contraseña <b>12345</b>. En el primer ingreso el sistema le pide cambiarla.</div>
+      <div class="us-tit" style="margin-top:16px">Personas</div>
       <div class="us-list"></div>`;
     const form = el.querySelector('form'), msg = el.querySelector('.us-msg'), list = el.querySelector('.us-list');
     const aviso = (t, ok) => { msg.textContent = t; msg.className = 'us-msg ' + (ok ? 'ok' : 'er'); };
@@ -54,6 +63,10 @@
       const r = await api('/api/usuarios');
       if (!r.ok) { list.innerHTML = `<div class="us-msg er">${esc(r.error || 'No se pudo cargar')}</div>`; return; }
       roles = r.roles;
+      const PERM = [['puede_cargar', 'Carga gastos e ingresos (panel Operario)'], ['puede_ver_reportes', 'Ve el tablero de Administración'],
+        ['puede_ver_auditoria', 'Revisa y aprueba las cargas'], ['puede_gestionar_usuarios', 'Configura: usuarios, conceptos, reglas y cajas']];
+      el.querySelector('.us-roles').innerHTML = roles.slice().reverse().map(x => `<div class="us-rol"><b>${esc(x.nombre)}</b>${x.usuarios != null ? `<small>${x.usuarios} activo${x.usuarios == 1 ? '' : 's'}</small>` : ''}
+        <ul>${PERM.map(([k, t]) => x[k] === undefined ? '' : `<li class="${x[k] ? '' : 'no'}">${x[k] ? '✓' : '✕'} ${t}</li>`).join('')}</ul></div>`).join('');
       const sel = form.querySelector('select');
       if (!sel.options.length) sel.innerHTML = roles.map(x => `<option value="${esc(x.codigo)}">${esc(x.nombre)}</option>`).join('');
       list.innerHTML = r.usuarios.map(u => {
