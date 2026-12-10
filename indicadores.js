@@ -77,6 +77,7 @@
   const U = d => d.umbrales || {};
   const L = d => (d.liquidez && d.liquidez.actual) || {};
   const E = d => (d.equilibrio && d.equilibrio.actual) || {};
+  const K = d => (d.ciclo && d.ciclo.actual) || {};
 
   // ---------- textos fijos de cada indicador: qué es, fórmula y cómo se lee ----------
   const INFO = {
@@ -84,6 +85,8 @@
       pregunta: 'Explicame la Liquidez de corto plazo de este mes: el dato, la cuenta, qué la compone, qué significa para el negocio y qué harías.' },
     pe: { titulo: 'Punto de equilibrio', id: 'indPE', icono: 'balanza',
       pregunta: 'Explicame el Punto de equilibrio en m³ de este mes: cuántos m³ hay que vender, la cuenta, qué costos lo forman, qué significa y qué harías.' },
+    ciclo: { titulo: 'Ciclo de caja', id: 'indCiclo', icono: 'ciclo',
+      pregunta: 'Explicame el Ciclo de caja de este mes: días de pago a Refinor y SSR, días de cobro de tarjetas y remitos, días de stock, el ciclo resultante y la cobertura de cuotas de préstamos. La cuenta de cada uno, qué significa para el negocio y qué harías.' },
     ipc: { titulo: 'Pesos constantes', id: 'indIPC', icono: 'evolucion',
       pregunta: 'Explicame la evolución del año en Pesos constantes (ajustada por IPC): qué cambia contra los pesos nominales, qué meses fueron mejores en términos reales y qué conclusión sacás.' },
   };
@@ -97,6 +100,7 @@
     <div class="row c4" id="indK"></div>
     <div class="pn" id="indLiq"><div class="ph">Liquidez de corto plazo <span class="r mono" id="indLiqR"></span></div><div id="indLiqB"></div></div>
     <div class="pn" id="indPE"><div class="ph">Punto de equilibrio <span class="r mono">en m³ de combustible</span></div><div id="indPEB"></div></div>
+    <div class="pn" id="indCiclo"><div class="ph">Ciclo de caja y cobertura de cuotas <span class="r mono" id="indCicloR"></span></div><div id="indCicloB"></div></div>
     <div class="pn" id="indIPC"><div class="ph">Pesos constantes <span class="r mono" id="indIPCR"></span></div><div id="indIPCB"></div></div>
     <div class="pn" id="indCarga" style="display:none"><div class="ph">Cargar datos <span class="r mono">sólo estudio</span></div><div id="indCargaB"></div></div>`;
     const sel = box.querySelector('#indMes'); sel.value = per.mes;
@@ -112,7 +116,7 @@
     }
     const base = d.ipc && d.ipc.base;
     box.querySelector('#indBase').textContent = base ? base.texto : 'pesos corrientes (falta el IPC)';
-    pintarFaltantes(d); pintarKpis(d); pintarLiq(d); pintarPE(d); pintarIPC(d);
+    pintarFaltantes(d); pintarKpis(d); pintarLiq(d); pintarPE(d); pintarCiclo(d); pintarIPC(d);
     const aud = document.body.classList.contains('es-aud');
     box.querySelector('#indCarga').style.display = aud ? '' : 'none';
     if (aud && !cargaAbierta) box.querySelector('#indCargaB').innerHTML =
@@ -232,6 +236,55 @@
           g.fillText(m.t, x + (g.textAlign === 'right' ? -4 : 4), top + 10 + i * 13); });
         g.restore(); } }]
     });
+  }
+
+  // ---------- Ciclo de caja y cobertura de cuotas ----------
+  const fd = v => nn(v) ? fn(v, 1) + ' días' : 's/d';
+  function pintarCiclo(d) {
+    const k = K(d), u = U(d), serie = ((d.ciclo && d.ciclo.meses) || []).filter(x => nn(x.ciclo_caja));
+    document.getElementById('indCicloR').textContent = 'al cierre de ' + mesTxt(d.mes);
+    const ok = nn(k.ciclo_caja), cob = estado(k.cobertura_cuotas, u.cobertura_cuotas);
+    const base = k.base_costo === 'volumen' ? 'costo de compra de los m³ vendidos' : k.base_costo === 'cash_flow' ? 'lo pagado en "Compra combustible" (faltan los m³)' : 'sin dato';
+    document.getElementById('indCicloB').innerHTML = `<div class="ind-g">
+      <div><div class="mono" style="margin-bottom:6px">${serie.length ? 'Días de stock, de cobro y de pago por mes' : 'Ciclo de caja'}</div><div class="box">${serie.length ? '<canvas id="cIndCiclo"></canvas>'
+        : `<div class="ind-vacio">Para los días de pago, cobro y stock falta cargar las deudas y créditos al cierre de ${esc(MESES[d.mes - 1])} (Refinor, SSR, tarjetas y remitos a cobrar, stock en tanques).${nn(k.cobertura_cuotas) ? '<br>La cobertura de cuotas ya se calcula con el cash flow: está abajo.' : ''}</div>`}</div></div>
+      <div class="scroll" style="max-height:330px"><table class="ind-t">
+        <tr><th>Cómo se arma</th><th class="n">Importe</th></tr>
+        <tr><td colspan=2 class="ind-sub">Base diaria del mes (${k.dias || 's/d'} días)</td></tr>
+        <tr><td>Costo del combustible del mes<br><small class="mu">${esc(base)}</small></td><td class="n">${f$(k.costo_combustible)}</td></tr>
+        <tr><td>÷ días = costo diario</td><td class="n">${f$(k.costo_diario)}</td></tr>
+        <tr><td>Cobranzas con demora (tarjetas, QR, remitos)</td><td class="n">${f$(k.cobros_diferidos)}</td></tr>
+        <tr><td>÷ días = cobranza diaria</td><td class="n">${f$(k.cobro_diario)}</td></tr>
+        <tr><td colspan=2 class="ind-sub">Saldos al cierre</td></tr>
+        <tr><td>Deuda con Refinor y SSR</td><td class="n">${k.hay_posicion ? f$(k.deuda_combustible) : 'falta cargar'}</td></tr>
+        <tr><td>Tarjetas y remitos a cobrar</td><td class="n">${k.hay_posicion ? f$(k.a_cobrar) : 'falta cargar'}</td></tr>
+        <tr><td>Stock de combustible en tanques</td><td class="n">${k.hay_posicion ? f$(k.stock_combustible) : 'falta cargar'}</td></tr>
+        <tr class="tot"><td>Ciclo de caja</td><td class="n">${fd(k.ciclo_caja)}</td></tr>
+        <tr><td colspan=2 class="ind-sub">Cobertura de cuotas (cash flow del mes)</td></tr>
+        <tr><td>Resultado operativo</td><td class="n">${f$(k.resultado_operativo)}</td></tr>
+        <tr><td>Inversiones incluidas (imagen, proyecto)</td><td class="n">${f$(k.inversiones)}</td></tr>
+        <tr><td>Cuotas de préstamos pagadas</td><td class="n">${f$(k.cuotas)}</td></tr>
+        <tr class="tot"><td>Cobertura de cuotas</td><td class="n">${nn(k.cobertura_cuotas) ? fn(k.cobertura_cuotas) + ' veces' : 's/d'}</td></tr>
+      </table></div></div>
+      <div class="ind-f">
+        <div><b>Días de pago: ${fd(k.dias_pago)}</b><code>deuda Refinor + SSR / costo diario</code><br>Cuántos días de compras de combustible le debe el Portal a sus proveedores: es el crédito que le dan.</div>
+        <div><b>Días de cobro: ${fd(k.dias_cobro)}</b><code>tarjetas y remitos a cobrar / cobranza diaria</code><br>Cuántos días de ventas con tarjeta, QR y remito están vendidos pero todavía no entraron.</div>
+        <div><b>Días de stock: ${fd(k.dias_stock)}</b><code>stock en tanques / costo diario</code><br>Para cuántos días de venta alcanza el combustible que hay en los tanques.</div>
+      </div>
+      <div class="ind-f" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div><b>Ciclo de caja: ${fd(k.ciclo_caja)}</b><code>días de stock + días de cobro − días de pago</code><br>Cuántos días tiene que poner plata propia el negocio entre que paga el combustible y lo cobra. Negativo: lo financian los proveedores.</div>
+        <div><b>Cobertura de cuotas: ${nn(k.cobertura_cuotas) ? fn(k.cobertura_cuotas) + ' ' + chip(cob) : 's/d'}</b><code>resultado operativo / cuotas de préstamos</code><br>Cuántas veces la operación del mes paga las cuotas. Menos de 1: las cuotas se pagan con otra plata.${nn(k.cobertura_sin_inversiones) ? ` Sin las inversiones del mes: ${fn(k.cobertura_sin_inversiones)}.` : ''}</div>
+      </div>
+      <p class="ind-lee"><cpn-i n="idea"></cpn-i> ${ok
+        ? `El combustible pasa <b>${fd(k.dias_stock)}</b> en los tanques y, una vez vendido, la plata de tarjetas y remitos tarda <b>${fd(k.dias_cobro)}</b> en entrar. Refinor y SSR dan <b>${fd(k.dias_pago)}</b> de plazo. ${k.ciclo_caja > 0 ? `Quedan <b>${fd(k.ciclo_caja)}</b> que el negocio financia con su propia caja: cada día menos de ciclo libera unos <b>${fM(k.costo_diario)}</b>.` : `El ciclo es negativo: los proveedores financian la operación, por eso cualquier atraso en sus pagos pega enseguida en la caja.`}`
+        : 'El ciclo de caja dice cuántos días hay que financiar el combustible entre que se paga y se cobra. Se calcula apenas se cargan las deudas y créditos al cierre del mes.'}
+        ${nn(k.cobertura_cuotas) ? ` La operación del mes ${k.cobertura_cuotas >= 1 ? `cubre las cuotas de préstamos <b>${fn(k.cobertura_cuotas)} veces</b>.` : `<b>no alcanza</b> para pagar las cuotas de préstamos (cobertura ${fn(k.cobertura_cuotas)}): se pagaron con préstamos nuevos, aportes o caja acumulada.`}` : ''}</p>`;
+    if (!serie.length) { if (graf.cIndCiclo) { graf.cIndCiclo.destroy(); delete graf.cIndCiclo; } return; }
+    dibujar('cIndCiclo', { type: 'bar', data: { labels: serie.map(x => MC[x.mes - 1]), datasets: [
+      { label: 'Días de stock', data: serie.map(x => x.dias_stock), backgroundColor: C1 },
+      { label: 'Días de cobro', data: serie.map(x => x.dias_cobro), backgroundColor: C2 },
+      { label: 'Días de pago', data: serie.map(x => x.dias_pago), backgroundColor: C3 }].map(s => ({ ...s, borderRadius: 4, barPercentage: .7 })) },
+      options: opciones(c => ` ${c.dataset.label}   ${fn(c.raw, 1)}`, v => v + ' d', c => { const x = serie[c[0].dataIndex]; return `${MC[x.mes - 1]} · ciclo ${fn(x.ciclo_caja, 1)} días`; }) });
   }
 
   // ---------- Pesos constantes ----------
@@ -384,6 +437,11 @@
         ['Margen por m³', f$(e.margen_contribucion_m3)], ['Fijos netos del mes', f$(e.costos_fijos_netos)], ['Cuotas de préstamos', f$(e.servicio_deuda)], ['Margen de seguridad', fp(e.margen_seguridad)]])
         + `<div class="fx">fijos netos / margen por m³ = ${f$(e.costos_fijos_netos)} / ${f$(e.margen_contribucion_m3)} = ${fn(e.pe_m3, 1)} m³</div>`
         : kv([['Costos fijos del mes', e.hay_cash_flow ? f$(e.costos_fijos) : 'falta el cash flow'], ['Cuotas de préstamos', e.hay_cash_flow ? f$(e.servicio_deuda) : 'falta el cash flow'], ['m³ vendidos', 'falta cargar']]) + '<div class="fx">Falta cargar los m³ vendidos con su venta y costo.</div>'); }
+    if (tipo === 'ciclo') { const k = K(d), ok = nn(k.ciclo_caja);
+      return `<h5><cpn-i n="ciclo"></cpn-i> Ciclo de caja · ${esc(mesTxt(d.mes))} ${nn(k.cobertura_cuotas) ? chip(estado(k.cobertura_cuotas, u.cobertura_cuotas)) : ''}</h5>` + kv([
+        ['Días de stock', ok ? fd(k.dias_stock) : 'falta cargar'], ['+ Días de cobro', ok ? fd(k.dias_cobro) : 'falta cargar'], ['− Días de pago a Refinor/SSR', ok ? fd(k.dias_pago) : 'falta cargar'],
+        ['= Ciclo de caja', ok ? fd(k.ciclo_caja) : 's/d'], ['Cobertura de cuotas', nn(k.cobertura_cuotas) ? fn(k.cobertura_cuotas) + ' veces' : 's/d'], ['Sin inversiones del mes', nn(k.cobertura_sin_inversiones) ? fn(k.cobertura_sin_inversiones) + ' veces' : 's/d']])
+        + `<div class="fx">${ok ? `${fn(k.dias_stock, 1)} + ${fn(k.dias_cobro, 1)} − ${fn(k.dias_pago, 1)} = ${fn(k.ciclo_caja, 1)} días` : 'Falta cargar deudas y créditos al cierre para los días.'}${nn(k.cobertura_cuotas) ? `<br>${f$(k.resultado_operativo)} / ${f$(k.cuotas)} = ${fn(k.cobertura_cuotas)}` : ''}</div>`; }
     const ev = (d.evolucion || []).filter(x => x.real), mm = ((d.ipc && d.ipc.meses) || []).find(x => x.mes === d.mes) || {};
     const t = ev.reduce((a, x) => a + (+x.resultado || 0), 0), tc = ev.every(x => nn(x.resultado_const)) ? ev.reduce((a, x) => a + +x.resultado_const, 0) : null;
     return `<h5><cpn-i n="evolucion"></cpn-i> Pesos constantes · ${base ? esc(base.texto) : 'sin IPC'}</h5>` + kv([['Inflación del mes', fp(mm.variacion)], ['Inflación acumulada del año', fp(mm.acumulada)],
@@ -421,7 +479,7 @@
     const d = cache[per.anio + '-' + per.mes]; if (!d) return '';
     q = String(q || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const tipo = /liquidez|acida|capital de trabajo|corto plazo|pasivo corriente|activo corriente/.test(q) ? 'liq'
-      : /equilibrio|m3|metros|break/.test(q) ? 'pe' : /ipc|inflacion|constantes|ajust/.test(q) ? 'ipc' : '';
+      : /equilibrio|m3|metros|break/.test(q) ? 'pe' : /ciclo|dias de (pago|cobro|stock)|cobertura|cuotas/.test(q) ? 'ciclo' : /ipc|inflacion|constantes|ajust/.test(q) ? 'ipc' : '';
     if (!tipo) return '';
     const div = document.createElement('div'); div.innerHTML = resumenHTML(tipo, d).replace(/<\/span><span>/g, ': ').replace(/<\/span>/g, '\n').replace(/<\/h5>|<\/div>/g, '\n');
     return div.textContent.replace(/\n{2,}/g, '\n').trim();
