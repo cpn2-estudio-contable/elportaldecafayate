@@ -38,6 +38,10 @@ aside{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding
 /* main */
 .mainwrap{display:flex;flex-direction:column;gap:10px;min-width:0;padding-bottom:110px}
 .topbar{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px}
+/* barra de arriba fija: sección, páginas y búsqueda siempre a mano al bajar */
+.topbar{position:sticky;top:10px;z-index:30;box-shadow:0 6px 18px -10px rgba(16,24,40,.18)}
+.pn,.page>.row{scroll-margin-top:136px}
+.topbar::before{content:'';position:absolute;left:-1px;right:-1px;top:-11px;height:10px;background:var(--bg)}
 .crumb{color:var(--mu)}.crumb b{color:var(--tx);font-weight:600}
 .search{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:9px;padding:6px 10px;width:260px;color:var(--mu)}
 .search input{border:0;outline:0;font:inherit;flex:1;background:transparent}
@@ -127,6 +131,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  /* encabezado fijo arriba */
  .topbar{position:sticky;top:0;z-index:30;margin:0 -10px;border-radius:0;border-width:0 0 1px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;gap:8px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
  .topbar .crumb,.topbar .search,.topbar .ib,.topbar .un{display:none}
+ .topbar::before{display:none}
  .subnav{flex-basis:calc(100% + 24px);margin:2px -12px -8px;padding:6px 12px}.subnav .sg{display:none}.subnav button{font-size:12px;padding:4px 10px 4px 5px}.subnav button cpn-i{width:22px;height:22px}
  .mhead{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
  .mhead .av{width:34px;height:34px;font-size:12px}
