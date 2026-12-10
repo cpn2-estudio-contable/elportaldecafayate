@@ -34,6 +34,15 @@
     'Resultado financiero': ['Lo que generó o consumió la caja operativa en el mes.', 'Mide la plata disponible. Si es negativo con resultado económico positivo, hay un problema de tiempos de cobro y pago.'],
     'Proyección cierre 2026': ['Resultado estimado del año sumando lo real hasta hoy y el presupuesto de los meses que faltan.', 'Es una estimación: cambia si los meses que vienen se apartan del presupuesto.'],
     'Impuesto débitos y créditos': ['El "impuesto al cheque" (Ley 25.413): se cobra sobre cada movimiento bancario.', 'Parte se puede computar como pago a cuenta de Ganancias: consultalo con el estudio.'],
+    'Indicadores de gestión': ['Los indicadores que usa el estudio para medir el negocio: liquidez de corto plazo, punto de equilibrio en m³ y evolución en pesos constantes.', 'Todo está en pesos. Arriba elegís el mes; si falta algún dato, el cartel amarillo dice qué hay que cargar.'],
+    'Liquidez de corto plazo': ['Compara lo que el negocio tiene o va a cobrar en los próximos meses (activo corriente) con lo que tiene que pagar (pasivo corriente).', 'Liquidez corriente de 1,5 o más es sana; menos de 1 quiere decir que con lo que hay y lo que entra no alcanza para pagar lo que vence.'],
+    'Punto de equilibrio': ['Cuántos m³ de combustible hay que vender en el mes para cubrir los costos fijos y variables, sin ganar ni perder.', 'Si se vende más que el equilibrio, el negocio gana. La línea "con cuotas" suma los préstamos. Al estar en m³, no lo deforma la inflación.'],
+    'Pesos constantes': ['Los resultados de cada mes llevados a pesos de hoy con el IPC del INDEC.', 'Sirve para comparar meses de verdad: con inflación, más pesos no siempre es más plata.'],
+    'Cargar datos': ['Donde el estudio carga el IPC, las deudas y créditos del cierre, los m³ vendidos y qué costos son fijos o variables.', 'Con esos datos se calculan solos los indicadores del tablero y los que usa CPN² IA.'],
+    'Liquidez corriente': ['Activo corriente dividido pasivo corriente.', 'Cuántos pesos hay para cada peso que vence en el año. De 1,5 para arriba es sano.'],
+    'Prueba ácida': ['Liquidez sin contar el stock de combustible y mercadería.', 'Mide si se puede pagar lo que vence sin depender de vender el stock. De 1 para arriba es sano.'],
+    'Días de caja': ['Cuántos días de pagos se cubren con la plata disponible en caja y bancos.', 'Pocos días obliga a depender de lo que se cobra cada día para pagar.'],
+    'Equilibrio diario': ['Los m³ que hay que despachar por día para cubrir los costos del mes.', 'Comparalo con lo que se vendió por día: la diferencia es el margen de seguridad.'],
     'Retenciones IIBB': ['Retenciones de Ingresos Brutos que el banco descuenta de los cobros (SIRCREB y Tucumán).', 'Si se acumulan saldos a favor, se puede pedir reducir la alícuota y liberar caja.'],
   };
   const G = { // términos que se subrayan en las respuestas
@@ -46,6 +55,16 @@
     'cash flow': 'Flujo de fondos: el detalle de cómo entra y sale la plata.',
     'flujo de fondos': 'El detalle de cómo entra y sale la plata en el período.',
     'liquidez': 'Capacidad de pagar con la plata disponible ahora.',
+    'liquidez corriente': 'Activo corriente / pasivo corriente: cuántos pesos hay para cada peso que vence en el año.',
+    'prueba ácida': 'Liquidez sin contar el stock: (activo corriente − stock) / pasivo corriente.',
+    'capital de trabajo': 'Activo corriente menos pasivo corriente: lo que queda para operar después de cubrir las deudas del año.',
+    'activo corriente': 'Lo que hay o se va a cobrar en los próximos 12 meses: caja, tarjetas a acreditar, remitos, stock.',
+    'pasivo corriente': 'Lo que hay que pagar en los próximos 12 meses: proveedores, sueldos, impuestos, cuotas de préstamos.',
+    'punto de equilibrio': 'Los m³ que hay que vender para cubrir todos los costos sin ganar ni perder.',
+    'margen de contribución': 'Lo que deja cada m³ vendido después de pagar el combustible y los gastos que se mueven con la venta.',
+    'margen de seguridad': 'Cuánto pueden caer las ventas antes de empezar a perder plata.',
+    'pesos constantes': 'Importes llevados a pesos de un mismo mes con el IPC, para poder compararlos sin el efecto de la inflación.',
+    'ipc': 'Índice de Precios al Consumidor del INDEC: mide la inflación mes a mes.',
     'margen': 'Qué porcentaje de cada peso que entra queda como resultado.',
     'payway': 'Procesadora de pagos con tarjeta y QR. Acredita en 2 a 5 días y cobra comisión.',
     'datanet': 'Ventas con remito (cuenta corriente) que se cobran después, en general a 30 días o más.',
@@ -62,7 +81,7 @@
     'cobertura': 'Qué parte de la información está respaldada por fuentes (extracto, cajas) y qué parte es estimada.',
   };
   const SECC = { resumen: 'Resumen', caja: 'Caja semanal', econ: 'Financiero vs económico', egresos: 'Estructura de gastos',
-    anual: 'Evolución 2026', imp: 'Impuestos', mov: 'Movimientos', ctrl: 'Control de calidad', config: 'Configuración' };
+    anual: 'Evolución 2026', ind: 'Indicadores', imp: 'Impuestos', mov: 'Movimientos', ctrl: 'Control de calidad', config: 'Configuración' };
 
   const css = `
   .xi{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--bd,#e8e9ee);background:#fff;color:var(--mu,#7a7f8c);

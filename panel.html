@@ -194,6 +194,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  <div class="grp">Análisis</div>
  <div class="nv" data-p="egresos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estructura de gastos</div>
  <div class="nv" data-p="anual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg>Evolución 2026</div>
+ <div class="nv" data-p="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3M12 3v2M3 12h2M19 12h2"/></svg>Indicadores<span class="pro">CPN²</span></div>
  <div class="nv" data-p="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg>Impuestos<span class="pro">CPN²</span></div>
  <div class="grp">Operación</div>
  <div class="nv" data-p="mov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>Movimientos</div>
@@ -265,6 +266,9 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
   <div class="pn"><div class="ph">Conceptos por mes <span class="r mono">en millones de $</span></div><div class="scroll"><table id="tAnual"></table></div></div>
  </section>
 
+ <!-- INDICADORES: liquidez de corto plazo, punto de equilibrio en m³ y pesos constantes (IPC) — indicadores.js -->
+ <section class="page" id="p-ind"><div id="indBox" style="display:flex;flex-direction:column;gap:10px"></div></section>
+
  <!-- IMPUESTOS -->
  <section class="page" id="p-imp">
   <div class="row c4" id="kImp"></div>
@@ -335,7 +339,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
 // Navegación del celular: reusa el menú lateral (mismo comportamiento) en una barra de pestañas y una hoja "Más".
 (function(){
  const tabbar=document.getElementById('tabbar'),sheet=document.getElementById('sheet'),bg=document.getElementById('sheetbg');
- const TIT={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',config:'Configuración'};
+ const TIT={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',ind:'Indicadores',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',config:'Configuración'};
  const ENTAB=['resumen','caja','anual','mov'];
  // la hoja "Más" muestra todas las secciones del menú lateral
  document.querySelectorAll('aside .nv[data-p], aside .nv[data-ayuda], aside .grp').forEach(el=>{
@@ -381,8 +385,8 @@ const M=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'
 const I=D.ppto.INGRESOS,E=D.ppto.EGRESOS,s9=a=>a.slice(0,9).reduce((x,y)=>x+y,0),s12=a=>a.reduce((x,y)=>x+y,0);
 
 // nav
-const NAMES={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',config:'Configuración'};
-function go(p){document.querySelectorAll('.nv').forEach(x=>x.classList.toggle('on',x.dataset.p===p&&(p!=='resumen'||x.classList.contains('sub'))));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));crumb.textContent=NAMES[p];history.replaceState(null,'','#'+p);Object.values(Chart.instances).forEach(c=>{c.resize();c.update('none')});if(p==='ia')openChat();if(p==='config'&&window.montarConfig)montarConfig();window.scrollTo(0,0)}
+const NAMES={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',ind:'Indicadores',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',config:'Configuración'};
+function go(p){document.querySelectorAll('.nv').forEach(x=>x.classList.toggle('on',x.dataset.p===p&&(p!=='resumen'||x.classList.contains('sub'))));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));crumb.textContent=NAMES[p];history.replaceState(null,'','#'+p);Object.values(Chart.instances).forEach(c=>{c.resize();c.update('none')});if(p==='ia')openChat();if(p==='ind'&&window.CPN2IND)CPN2IND.pintar();if(p==='config'&&window.montarConfig)montarConfig();window.scrollTo(0,0)}
 document.querySelectorAll('.nv[data-p]').forEach(a=>a.onclick=()=>go(a.dataset.p));
 {const f=()=>{const h=location.hash.slice(1);if(NAMES[h])go(h)};document.readyState==='complete'?f():window.addEventListener('load',f)}
 
@@ -492,7 +496,7 @@ const HIST=[];let pensando=false;
 const escH=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mdl=t=>escH(t).replace(/^#{1,4}\s+(.*)$/gm,'<b>$1</b>').replace(/^\s*[-*]\s+/gm,'• ').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 function add(t,w){const d=document.createElement('div');d.className='m '+w;msgs.appendChild(d);if(w==='a'){if(window.CPN2X)d.limpio=CPN2X.pintar(d,t);else d.innerHTML=mdl(t)}else d.textContent=t;chat.scrollTop=1e9;return d}
-function local(q){q=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const wk=q.match(/semana\s*(3[6-9]|40)/);
+function local(q){if(window.CPN2IND){const t=CPN2IND.textoLocal(q);if(t)return t}q=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const wk=q.match(/semana\s*(3[6-9]|40)/);
  if(wk){const i=+wk[1]-36;return `Semana ${wk[1]}:\n• Ingresos: ${f(ti.w[i])}\n• Egresos: ${f(te.w[i])}\n• Resultado operativo: ${f(ro.w[i])}\n• Saldo al cierre: ${f(sf.w[i])}`}
  if(/caja|saldo|liquidez/.test(q))return `La caja arrancó septiembre en ${f(si.t)} y cerró en ${f(sf.t)} (${fm(sf.t-si.t)}).\nEl punto más alto fue la semana 38 (${f(sf.w[2])}). ${neg} de 5 semanas tuvieron resultado operativo negativo y la caja se sostuvo con ${fm(R('Préstamos recibidos').t)} de préstamos.`;
  if(/deuda|refinor|ssr|proveedor/.test(q))return `Deuda con proveedores de combustible al 30/09:\n• Refinor: ${f(DEUDA.Refinor)}\n• SSR: ${f(DEUDA.SSR)}\nEn septiembre se pagó ${fm(-comb.t+ECON['Compra combustible'])} más de lo comprado, así que la deuda bajó.`;
@@ -504,11 +508,11 @@ function local(q){q=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,
  if(/proyecc|cierre|diciembre|ano|futuro/.test(q))return `Con el presupuesto de octubre a diciembre, el año cerraría con un resultado de ${fm(s12(I)-s12(E))}. Diciembre es el mes más exigente: egresos proyectados por ${fm(E[11])}.`;
  if(/socio|retiro|prestamo/.test(q))return 'Movimientos financieros de septiembre:\n'+finRows.filter(r=>r.t).map(r=>`• ${r.c}: ${f(r.t)}`).join('\n');
  return 'Puedo responderte sobre caja, ventas por medio de pago, combustible, deuda con Refinor y SSR, impuestos, sueldos, rentabilidad, proyección del año o cualquier semana (por ejemplo, "semana 38").'}
-async function ask(q){q=String(q||'').trim();if(!q||pensando)return;window.__cpn2UltimaQ=q;openChat();add(q,'u');document.getElementById('q').value='';sug.style.display='none';
+async function ask(q,o){o=o||{};q=String(q||'').trim();if(!q||pensando)return;window.__cpn2UltimaQ=q;openChat();if(!o.sinBurbuja)add(q,'u');document.getElementById('q').value='';sug.style.display='none';
  pensando=true;const esp=add('','a');esp.innerHTML='<span class="mu">CPN² IA está pensando…</span>';
  const vista=(location.hash.slice(1)||'resumen');
  const panel={deuda_proveedores_combustible_al_30_09:DEUDA,egresos_devengados_criterio_economico:ECON,ventas_devengadas_criterio_economico:INGECON,semanas_con_resultado_negativo:neg};
- try{const r=await fetch(API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK},body:JSON.stringify({q,historial:HIST.slice(-12),vista,panel})});
+ try{const r=await fetch(API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK},body:JSON.stringify({q,historial:HIST.slice(-12),vista,panel,...(o.periodo||{})})});
   const j=await r.json().catch(()=>({}));esp.remove();
   if(r.ok&&j.a){const t=j.a+(j.truncada?'\n\n(Se cortó por largo: pedime que siga o que resuma.)':'');const d=add(t,'a');HIST.push({rol:'usuario',texto:q},{rol:'asistente',texto:d.limpio||t});return}
   if(r.status===401)return add('Tu sesión venció. Volvé a ingresar para seguir charlando.','a');
@@ -518,7 +522,7 @@ async function ask(q){q=String(q||'').trim();if(!q||pensando)return;window.__cpn
 send.onclick=()=>ask(q.value);q.onkeydown=e=>{if(e.key==='Enter')ask(e.target.value)};q.onfocus=openChat;
 ['Hacé un análisis financiero del mes','Explicame lo que estoy viendo','¿Cómo cerró la caja?','¿Qué alertas ves?','¿Cómo venimos contra el presupuesto?','¿Cómo cierra el año?'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>ask(s);sug.appendChild(b)});
 {const n=((window.__U&&window.__U.nombre)||'').trim().split(/\s+/)[0];
- add(`¡Hola${n?', '+n:''}! 👋 Soy CPN² IA, tu asistente financiero. Ya tengo a mano los números de septiembre: te explico cualquier panel, te armo un análisis completo o vemos juntos lo que te preocupe. ¿Por dónde arrancamos?`,'a')}
+ add(`¡Hola${n?', '+n:''}! 👋 Soy CPN² IA, tu asistente financiero. Ya tengo a mano los números de septiembre: te explico cualquier panel, te armo un análisis completo o vemos juntos lo que te preocupe. Con los botones de arriba de la barra te muestro al toque la liquidez, el punto de equilibrio en m³ o la evolución en pesos constantes. ¿Por dónde arrancamos?`,'a')}
 fetch(API+'/api/status').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ia)iaMode.textContent='IA conectada · Claude Haiku'}).catch(()=>{});
 
 </script>
@@ -526,6 +530,7 @@ fetch(API+'/api/status').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ia)iaMode.text
 <script src="ayuda.js"></script>
 <script src="usuarios.js"></script>
 <script src="parametros.js"></script>
+<script src="indicadores.js"></script>
 <script>
 const API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
   ? 'http://localhost:8787' : 'https://api.elportaldecafayate.com.ar';
