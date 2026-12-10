@@ -38,7 +38,7 @@
   .ind-f div{background:#f7f7fb;border-radius:10px;padding:9px 11px;font-size:12px}.ind-f b{display:block;font-size:12.5px;margin-bottom:2px}
   .ind-f code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#5b4ee6}
   .ind-lee{margin:10px 0 0;font-size:12.5px;color:#3a3f4b;background:#f1f0ff;border-radius:10px;padding:9px 12px}
-  .ind-falt{display:flex;gap:10px;align-items:flex-start;background:#fff6e5;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:12.5px}
+  .ind-falt{display:flex;gap:10px;align-items:flex-start;}.ind-falt>cpn-i{width:28px;height:28px;padding:5px;border-radius:9px}.ind-falt{background:#fff6e5;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:12.5px}
   .ind-falt ul{margin:4px 0 0;padding-left:18px}
   .ind-vacio{display:grid;place-items:center;text-align:center;height:100%;min-height:200px;color:#7a7f8c;font-size:12.5px;padding:10px;border:1px dashed #e8e9ee;border-radius:12px}
   .ind-t td,.ind-t th{padding:5px 6px}.ind-t tr.l td{color:#7a7f8c}
@@ -80,11 +80,11 @@
 
   // ---------- textos fijos de cada indicador: qué es, fórmula y cómo se lee ----------
   const INFO = {
-    liq: { titulo: 'Liquidez de corto plazo', id: 'indLiq', icono: '💧',
+    liq: { titulo: 'Liquidez de corto plazo', id: 'indLiq', icono: 'liquidez',
       pregunta: 'Explicame la Liquidez de corto plazo de este mes: el dato, la cuenta, qué la compone, qué significa para el negocio y qué harías.' },
-    pe: { titulo: 'Punto de equilibrio', id: 'indPE', icono: '⚖️',
+    pe: { titulo: 'Punto de equilibrio', id: 'indPE', icono: 'balanza',
       pregunta: 'Explicame el Punto de equilibrio en m³ de este mes: cuántos m³ hay que vender, la cuenta, qué costos lo forman, qué significa y qué harías.' },
-    ipc: { titulo: 'Pesos constantes', id: 'indIPC', icono: '📈',
+    ipc: { titulo: 'Pesos constantes', id: 'indIPC', icono: 'evolucion',
       pregunta: 'Explicame la evolución del año en Pesos constantes (ajustada por IPC): qué cambia contra los pesos nominales, qué meses fueron mejores en términos reales y qué conclusión sacás.' },
   };
 
@@ -116,7 +116,7 @@
     const aud = document.body.classList.contains('es-aud');
     box.querySelector('#indCarga').style.display = aud ? '' : 'none';
     if (aud && !cargaAbierta) box.querySelector('#indCargaB').innerHTML =
-      '<p class="mu" style="margin:0 0 8px">IPC del INDEC, deudas y créditos al cierre, m³ vendidos por producto y qué costos son fijos o variables.</p><button class="btn g" type="button" id="indAbrirCarga">✎ Cargar datos del mes</button>';
+      '<p class="mu" style="margin:0 0 8px">IPC del INDEC, deudas y créditos al cierre, m³ vendidos por producto y qué costos son fijos o variables.</p><button class="btn g" type="button" id="indAbrirCarga"><cpn-i n="lapiz"></cpn-i> Cargar datos del mes</button>';
     const b = box.querySelector('#indAbrirCarga'); if (b) b.onclick = () => abrirCarga();
     window.CPN2X && CPN2X.decorar && CPN2X.decorar();
   }
@@ -125,8 +125,8 @@
     const el = document.getElementById('indFalt'), f = d.faltantes || [];
     if (!f.length) { el.innerHTML = '<div class="ind-falt" style="background:#e9f9ef"><span>✓</span><div>Los indicadores de ' + esc(mesTxt(d.mes)) + ' están completos.</div></div>'; return; }
     const aud = document.body.classList.contains('es-aud');
-    el.innerHTML = `<div class="ind-falt"><span>📝</span><div><b>Para completar los indicadores de ${esc(mesTxt(d.mes))} falta cargar:</b><ul>${f.map(x => `<li>${esc(x.texto)}</li>`).join('')}</ul>
-      <div class="ind-acc">${aud ? '<button class="btn g" type="button" data-x="carga">✎ Cargar ahora</button>' : '<button class="btn" type="button" data-x="pedir">✉ Pedírselo al estudio</button>'}</div></div></div>`;
+    el.innerHTML = `<div class="ind-falt"><cpn-i n="documento" t></cpn-i><div><b>Para completar los indicadores de ${esc(mesTxt(d.mes))} falta cargar:</b><ul>${f.map(x => `<li>${esc(x.texto)}</li>`).join('')}</ul>
+      <div class="ind-acc">${aud ? '<button class="btn g" type="button" data-x="carga"><cpn-i n="lapiz"></cpn-i> Cargar ahora</button>' : '<button class="btn" type="button" data-x="pedir"><cpn-i n="mail"></cpn-i> Pedírselo al estudio</button>'}</div></div></div>`;
     const b = el.querySelector('[data-x]'); if (!b) return;
     b.onclick = () => b.dataset.x === 'carga' ? (abrirCarga(), document.getElementById('indCarga').scrollIntoView({ behavior: 'smooth' }))
       : window.cpn2Ayuda && cpn2Ayuda.abrir({ origen: 'manual', consulta: `Hola, ¿pueden cargar en el tablero los datos que faltan para los indicadores de ${mesTxt(d.mes)}?\n- ` + f.map(x => x.texto).join('\n- ') });
@@ -166,7 +166,7 @@
         <div><b>Prueba ácida ${l.completo ? fn(l.prueba_acida) + ' ' + chip(estado(l.prueba_acida, u.prueba_acida)) : ''}</b><code>(AC − stock) / PC</code><br>Lo mismo pero sin el combustible en tanques, que primero hay que vender. Sano: 1 o más.</div>
         <div><b>Liquidez inmediata ${l.completo ? fn(l.liquidez_inmediata) + ' ' + chip(estado(l.liquidez_inmediata, u.liquidez_inmediata)) : ''}</b><code>caja y bancos / PC</code><br>Qué parte de las deudas del año se podría pagar hoy con lo disponible.</div>
       </div>
-      <p class="ind-lee">💡 ${l.completo
+      <p class="ind-lee"><cpn-i n="idea"></cpn-i> ${l.completo
         ? `Por cada <b>$ 1</b> que hay que pagar en el corto plazo, el negocio tiene <b>$ ${fn(l.liquidez_corriente)}</b> para hacerlo${l.liquidez_corriente < 1 ? ': no alcanza con lo que hay y lo que se va a cobrar, la diferencia se tiene que cubrir con lo que genere la operación o con financiación.' : '.'} Con la caja de hoy se cubren <b>${fn(l.dias_caja, 1)} días</b> de pagos.`
         : 'Sin las deudas y créditos del cierre no se puede medir la liquidez. ' + (nn(l.dias_caja) ? `Lo que ya se sabe: con la caja de hoy se cubren <b>${fn(l.dias_caja, 1)} días</b> de pagos del mes.` : 'Tampoco está cargado el cash flow del mes.')}</p>`;
     dibujar('cIndLiq', comp.length ? {
@@ -208,7 +208,7 @@
         <div><b>Con cuotas de préstamos: ${ok ? fn(e.pe_m3_con_deuda, 1) + ' m³' : 's/d'}</b><code>(fijos netos + cuotas) / margen por m³</code><br>${ok ? `${fn(e.pe_m3_dia_con_deuda)} m³ por día · ${fM(e.pe_pesos_con_deuda)} de venta.` : 'Lo mínimo para además pagar las cuotas.'}</div>
         <div><b>Margen de seguridad ${ok ? fp(e.margen_seguridad) + ' ' + chip(estado(e.margen_seguridad, u.margen_seguridad)) : ''}</b><code>1 − equilibrio / vendido</code><br>Cuánto pueden caer las ventas antes de perder plata.${ok ? ` Con cuotas: ${fp(e.margen_seguridad_con_deuda)}.` : ''}</div>
       </div>
-      <p class="ind-lee">💡 ${ok
+      <p class="ind-lee"><cpn-i n="idea"></cpn-i> ${ok
         ? `Cada m³ vendido deja <b>${f$(e.margen_contribucion_m3)}</b> después de pagar el combustible y los gastos que se mueven con la venta. Para cubrir los fijos hay que despachar <b>${fn(e.pe_m3_dia)} m³ por día</b> (${fn(e.pe_m3_dia_con_deuda)} con las cuotas); en ${esc(MESES[d.mes - 1])} se vendieron <b>${fn(e.m3_dia)} m³ por día</b>. Al estar en m³, este número no lo deforma la inflación.`
         : 'El punto de equilibrio dice cuántos m³ hay que vender en el mes para cubrir todos los costos. Se calcula apenas se cargan los m³ vendidos con su venta y su costo de compra.'}</p>`;
     if (!ok) { if (graf.cIndPE) { graf.cIndPE.destroy(); delete graf.cIndPE; } return; }
@@ -252,7 +252,7 @@
         <div><b>Inflación de ${esc(MESES[d.mes - 1])}: ${fp(mm.variacion)}</b><code>IPC del mes / IPC del mes anterior − 1</code><br>Acumulada del año: ${fp(mm.acumulada)}.</div>
         <div><b>Por qué importa</b>Con inflación, ganar más pesos que el año pasado no siempre es ganar más. Comparando en pesos constantes se ve si el negocio creció de verdad.</div>
       </div>
-      ${base ? '' : '<p class="ind-lee">💡 Todavía no hay IPC cargado: el gráfico muestra pesos de cada mes, sin ajustar. Apenas se cargue el IPC del INDEC aparece la línea en pesos constantes.</p>'}`;
+      ${base ? '' : '<p class="ind-lee"><cpn-i n="idea"></cpn-i> Todavía no hay IPC cargado: el gráfico muestra pesos de cada mes, sin ajustar. Apenas se cargue el IPC del INDEC aparece la línea en pesos constantes.</p>'}`;
     dibujar('cIndIPC', { type: 'line', data: { labels: ev.map(x => MC[x.mes - 1]), datasets: [
       { label: 'Pesos de cada mes', data: ev.map(x => x.resultado), borderColor: C2, backgroundColor: C2, borderDash: [6, 4] },
       ...(conFactor.length ? [{ label: base ? 'En ' + base.texto : 'Pesos constantes', data: ev.map(x => x.resultado_const), borderColor: C1, backgroundColor: C1 }] : [])]
@@ -355,7 +355,7 @@
     const sin = (E(cache[per.anio + '-' + per.mes] || {}).sin_clasificar) || [];
     const opts = v => ['fijo', 'variable', 'deuda', 'otro_margen', 'excluir'].map(o => `<option value="${o}"${o === v ? ' selected' : ''}>${{ fijo: 'Fijo', variable: 'Variable', deuda: 'Cuota de préstamo', otro_margen: 'Tienda / lubricantes', excluir: 'No entra' }[o]}</option>`).join('');
     el.innerHTML = `<p class="mu" style="font-size:12px;margin:0 0 8px">Cómo entra cada línea del cash flow en el punto de equilibrio. <b>Fijo</b>: se paga igual venda lo que venda. <b>Variable</b>: sube con los m³ vendidos. El combustible no se toca acá: su costo sale de los m³ cargados.</p>
-      ${sin.length ? `<div class="ind-falt" style="margin:0 0 10px"><span>⚠</span><div><b>Líneas de este mes sin clasificar:</b> ${sin.map(x => `<button class="btn" type="button" data-n="${esc(x.linea)}" style="margin:3px">${esc(x.linea)} · ${fM(x.importe)}</button>`).join('')}</div></div>` : ''}
+      ${sin.length ? `<div class="ind-falt" style="margin:0 0 10px"><cpn-i n="alerta" t></cpn-i><div><b>Líneas de este mes sin clasificar:</b> ${sin.map(x => `<button class="btn" type="button" data-n="${esc(x.linea)}" style="margin:3px">${esc(x.linea)} · ${fM(x.importe)}</button>`).join('')}</div></div>` : ''}
       <div class="scroll"><table class="ind-t"><tr><th>Línea del cash flow (patrón)</th><th>Tratamiento</th><th>Nota</th><th></th></tr>
       ${c.pe_lineas.map(l => `<tr data-pt="${esc(l.patron)}"><td class="mono">${esc(l.patron)}</td><td><select class="ind-in t" style="width:auto">${opts(l.comportamiento)}</select></td><td class="mu" style="font-size:12px">${esc(l.nota || '')}</td><td style="white-space:nowrap"><button class="btn" type="button" data-s>Guardar</button><span class="ind-msg"></span></td></tr>`).join('')}
       </table></div>`;
@@ -373,20 +373,20 @@
     const u = U(d), base = d.ipc && d.ipc.base;
     const kv = filas => `<div class="kv2">${filas.map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join('')}</div>`;
     if (tipo === 'liq') { const l = L(d), e = estado(l.liquidez_corriente, u.liquidez_corriente);
-      return `<h5>💧 Liquidez de corto plazo · ${esc(mesTxt(d.mes))} ${l.completo ? chip(e) : ''}</h5>` + (l.completo ? kv([
+      return `<h5><cpn-i n="liquidez"></cpn-i> Liquidez de corto plazo · ${esc(mesTxt(d.mes))} ${l.completo ? chip(e) : ''}</h5>` + (l.completo ? kv([
         ['Activo corriente', f$(l.activo_corriente)], ['Pasivo corriente', f$(l.pasivo_corriente)], ['Liquidez corriente', fn(l.liquidez_corriente)],
         ['Prueba ácida (sin stock)', fn(l.prueba_acida)], ['Liquidez inmediata (caja)', fn(l.liquidez_inmediata)], ['Capital de trabajo', f$(l.capital_trabajo)], ['Días de caja', fn(l.dias_caja, 1)]])
         + `<div class="fx">activo corriente / pasivo corriente = ${f$(l.activo_corriente)} / ${f$(l.pasivo_corriente)} = ${fn(l.liquidez_corriente)}</div>`
         : kv([['Caja y bancos', l.hay_cash_flow ? f$(l.disponible) : 'falta el cash flow'], ['Días de caja', fn(l.dias_caja, 1)], ['Pasivo corriente', 'falta cargar']]) + '<div class="fx">Falta cargar deudas y créditos al cierre para el resto.</div>'); }
     if (tipo === 'pe') { const e = E(d), ok = e.hay_volumen && nn(e.pe_m3);
-      return `<h5>⚖️ Punto de equilibrio · ${esc(mesTxt(d.mes))} ${ok ? chip(estado(e.margen_seguridad, u.margen_seguridad)) : ''}</h5>` + (ok ? kv([
+      return `<h5><cpn-i n="balanza"></cpn-i> Punto de equilibrio · ${esc(mesTxt(d.mes))} ${ok ? chip(estado(e.margen_seguridad, u.margen_seguridad)) : ''}</h5>` + (ok ? kv([
         ['Vendido', `${fn(e.m3, 1)} m³ (${fn(e.m3_dia)}/día)`], ['Equilibrio operativo', `${fn(e.pe_m3, 1)} m³ (${fn(e.pe_m3_dia)}/día)`], ['Equilibrio con cuotas', `${fn(e.pe_m3_con_deuda, 1)} m³ (${fn(e.pe_m3_dia_con_deuda)}/día)`],
         ['Margen por m³', f$(e.margen_contribucion_m3)], ['Fijos netos del mes', f$(e.costos_fijos_netos)], ['Cuotas de préstamos', f$(e.servicio_deuda)], ['Margen de seguridad', fp(e.margen_seguridad)]])
         + `<div class="fx">fijos netos / margen por m³ = ${f$(e.costos_fijos_netos)} / ${f$(e.margen_contribucion_m3)} = ${fn(e.pe_m3, 1)} m³</div>`
         : kv([['Costos fijos del mes', e.hay_cash_flow ? f$(e.costos_fijos) : 'falta el cash flow'], ['Cuotas de préstamos', e.hay_cash_flow ? f$(e.servicio_deuda) : 'falta el cash flow'], ['m³ vendidos', 'falta cargar']]) + '<div class="fx">Falta cargar los m³ vendidos con su venta y costo.</div>'); }
     const ev = (d.evolucion || []).filter(x => x.real), mm = ((d.ipc && d.ipc.meses) || []).find(x => x.mes === d.mes) || {};
     const t = ev.reduce((a, x) => a + (+x.resultado || 0), 0), tc = ev.every(x => nn(x.resultado_const)) ? ev.reduce((a, x) => a + +x.resultado_const, 0) : null;
-    return `<h5>📈 Pesos constantes · ${base ? esc(base.texto) : 'sin IPC'}</h5>` + kv([['Inflación del mes', fp(mm.variacion)], ['Inflación acumulada del año', fp(mm.acumulada)],
+    return `<h5><cpn-i n="evolucion"></cpn-i> Pesos constantes · ${base ? esc(base.texto) : 'sin IPC'}</h5>` + kv([['Inflación del mes', fp(mm.variacion)], ['Inflación acumulada del año', fp(mm.acumulada)],
       ['Resultado ene–' + MC[d.mes - 1].toLowerCase() + ' (pesos de cada mes)', fM(t)], ['Resultado en pesos constantes', tc == null ? 'falta IPC' : fM(tc)]])
       + `<div class="fx">importe del mes × IPC ${base ? esc(MESES[base.mes - 1]) : 'base'} / IPC del mes</div>`;
   }
@@ -396,11 +396,11 @@
     const msgs = document.getElementById('msgs'), chat = document.getElementById('chat');
     if (typeof window.openChat === 'function') window.openChat(); else chat && chat.classList.add('on');
     const sug = document.getElementById('sug'); if (sug) sug.style.display = 'none';
-    const u = document.createElement('div'); u.className = 'm u'; u.textContent = inf.icono + ' ' + inf.titulo; msgs.appendChild(u);
+    const u = document.createElement('div'); u.className = 'm u'; u.textContent = inf.titulo; msgs.appendChild(u);
     const card = document.createElement('div'); card.className = 'm a ind-card'; card.innerHTML = '<span class="mu">Buscando el indicador…</span>'; msgs.appendChild(card);
     chat.scrollTop = 1e9;
     let d; try { d = await datos(); } catch (e) { card.innerHTML = `<span class="chip dn">✕ ${esc(e.message)}</span>`; return; }
-    card.innerHTML = resumenHTML(tipo, d) + `<div class="ind-acc"><button type="button" data-a>📍 Abrir el panel con gráfico y datos</button>${(d.faltantes || []).length && !document.body.classList.contains('es-aud') ? '<button type="button" class="s" data-p>✉ Pedir datos al estudio</button>' : ''}</div>`;
+    card.innerHTML = resumenHTML(tipo, d) + `<div class="ind-acc"><button type="button" data-a><cpn-i n="pin"></cpn-i> Abrir el panel con gráfico y datos</button>${(d.faltantes || []).length && !document.body.classList.contains('es-aud') ? '<button type="button" class="s" data-p>✉ Pedir datos al estudio</button>' : ''}</div>`;
     card.querySelector('[data-a]').onclick = () => abrir(tipo);
     const bp = card.querySelector('[data-p]'); if (bp) bp.onclick = () => window.cpn2Ayuda && cpn2Ayuda.abrir({ origen: 'manual', consulta: 'Hola, ¿pueden cargar los datos que faltan para los indicadores?\n- ' + d.faltantes.map(x => x.texto).join('\n- ') });
     chat.scrollTop = 1e9;
@@ -431,7 +431,7 @@
   function botonesRapidos() {
     const bar = document.querySelector('.askbar'); if (!bar || bar.querySelector('.askq')) return;
     const q = document.createElement('div'); q.className = 'askq'; q.setAttribute('aria-label', 'Indicadores rápidos');
-    q.innerHTML = Object.entries(INFO).map(([k, v]) => `<button type="button" data-q="${k}">${v.icono} ${v.titulo}</button>`).join('');
+    q.innerHTML = Object.entries(INFO).map(([k, v]) => `<button type="button" data-q="${k}"><cpn-i n="${v.icono}"></cpn-i> ${v.titulo}</button>`).join('');
     q.onclick = e => { const b = e.target.closest('[data-q]'); if (b) rapido(b.dataset.q); };
     bar.insertBefore(q, bar.querySelector('.askrow'));
   }

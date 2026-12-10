@@ -109,8 +109,8 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function mostrar(el, titulo, que, lee, preguntar) {
     clearTimeout(cierre); dueno && dueno.classList.remove('on'); dueno = el; el.classList.add('on');
-    pop.innerHTML = `<b>${esc(titulo)}</b><p>${esc(que)}</p>${lee ? `<p class="lee">💡 ${esc(lee)}</p>` : ''}` +
-      (preguntar && typeof window.ask === 'function' ? '<button type="button">✦ Preguntale a CPN² IA</button>' : '');
+    pop.innerHTML = `<b>${esc(titulo)}</b><p>${esc(que)}</p>${lee ? `<p class="lee"><cpn-i n="idea"></cpn-i> ${esc(lee)}</p>` : ''}` +
+      (preguntar && typeof window.ask === 'function' ? '<button type="button"><cpn-i n="chispa"></cpn-i> Preguntale a CPN² IA</button>' : '');
     const b = pop.querySelector('button');
     if (b) b.onclick = () => { ocultar(true); window.ask(preguntar); };
     pop.classList.add('on');
@@ -189,10 +189,10 @@
     if (r.ver.length || r.seguir.length || r.estudio) {
       const acc = document.createElement('div'); acc.className = 'xacc';
       if (r.estudio) { const pregunta = window.__cpn2UltimaQ || '';
-        const b = Object.assign(document.createElement('button'), { type: 'button', className: 'est', textContent: '✉ Consultar al estudio' });
+        const b = Object.assign(document.createElement('button'), { type: 'button', className: 'est', innerHTML: '<cpn-i n="mail"></cpn-i> Consultar al estudio' });
         b.title = 'Te armé la consulta: revisala y enviala por mail o WhatsApp';
         b.onclick = () => window.cpn2Ayuda && window.cpn2Ayuda.abrir({ consulta: r.estudio, origen: 'ia', pregunta }); acc.appendChild(b); }
-      r.ver.forEach(v => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'ver', textContent: '📍 Ver ' + v.nombre }); b.onclick = () => irA(v); acc.appendChild(b); });
+      r.ver.forEach(v => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'ver', innerHTML: '<cpn-i n="pin"></cpn-i> ' }); b.append('Ver ' + v.nombre); b.onclick = () => irA(v); acc.appendChild(b); });
       r.seguir.forEach(s => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: s }); b.onclick = () => window.ask && window.ask(s); acc.appendChild(b); });
       div.after(acc);
     }

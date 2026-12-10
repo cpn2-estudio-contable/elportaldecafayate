@@ -48,13 +48,13 @@
     <div class="ay-bd">
       <div class="ay-ct"><div class="av">CP</div><div><b>CPN² Estudio Contable · Chaile Pablo Nahuel</b>
         <small>WhatsApp <a href="https://wa.me/${WA}" target="_blank" rel="noopener">${WA_VER}</a> · <a href="mailto:${MAIL}">${MAIL}</a></small></div></div>
-      <div class="ay-ia" hidden>✦ CPN² IA armó esta consulta porque no pudo responderla. Revisala y cambiá lo que quieras antes de enviarla.</div>
+      <div class="ay-ia" hidden><cpn-i n="chispa"></cpn-i> CPN² IA armó esta consulta porque no pudo responderla. Revisala y cambiá lo que quieras antes de enviarla.</div>
       <label for="ayTxt">Tu consulta</label>
       <textarea id="ayTxt" maxlength="4000" placeholder="Contanos qué necesitás: una duda sobre tus números, un impuesto, un vencimiento, un dato a corregir…"></textarea>
       <label>Te respondemos a</label>
       <div class="ay-mail" id="ayMail">…</div>
       <input id="ayOtro" type="email" placeholder="tu@mail.com" hidden>
-      <div class="ay-bt"><button type="button" class="m" id="ayEnv">✉ Enviar por mail</button><button type="button" class="w" id="ayWa">WhatsApp</button></div>
+      <div class="ay-bt"><button type="button" class="m" id="ayEnv"><cpn-i n="mail"></cpn-i> Enviar por mail</button><button type="button" class="w" id="ayWa">WhatsApp</button></div>
       <div class="ay-msg" id="ayMsg"></div>
       <div class="ay-pie">La consulta le llega al equipo de auditores del estudio desde ${MAIL}.</div>
     </div></div>`;
@@ -63,7 +63,7 @@
   const txt = $('#ayTxt'), msg = $('#ayMsg'), btnMail = $('#ayEnv'), otro = $('#ayOtro'), mailBox = $('#ayMail');
   let estado = { origen: 'manual', pregunta: '' }, yo = null;
 
-  const aviso = (t, ok) => { msg.className = 'ay-msg ' + (ok ? 'ok' : 'err'); msg.textContent = t; };
+  const aviso = (t, ok) => { msg.className = 'ay-msg ' + (ok ? 'ok' : 'err'); msg.innerHTML = '<cpn-i n="' + (ok ? 'ok' : 'alerta') + '"></cpn-i> '; msg.append(t); };
   async function cargarYo() {
     if (yo) return yo;
     const tok = sessionStorage.getItem('cpn2_token');
@@ -96,7 +96,7 @@
           email: otro.hidden ? '' : otro.value.trim() }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
-        aviso('✅ Listo, tu consulta llegó al estudio.' + (j.responder_a ? ' Te respondemos a ' + j.responder_a + '.' : ''), true);
+        aviso('Listo, tu consulta llegó al estudio.' + (j.responder_a ? ' Te respondemos a ' + j.responder_a + '.' : ''), true);
         txt.value = ''; setTimeout(cerrar, 2600);
       } else { aviso(j.error || 'No pudimos enviarla. Probá por WhatsApp.'); btnMail.disabled = false; }
     } catch { aviso('No se pudo conectar. Probá por WhatsApp.'); btnMail.disabled = false; }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Portal Cafayate"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" type="image/png" href="icono-192.png">
+<html lang="es"><head><meta charset="utf-8"><script src="iconos.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Portal Cafayate"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" type="image/png" href="icono-192.png">
 <meta name="robots" content="noindex">
 <title>Carga de datos · El Portal de Cafayate</title>
 <style>
@@ -12,7 +12,7 @@ aside{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding
 .grp{font-size:11px;color:var(--mu);padding:12px 8px 4px}
 .nv{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;color:#3a3f4b;cursor:pointer}
 .nv:hover{background:#f4f5f7}.nv.on{background:#f1f0ff;color:var(--ac);font-weight:600}
-.nv svg{width:16px;height:16px;flex-shrink:0}.nv .bdg{margin-left:auto;background:var(--dn);color:#fff;border-radius:9px;font-size:10px;padding:0 6px;font-weight:700}
+.nv cpn-i{width:26px;height:26px;padding:4px;border-radius:8px}.nv.on cpn-i{box-shadow:0 0 0 1.5px #d9d3ff,0 3px 8px rgba(91,78,230,.18)}.nv .bdg{margin-left:auto;background:var(--dn);color:#fff;border-radius:9px;font-size:10px;padding:0 6px;font-weight:700}
 .main{display:flex;flex-direction:column;gap:10px;min-width:0;padding-bottom:40px}
 .topbar{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px}
 .topbar h1{font-size:15px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -112,7 +112,7 @@ td{padding:7px 8px;border-bottom:1px solid #f1f2f5}
  .btn{padding:11px 14px}
  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--bd);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
  .tabbar button{flex:1;border:0;background:none;font-size:10.5px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer;position:relative}
- .tabbar svg{width:22px;height:22px}.tabbar button.on{color:var(--ac);font-weight:600}
+ .tabbar cpn-i{width:30px;height:30px;padding:5px;border-radius:9px}.tabbar button.on cpn-i{box-shadow:0 0 0 1.5px #d9d3ff,0 3px 8px rgba(91,78,230,.2)}.tabbar button.on{color:var(--ac);font-weight:600}
  .tabbar .bdg{position:absolute;top:2px;left:calc(50% + 6px);background:var(--dn);color:#fff;border-radius:9px;font-size:9.5px;padding:0 5px;font-weight:700}
  .sheet{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;border-radius:18px 18px 0 0;max-height:90vh;padding:8px 14px calc(16px + env(safe-area-inset-bottom))}
  .sheet .grab{display:block;width:38px;height:4px;border-radius:2px;background:#d9dbe2;margin:2px auto 10px}
@@ -124,14 +124,14 @@ td{padding:7px 8px;border-bottom:1px solid #f1f2f5}
 <div class="app">
 <aside>
  <div class="brand">El Portal de Cafayate<small>Panel Operario · carga de datos</small></div>
- <div class="nv on" data-p="cargar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Cargar</div>
- <div class="nv" data-p="registro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Mis cargas</div>
- <div class="nv" data-p="cumpl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>Pendientes del mes</div>
+ <div class="nv on" data-p="cargar"><cpn-i n="cargar" t></cpn-i>Cargar</div>
+ <div class="nv" data-p="registro"><cpn-i n="registro" t></cpn-i>Mis cargas</div>
+ <div class="nv" data-p="cumpl"><cpn-i n="pendientes" t></cpn-i>Pendientes del mes</div>
  <div class="aud hide">
   <div class="grp">Auditor</div>
-  <div class="nv" data-p="revision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Revisión<span class="bdg hide" id="bdgRev"></span></div>
-  <div class="nv" data-p="analisis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Análisis de costos</div>
-  <div class="nv" data-p="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 00-1.7-1L14.5 3h-5l-.3 2.6a7 7 0 00-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 000 2l-2 1.6 2 3.4 2.4-1a7 7 0 001.7 1l.3 2.4h5l.3-2.6a7 7 0 001.7-1l2.4 1 2-3.4-2-1.6c.1-.3.1-.6.1-1z"/></svg>Configuración</div>
+  <div class="nv" data-p="revision"><cpn-i n="revision" t></cpn-i>Revisión<span class="bdg hide" id="bdgRev"></span></div>
+  <div class="nv" data-p="analisis"><cpn-i n="barras" t></cpn-i>Análisis de costos</div>
+  <div class="nv" data-p="config"><cpn-i n="config" t></cpn-i>Configuración</div>
  </div>
 </aside>
 
@@ -233,11 +233,11 @@ td{padding:7px 8px;border-bottom:1px solid #f1f2f5}
 </div>
 
 <nav class="tabbar" id="tabbar">
- <button data-p="cargar" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Cargar</button>
- <button data-p="registro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Mis cargas</button>
- <button data-p="cumpl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>Pendientes</button>
- <button data-p="revision" class="aud hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Revisión<span class="bdg hide" id="bdgRev2"></span></button>
- <button data-mas class="aud hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Más</button>
+ <button data-p="cargar" class="on"><cpn-i n="cargar" t></cpn-i>Cargar</button>
+ <button data-p="registro"><cpn-i n="registro" t></cpn-i>Mis cargas</button>
+ <button data-p="cumpl"><cpn-i n="pendientes" t></cpn-i>Pendientes</button>
+ <button data-p="revision" class="aud hide"><cpn-i n="revision" t></cpn-i>Revisión<span class="bdg hide" id="bdgRev2"></span></button>
+ <button data-mas class="aud hide"><cpn-i n="mas" t></cpn-i>Más</button>
 </nav>
 
 <div class="sheetbg" id="sheetbg"></div>
@@ -410,7 +410,7 @@ async function verLateral() {
     $('listaHoy').innerHTML = res.diarios.map(c => `<span class="${c.dias[dia] != null ? 'ok' : ''}">${c.dias[dia] != null ? '✓ ' : ''}${esc(c.nombre)}</span>`).join('') || '<span class="hint">Sin conceptos diarios</span>';
     const pend = res.periodicos.filter(c => !c.cargas && c.vence).sort((a, b) => a.vence.localeCompare(b.vence)).slice(0, 6);
     $('proxVenc').innerHTML = pend.map(c => { const dias = Math.round((new Date(c.vence) - new Date(INI.hoy)) / 864e5);
-      return `<div class="it"><div class="t"><b>${esc(c.nombre)}</b><small>${c.monto_referencia ? 'aprox. ' + f$(c.monto_referencia) : ''}</small></div><div>${dias < 0 ? `<span class="chip dn">Venció ${dd(c.vence)}</span>` : dias <= 5 ? `<span class="chip wn">Vence ${dd(c.vence)}</span>` : `<span class="chip gr">${dd(c.vence)}</span>`}</div></div>`; }).join('') || '<div class="vacio">Nada pendiente con vencimiento 🎉</div>';
+      return `<div class="it"><div class="t"><b>${esc(c.nombre)}</b><small>${c.monto_referencia ? 'aprox. ' + f$(c.monto_referencia) : ''}</small></div><div>${dias < 0 ? `<span class="chip dn">Venció ${dd(c.vence)}</span>` : dias <= 5 ? `<span class="chip wn">Vence ${dd(c.vence)}</span>` : `<span class="chip gr">${dd(c.vence)}</span>`}</div></div>`; }).join('') || '<div class="vacio"><cpn-i n="fiesta"></cpn-i> Nada pendiente con vencimiento</div>';
   }
   if (li.ok) $('ultimas').innerHTML = li.movimientos.slice(0, 5).map(m => itemMov(m, false)).join('') || '<div class="vacio">Todavía no cargaste nada hoy</div>';
 }
@@ -418,7 +418,7 @@ async function verLateral() {
 function itemMov(m, acciones, revisar) {
   const cls = m.tipo === 'ingreso' ? 'ing' : m.tipo === 'interno' ? 'int' : 'egr';
   const [ec, et] = ETQ.estado[m.estado] || ['gr', m.estado];
-  const al = (m.alertas || []).map(a => `<span class="chip wn">⚠ ${esc(a.msg)}</span>`).join(' ');
+  const al = (m.alertas || []).map(a => `<span class="chip wn"><cpn-i n="alerta"></cpn-i> ${esc(a.msg)}</span>`).join(' ');
   return `<div class="it ${m.estado === 'anulado' ? 'anul' : ''}" data-id="${m.id}">
     <div class="t">${revisar ? `<label class="chk"><input type="checkbox" class="selrev" value="${m.id}" ${m.estado === 'anulado' ? 'disabled' : ''}> <b>${esc(m.imputacion || m.concepto)}</b></label>` : `<b>${esc(m.imputacion || m.concepto)}</b>`}
       <small>${dd(m.fecha)}${m.origen === 'carga' ? ' · ' + hora(m.creado_en) : ' · importado'} · ${esc(m.fuente || '')}${m.medio_pago ? ' · ' + esc(m.medio_pago) : ''}${m.turno ? ' · ' + esc(m.turno) : ''}${m.comprobante ? ' · Comp. ' + esc(m.comprobante) : ''}${m.periodo && m.periodo !== String(m.fecha).slice(0, 7) ? ' · corresponde a ' + esc(m.periodo) : ''}${revisar && m.cargado_por_nombre ? ' · ' + esc(m.cargado_por_nombre) : ''}</small>

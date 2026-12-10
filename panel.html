@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Portal Cafayate"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" type="image/png" href="icono-192.png">
+<html lang="es"><head><meta charset="utf-8"><script src="iconos.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Portal Cafayate"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" type="image/png" href="icono-192.png">
 <meta name="robots" content="noindex">
 <title>CPN² · El Portal de Cafayate</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
@@ -16,7 +16,8 @@ aside{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding
 .grp{font-size:11px;color:var(--mu);padding:12px 8px 4px;display:flex;justify-content:space-between}
 .nv{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;color:#3a3f4b;cursor:pointer;font-size:13px}
 .nv:hover{background:#f4f5f7}.nv.on{background:#f1f0ff;color:var(--ac);font-weight:600}
-.nv svg{width:15px;height:15px;flex-shrink:0}
+.nv cpn-i{width:26px;height:26px;padding:4px;border-radius:8px}
+.nv.on cpn-i{box-shadow:0 0 0 1.5px #d9d3ff,0 3px 8px rgba(91,78,230,.18)}
 .nv.sub{padding-left:32px;font-size:12.5px}
 .pro{margin-left:auto;font-size:9px;font-weight:700;background:#ece9ff;color:var(--ac);padding:1px 6px;border-radius:5px}
 .aside-bot{margin-top:auto;border-top:1px solid var(--bd);padding-top:8px}
@@ -78,7 +79,7 @@ tr.sec td{font-family:var(--mono);font-size:10.5px;color:var(--ac);text-transfor
 select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;font:inherit;font-size:12px;background:#fff}
 .alert{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f1f2f5;font-size:12.5px}
 .alert:last-child{border:0}
-.alert .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;font-size:13px}
+.alert .ic{width:28px;height:28px;border-radius:9px;padding:5px;display:grid;place-items:center;flex-shrink:0;font-size:13px}
 .bar{height:6px;border-radius:3px;background:#f1f2f5;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ac)}
 /* AI */
 .ask{position:fixed;left:calc(50% + 116px);bottom:18px;transform:translateX(-50%);width:min(640px,calc(100vw - 300px));z-index:20}
@@ -171,14 +172,14 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  /* barra de pestañas abajo */
  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--bd);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
  .tabbar button{flex:1;border:0;background:none;font:inherit;font-size:10.5px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer;border-radius:10px}
- .tabbar svg{width:22px;height:22px}
+ .tabbar cpn-i{width:30px;height:30px;padding:5px;border-radius:9px}.tabbar button.on cpn-i{box-shadow:0 0 0 1.5px #d9d3ff,0 3px 8px rgba(91,78,230,.2)}
  .tabbar button.on{color:var(--ac);font-weight:600}
  /* hoja "Más" */
  .sheetbg.on{display:block;position:fixed;inset:0;background:rgba(17,19,34,.35);z-index:50}
  .sheet.on{display:block;position:fixed;left:0;right:0;bottom:0;z-index:51;background:#fff;border-radius:18px 18px 0 0;padding:8px 12px calc(14px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto;animation:sube .2s ease-out}
  .sheet .grab{width:38px;height:4px;border-radius:2px;background:#d9dbe2;margin:2px auto 10px}
  .sheet .nv{padding:12px 10px;font-size:15px;border-radius:12px}
- .sheet .nv svg{width:18px;height:18px}
+ .sheet .nv cpn-i{width:32px;height:32px;padding:6px;border-radius:10px}
  .sheet .grp{padding:12px 10px 4px}
  @keyframes sube{from{transform:translateY(100%)}to{transform:none}}
 }
@@ -186,22 +187,22 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
 <div class="app">
 <aside>
  <div class="brand"><img src="data:image/webp;base64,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" alt="CPN²"><span class="tg">◧</span></div>
- <div class="nv" data-p="resumen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10H3z"/></svg>Inicio</div>
+ <div class="nv" data-p="resumen"><cpn-i n="inicio" t></cpn-i>Inicio</div>
  <div class="nv sub on" data-p="resumen">Resumen</div>
  <div class="nv sub" data-p="caja">Caja semanal</div>
  <div class="nv sub" data-p="econ">Financiero vs económico</div>
- <div class="nv" data-p="ia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>Chat IA</div>
+ <div class="nv" data-p="ia"><cpn-i n="ia" t></cpn-i>Chat IA</div>
  <div class="grp">Análisis</div>
- <div class="nv" data-p="egresos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estructura de gastos</div>
- <div class="nv" data-p="anual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg>Evolución 2026</div>
- <div class="nv" data-p="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3M12 3v2M3 12h2M19 12h2"/></svg>Indicadores<span class="pro">CPN²</span></div>
- <div class="nv" data-p="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg>Impuestos<span class="pro">CPN²</span></div>
+ <div class="nv" data-p="egresos"><cpn-i n="torta" t></cpn-i>Estructura de gastos</div>
+ <div class="nv" data-p="anual"><cpn-i n="evolucion" t></cpn-i>Evolución 2026</div>
+ <div class="nv" data-p="ind"><cpn-i n="indicador" t></cpn-i>Indicadores<span class="pro">CPN²</span></div>
+ <div class="nv" data-p="imp"><cpn-i n="impuestos" t></cpn-i>Impuestos<span class="pro">CPN²</span></div>
  <div class="grp">Operación</div>
- <div class="nv" data-p="mov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>Movimientos</div>
- <div class="nv" data-p="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Control de calidad<span class="pro">CPN²</span></div>
+ <div class="nv" data-p="mov"><cpn-i n="movimientos" t></cpn-i>Movimientos</div>
+ <div class="nv" data-p="ctrl"><cpn-i n="control" t></cpn-i>Control de calidad<span class="pro">CPN²</span></div>
  <div class="aside-bot">
-  <div class="nv solo-aud" data-p="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 00-1.7-1L14.5 3h-5l-.3 2.6a7 7 0 00-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 000 2l-2 1.6 2 3.4 2.4-1a7 7 0 001.7 1l.3 2.4h5l.3-2.6a7 7 0 001.7-1l2.4 1 2-3.4-2-1.6c.1-.3.1-.6.1-1z"/></svg>Configuración</div>
-  <div class="nv" data-ayuda role="button" tabindex="0" title="Escribile al estudio por mail o WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4M12 17h.01"/></svg>Ayuda del estudio</div>
+  <div class="nv solo-aud" data-p="config"><cpn-i n="config" t></cpn-i>Configuración</div>
+  <div class="nv" data-ayuda role="button" tabindex="0" title="Escribile al estudio por mail o WhatsApp"><cpn-i n="ayuda" t></cpn-i>Ayuda del estudio</div>
   <div class="cli"><div class="av">PC</div><div><b>El Portal de Cafayate</b><small>Estación · Refishop</small></div></div>
  </div>
 </aside>
@@ -211,8 +212,8 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
   <div class="mhead"><div class="av">PC</div><div style="min-width:0"><b id="mTit">Resumen</b><small>El Portal de Cafayate · Sep 2026</small></div></div>
   <span class="crumb">Inicio › <b id="crumb">Resumen</b></span>
   <span class="chip nt per" style="margin-left:8px">Septiembre 2026 · Sem 36–40</span>
-  <div class="search">⌕<input placeholder="Buscar movimiento, concepto…" id="gsearch"></div>
-  <span class="ib">☆</span><span class="ib">🔔</span><span class="ib">⤴</span><div class="usr"><div class="av" id="uAv" title="">··</div><div class="un"><b id="uNom">…</b><small id="uRol"></small></div><div class="sw hide-sw" id="swPanel" style="display:none"><button class="on" data-panel="admin">Administración</button><button data-panel="operario">Operario</button></div><button class="out" id="btnSalir" title="Cerrar sesión">Salir</button></div>
+  <div class="search"><cpn-i n="buscar"></cpn-i><input placeholder="Buscar movimiento, concepto…" id="gsearch"></div>
+  <span class="ib" title="Favoritos"><cpn-i n="estrella"></cpn-i></span><span class="ib" title="Avisos"><cpn-i n="campana"></cpn-i></span><span class="ib" title="Compartir"><cpn-i n="compartir"></cpn-i></span><div class="usr"><div class="av" id="uAv" title="">··</div><div class="un"><b id="uNom">…</b><small id="uRol"></small></div><div class="sw hide-sw" id="swPanel" style="display:none"><button class="on" data-panel="admin">Administración</button><button data-panel="operario">Operario</button></div><button class="out" id="btnSalir" title="Cerrar sesión">Salir</button></div>
  </div>
 
  <!-- RESUMEN -->
@@ -282,7 +283,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
      <div class="li"><span class="dot" style="background:#f59e0b"></span><div class="t"><div>Contribución municipal</div><small>Cafayate</small></div><span class="chip wn">Esta semana</span></div>
      <div class="li"><span class="dot" style="background:var(--ac)"></span><div class="t"><div>Anticipo de Ganancias</div><small>CPN²</small></div><span class="chip nt">Próximo mes</span></div>
     </div>
-    <div class="alert" style="margin-top:6px"><span class="ic" style="background:#fff6e5">💡</span><div><b>Oportunidad:</b> revisar alícuotas SIRCREB y Tucumán para pedir exclusión o reducción y liberar caja.</div></div>
+    <div class="alert" style="margin-top:6px"><cpn-i class="ic" n="idea" t></cpn-i><div><b>Oportunidad:</b> revisar alícuotas SIRCREB y Tucumán para pedir exclusión o reducción y liberar caja.</div></div>
    </div>
   </div>
  </section>
@@ -299,7 +300,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  <!-- CONTROL -->
  <section class="page" id="p-ctrl">
   <div class="pn"><div class="ph">Validaciones automáticas <span class="r mono">antes de emitir el informe</span></div><div class="scroll"><table id="tCtrl"></table></div></div>
-  <div class="pn"><div class="alert"><span class="ic" style="background:#e9f9ef">✓</span><div><b>Con CPN²</b> el informe se genera desde los mismos datos validados del tablero: el PDF, el tablero y el asistente IA siempre dicen lo mismo.</div></div></div>
+  <div class="pn"><div class="alert"><cpn-i class="ic" n="ok" t></cpn-i><div><b>Con CPN²</b> el informe se genera desde los mismos datos validados del tablero: el PDF, el tablero y el asistente IA siempre dicen lo mismo.</div></div></div>
  </section>
 
  <!-- CONFIGURACIÓN (solo auditor): conceptos y parámetros, reglas de carga, cajas y usuarios — parametros.js -->
@@ -320,18 +321,18 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
 <div class="ask">
  <div class="chat" id="chat"><div class="chx">Asistente CPN² <button id="chClose">✕</button></div><div id="msgs"></div><div class="sug" id="sug"></div></div>
  <div class="askbar">
-  <div class="askmeta"><span>✦ Analizar a fondo ⌄</span><span>◉ CPN² IA ⌄</span></div>
+  <div class="askmeta"><span><cpn-i n="chispa"></cpn-i> Analizar a fondo ⌄</span><span><cpn-i n="ia"></cpn-i> CPN² IA ⌄</span></div>
   <div class="askrow"><button class="ib chmin" id="chMin" type="button" title="Minimizar el chat" aria-label="Minimizar el chat">⌄</button><input id="q" placeholder="Preguntá lo que quieras sobre tu negocio…"><span class="ib">＋</span><button class="send" id="send">↑</button></div>
  </div>
 </div>
 
 
 <nav class="tabbar" id="tabbar">
- <button data-p="resumen" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10H3z"/></svg>Inicio</button>
- <button data-p="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Caja</button>
- <button data-p="anual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg>Evolución</button>
- <button data-p="mov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>Movimientos</button>
- <button data-mas><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Más</button>
+ <button data-p="resumen" class="on"><cpn-i n="inicio" t></cpn-i>Inicio</button>
+ <button data-p="caja"><cpn-i n="caja" t></cpn-i>Caja</button>
+ <button data-p="anual"><cpn-i n="evolucion" t></cpn-i>Evolución</button>
+ <button data-p="mov"><cpn-i n="movimientos" t></cpn-i>Movimientos</button>
+ <button data-mas><cpn-i n="mas" t></cpn-i>Más</button>
 </nav>
 <div class="sheetbg" id="sheetbg"></div>
 <div class="sheet" id="sheet"><div class="grab"></div></div>
@@ -450,7 +451,7 @@ const kc=(t,c,col,l,v,s,cl)=>`<div class="pn"><div class="tk"><span class="lg" s
 let tf=0,tec=0;
 tEcon.innerHTML='<tr><th>Concepto</th><th class="n">Pagado</th><th class="n">Devengado</th><th class="n">Diferencia</th></tr>'+egRows.filter(r=>ECON[r.c]!==undefined).map(r=>{tf+=r.t;tec+=ECON[r.c];const d=r.t-ECON[r.c];return `<tr><td>${r.c}</td><td class="n">${fm(r.t)}</td><td class="n">${fm(ECON[r.c])}</td><td class="n"><span class="chip ${d<0?'dn':'up'}">${fm(d)}</span></td></tr>`}).join('')+`<tr class="tot"><td>Total</td><td class="n">${fm(tf)}</td><td class="n">${fm(tec)}</td><td class="n">${fm(tf-tec)}</td></tr>`;
 kEcon.innerHTML=kc('.VTA','V',AC,'Ventas devengadas',fm(INGECON),'Lo que se vendió')+kc('.COB','C',AC2,'Ventas cobradas',fm(ti.t),'↘ '+fm(ti.t-INGECON)+' por acreditar','dn')+kc('.ECO','E',UP,'Resultado económico',fm(INGECON+tec),'↗ '+pc((INGECON+tec)/INGECON)+' sobre ventas','up')+kc('.FIN','F','#111322','Resultado financiero',fm(ro.t),'Caja operativa del mes',ro.t<0?'dn':'up');
-explEcon.innerHTML=[['#fff6e5','💳','Tarjetas y remitos','Unos $10 M vendidos en septiembre se acreditan en octubre (PAYWAY 2–5 días, DATANET +30 días).'],['#fff6e5','🏦','Comisiones PAYWAY','$1,8 M retenidos y $1,3 M devengados sin pagar todavía.'],['#e9f9ef','⛽','Combustible','Se pagó '+fm(-comb.t+ECON['Compra combustible'])+' más de lo comprado: baja la deuda con Refinor y SSR.'],['#fff6e5','👥','Cargas sociales','El F.931 de agosto se pagó en septiembre (−$0,5 M).']].map(a=>`<div class="alert"><span class="ic" style="background:${a[0]}">${a[1]}</span><div><b>${a[2]}</b><br><span class="mu">${a[3]}</span></div></div>`).join('');
+explEcon.innerHTML=[['#fff6e5','tarjeta','Tarjetas y remitos','Unos $10 M vendidos en septiembre se acreditan en octubre (PAYWAY 2–5 días, DATANET +30 días).'],['#fff6e5','banco','Comisiones PAYWAY','$1,8 M retenidos y $1,3 M devengados sin pagar todavía.'],['#e9f9ef','combustible','Combustible','Se pagó '+fm(-comb.t+ECON['Compra combustible'])+' más de lo comprado: baja la deuda con Refinor y SSR.'],['#fff6e5','personas','Cargas sociales','El F.931 de agosto se pagó en septiembre (−$0,5 M).']].map(a=>`<div class="alert"><cpn-i class="ic" n="${a[1]}" t></cpn-i><div><b>${a[2]}</b><br><span class="mu">${a[3]}</span></div></div>`).join('');
 
 // EGRESOS
 const eg=egRows.filter(r=>r.t).sort((a,b)=>a.t-b.t);
@@ -472,7 +473,7 @@ kImp.innerHTML=kc('.TAX','T',AC,'Impuestos septiembre',fm(txm[8]),pc(txm[8]/ven[
 new Chart(cImp,{type:'bar',data:{labels:M.slice(0,9),datasets:TX.map((k,j)=>({label:k,data:D.cat[k].slice(0,9),backgroundColor:[AC,'#a78bfa','#0ea5e9',AC2,'#111322'][j],borderRadius:2,barPercentage:.6}))},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+'   '+fm(c.raw)}},legend:{position:'top',align:'end',labels:{boxWidth:8,usePointStyle:true}}},scales:{x:{stacked:true,...dash},y:{stacked:true,...dash,ticks:{callback:v=>fm(v)}}}}});
 
 // MOVIMIENTOS
-srcs.innerHTML=[['🏦','Extracto bancario','Sincronizado','up'],['💳','PAYWAY / Mercado Pago','Sincronizado','up'],['⛽','Cajas playa y refishop','Planilla diaria','nt'],['🛢️','Cta. cte. Refinor / SSR','Semanal','wn']].map(s=>`<div class="pn"><div class="tk"><span style="font-size:18px">${s[0]}</span><span>${s[1]}</span><span class="chip ${s[3]}" style="margin-left:auto">${s[2]}</span></div></div>`).join('');
+srcs.innerHTML=[['banco','Extracto bancario','Sincronizado','up'],['tarjeta','PAYWAY / Mercado Pago','Sincronizado','up'],['combustible','Cajas playa y refishop','Planilla diaria','nt'],['barril','Cta. cte. Refinor / SSR','Semanal','wn']].map(s=>`<div class="pn"><div class="tk"><cpn-i n="${s[0]}" t style="width:30px;height:30px;padding:5px;border-radius:9px"></cpn-i><span>${s[1]}</span><span class="chip ${s[3]}" style="margin-left:auto">${s[2]}</span></div></div>`).join('');
 const sl=[...new Set(D.mov.map(m=>m.src))],cats=[...new Set(D.mov.map(m=>m.cat))].filter(Boolean).sort();
 fSrc.innerHTML='<option value="">Todas las fuentes</option>'+sl.map(s=>`<option>${s}</option>`).join('');
 fCat.innerHTML='<option value="">Todas las categorías</option>'+cats.map(s=>`<option>${s}</option>`).join('');

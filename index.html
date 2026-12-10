@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script src="iconos.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Portal Cafayate"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" type="image/png" href="icono-192.png">
 <title>Ingresar · El Portal de Cafayate</title>
@@ -17,7 +18,7 @@ h1{font-size:20px;margin:0 0 4px;font-weight:600}
 label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px;color:#3a3f4b}
 .fld{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;background:#fff;transition:border-color .15s,box-shadow .15s}
 .fld:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px #ece9ff}
-.fld svg{width:16px;height:16px;color:var(--mu);flex-shrink:0}
+.fld cpn-i{width:18px;height:18px}.eye cpn-i{width:20px;height:20px}
 .fld input{flex:1;border:0;outline:0;font:inherit;font-size:14px;padding:11px 0;background:transparent;font-variant-numeric:tabular-nums}
 .eye{border:0;background:none;cursor:pointer;color:var(--mu);padding:4px;display:grid;place-items:center}
 .btn{width:100%;margin-top:20px;border:1px solid var(--ac);background:var(--ac);color:#fff;border-radius:10px;padding:11px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
@@ -62,12 +63,12 @@ label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px;color:#3a3f
     <h1>Ingresar</h1>
     <p class="sub">Usá tu DNI y tu contraseña.</p>
     <label for="dni">DNI</label>
-    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/></svg>
+    <div class="fld"><cpn-i n="credencial"></cpn-i>
      <input id="dni" name="username" inputmode="numeric" pattern="[0-9]{7,8}" maxlength="8" placeholder="Sin puntos" required autocomplete="username"></div>
     <label for="pass">Contraseña</label>
-    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+    <div class="fld"><cpn-i n="candado"></cpn-i>
      <input id="pass" name="password" type="password" required autocomplete="current-password">
-     <button type="button" class="eye" data-eye="pass" aria-label="Mostrar contraseña">👁</button></div>
+     <button type="button" class="eye" data-eye="pass" aria-label="Mostrar contraseña"><cpn-i n="ojo"></cpn-i></button></div>
     <button class="btn" id="b-login">Ingresar</button>
     <div class="row"><span></span><button type="button" class="lnk" data-go="v-olvido">¿Olvidaste tu contraseña?</button></div>
     <div class="msg" id="m-login"></div>
@@ -78,18 +79,18 @@ label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px;color:#3a3f
     <h1>Elegí tu contraseña</h1>
     <p class="sub">Es tu primer ingreso (o te blanquearon la clave). Por seguridad, cambiala ahora.</p>
     <label for="nueva">Nueva contraseña</label>
-    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+    <div class="fld"><cpn-i n="candado"></cpn-i>
      <input id="nueva" type="password" required autocomplete="new-password">
-     <button type="button" class="eye" data-eye="nueva" aria-label="Mostrar contraseña">👁</button></div>
+     <button type="button" class="eye" data-eye="nueva" aria-label="Mostrar contraseña"><cpn-i n="ojo"></cpn-i></button></div>
     <label for="nueva2">Repetila</label>
-    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+    <div class="fld"><cpn-i n="ok"></cpn-i>
      <input id="nueva2" type="password" required autocomplete="new-password"></div>
     <ul class="rules" id="r-cambio">
      <li data-r="len">Al menos 8 caracteres</li><li data-r="mix">Letras y números</li>
      <li data-r="dni">Distinta a tu DNI</li><li data-r="eq">Las dos coinciden</li></ul>
     <div id="f-mail1" hidden>
      <label for="mail1">Tu mail</label>
-     <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+     <div class="fld"><cpn-i n="mail"></cpn-i>
       <input id="mail1" type="email" inputmode="email" list="dl-mail" autocomplete="email" placeholder="nombre@gmail.com"></div>
      <div class="hint" id="h-mail1"></div>
      <p class="sub" style="margin:6px 0 0;font-size:12.5px">Te vamos a mandar un código para confirmarlo. Ahí te llega la recuperación de contraseña.</p>
@@ -103,7 +104,7 @@ label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px;color:#3a3f
     <h1>Recuperar acceso</h1>
     <p class="sub">Te mandamos un código de 6 dígitos al mail registrado.</p>
     <label for="dni2">DNI</label>
-    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/></svg>
+    <div class="fld"><cpn-i n="credencial"></cpn-i>
      <input id="dni2" inputmode="numeric" pattern="[0-9]{7,8}" maxlength="8" required></div>
     <button class="btn" id="b-olvido">Enviar código</button>
     <div class="row"><button type="button" class="lnk" data-go="v-login">← Volver a ingresar</button></div>
@@ -115,12 +116,12 @@ label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px;color:#3a3f
     <h1>Ingresá el código</h1>
     <p class="sub">Revisá tu correo (y la carpeta de spam). El código vence en 15 minutos.</p>
     <label for="codigo">Código</label>
-    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+    <div class="fld"><cpn-i n="mail"></cpn-i>
      <input id="codigo" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="one-time-code"></div>
     <label for="nueva3">Nueva contraseña</label>
-    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+    <div class="fld"><cpn-i n="candado"></cpn-i>
      <input id="nueva3" type="password" required autocomplete="new-password">
-     <button type="button" class="eye" data-eye="nueva3" aria-label="Mostrar contraseña">👁</button></div>
+     <button type="button" class="eye" data-eye="nueva3" aria-label="Mostrar contraseña"><cpn-i n="ojo"></cpn-i></button></div>
     <button class="btn" id="b-codigo">Cambiar contraseña</button>
     <div class="row"><button type="button" class="lnk" data-go="v-login">← Volver a ingresar</button></div>
     <div class="msg" id="m-codigo"></div>
@@ -131,7 +132,7 @@ label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px;color:#3a3f
     <h1>Registrá tu mail</h1>
     <p class="sub">Lo usamos para recuperar tu contraseña y avisos del portal. Te mandamos un código para confirmar que es tuyo.</p>
     <label for="mail2">Tu mail</label>
-    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+    <div class="fld"><cpn-i n="mail"></cpn-i>
      <input id="mail2" type="email" inputmode="email" list="dl-mail" required autocomplete="email" placeholder="nombre@gmail.com"></div>
     <div class="hint" id="h-mail2"></div>
     <button class="btn" id="b-mail">Enviar código</button>
@@ -144,7 +145,7 @@ label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px;color:#3a3f
     <h1>Confirmá tu mail</h1>
     <p class="sub" id="s-mailcod">Te enviamos un código de 6 dígitos. Revisá también spam. Vence en 30 minutos.</p>
     <label for="codmail">Código</label>
-    <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+    <div class="fld"><cpn-i n="ok"></cpn-i>
      <input id="codmail" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="one-time-code"></div>
     <button class="btn" id="b-mailcod">Confirmar y entrar</button>
     <div class="row"><button type="button" class="lnk" id="l-reenviar">Reenviar código</button><button type="button" class="lnk" data-go="v-mail">Cambiar mail</button></div>
