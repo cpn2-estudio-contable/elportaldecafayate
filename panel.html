@@ -448,11 +448,11 @@ let score=10;if(ro.t<0)score-=2;score-=Math.max(0,neg-1);if(sf.t<si.t)score-=1;i
 // evolucion
 let evo;
 function drawEvo(mode){const sem=mode==='sem';const labels=sem?W:M;
- const ds=sem?[{label:'Ingresos',data:ti.w,c:AC},{label:'Egresos',data:te.w.map(x=>-x),c:AC2},{label:'Saldo caja',data:sf.w,c:'#0ea5e9'}]:[{label:'Ingresos',data:I,c:AC},{label:'Egresos',data:E,c:AC2},{label:'Resultado',data:I.map((x,i)=>x-E[i]),c:'#0ea5e9'}];
+ const ds=sem?[{label:'Ingresos',data:ti.w,c:UP},{label:'Egresos',data:te.w.map(x=>-x),c:DN,inv:1},{label:'Saldo caja',data:sf.w,c:'#0ea5e9'}]:[{label:'Ingresos',data:I,c:UP},{label:'Egresos',data:E,c:DN,inv:1},{label:'Resultado',data:I.map((x,i)=>x-E[i]),c:'#0ea5e9'}];
  if(evo)evo.destroy();
  evo=new Chart(cEvo,{type:'line',data:{labels,datasets:ds.map(d=>({label:d.label,data:d.data,borderColor:d.c,backgroundColor:d.c,borderWidth:1.8,pointRadius:0,pointHoverRadius:5,pointHoverBackgroundColor:'#fff',pointHoverBorderWidth:2,tension:.3,segment:sem?{}:{borderDash:c=>c.p1DataIndex>8?[5,4]:undefined}}))},
  options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{...TT,callbacks:{title:c=>(sem?c[0].label+' · septiembre 2026':c[0].label+' 2026'+(c[0].dataIndex>8?' · proyectado':'')),label:c=>' '+c.dataset.label+'   '+fm(c.raw)}}},scales:{x:{...dash,ticks:{font:{family:'ui-monospace,Menlo,monospace'}}},y:{...dash,ticks:{callback:v=>fm(v),font:{family:'ui-monospace,Menlo,monospace'}}}}},plugins:[cross]});
- evoLeg.innerHTML=ds.map(d=>{const a=d.data,l=sem?a[4]:a[8],p=sem?a[3]:a[7],dv=l-p;return `<div class="it"><span class="dot" style="background:${d.c};margin-top:5px"></span><div><div>${d.label}</div><b>${fm(l)}</b> <span class="d ${dv>=0?'up':'dn'}">${dv>=0?'↗':'↘'} ${fm(dv)}</span><div class="mono">${sem?'Sem 40 vs 39':'Sep vs Ago'}</div></div></div>`}).join('')+`<div class="mono" style="margin-top:auto">${sem?'Fuente: cash flow semanal':'Oct–Dic: presupuesto (línea punteada)'}</div>`}
+ evoLeg.innerHTML=ds.map(d=>{const a=d.data,l=sem?a[4]:a[8],p=sem?a[3]:a[7],dv=l-p;return `<div class="it"><span class="dot" style="background:${d.c};margin-top:5px"></span><div><div>${d.label}</div><b>${fm(l)}</b> <span class="d ${(d.inv?dv<=0:dv>=0)?'up':'dn'}">${dv>=0?'↗':'↘'} ${fm(dv)}</span><div class="mono">${sem?'Sem 40 vs 39':'Sep vs Ago'}</div></div></div>`}).join('')+`<div class="mono" style="margin-top:auto">${sem?'Fuente: cash flow semanal':'Oct–Dic: presupuesto (línea punteada)'}</div>`}
 drawEvo('sem');
 rng.querySelectorAll('button').forEach(b=>b.onclick=()=>{rng.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawEvo(b.dataset.r)});
 
@@ -470,7 +470,7 @@ function drawCob(k){cobros.innerHTML=COB.filter(c=>k==='all'||c.k===k).map((c,i)
 drawCob('all');cobTabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{cobTabs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawCob(b.dataset.t)});
 
 // CAJA
-new Chart(cIE,{type:'bar',data:{labels:W,datasets:[{label:'Ingresos',data:ti.w,backgroundColor:AC,borderRadius:5,barPercentage:.6},{label:'Egresos',data:te.w.map(x=>-x),backgroundColor:'#c7d2fe',borderRadius:5,barPercentage:.6}]},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',align:'end',labels:{boxWidth:8,usePointStyle:true}},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+'   '+fm(c.raw)}}},scales:{x:{...dash},y:{...dash,ticks:{callback:v=>fm(v)}}}}});
+new Chart(cIE,{type:'bar',data:{labels:W,datasets:[{label:'Ingresos',data:ti.w,backgroundColor:UP,borderRadius:5,barPercentage:.6},{label:'Egresos',data:te.w.map(x=>-x),backgroundColor:DN,borderRadius:5,barPercentage:.6}]},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',align:'end',labels:{boxWidth:8,usePointStyle:true}},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+'   '+fm(c.raw)}}},scales:{x:{...dash},y:{...dash,ticks:{callback:v=>fm(v)}}}}});
 const row=(r,cls)=>`<tr class="${cls||''}"><td>${r.c}</td><td class="n">${f(r.t)}</td>${r.w.map(x=>`<td class="n" style="${x<0?'color:'+DN:''}">${x?f(x):'–'}</td>`).join('')}</tr>`;
 tCaja.innerHTML=`<tr><th>Concepto</th><th class="n">Septiembre</th>${W.map(w=>`<th class="n">${w}</th>`).join('')}</tr>`+row(si,'tot')+'<tr class="sec"><td colspan=7>Ingresos operativos</td></tr>'+ingRows.map(r=>row(r)).join('')+row(ti,'tot')+'<tr class="sec"><td colspan=7>Egresos operativos</td></tr>'+egRows.filter(r=>r.t).map(r=>row(r)).join('')+row(te,'tot')+row(ro,'tot')+'<tr class="sec"><td colspan=7>Movimientos financieros</td></tr>'+finRows.filter(r=>r.t).map(r=>row(r)).join('')+row(mf,'tot')+row({c:'Saldo final caja/bancos',t:sf.t,w:sf.w},'tot');
 
@@ -489,7 +489,7 @@ new Chart(cSinComb,{type:'bar',data:{labels:sc.map(r=>r.c),datasets:[{data:sc.ma
 
 // ANUAL
 kAnual.innerHTML=kc('.ING','I',AC,'Ingresos ene–sep',fm(s9(I)),'Real')+kc('.EGR','E',AC2,'Egresos ene–sep',fm(s9(E)),'Real')+kc('.RES','R',UP,'Resultado ene–sep',fm(s9(I)-s9(E)),'↗ '+pc((s9(I)-s9(E))/s9(I))+' sobre ingresos','up')+kc('.PRY','P','#111322','Proyección cierre 2026',fm(s12(I)-s12(E)),'Con presupuesto oct–dic');
-new Chart(cAnual,{type:'bar',data:{labels:M,datasets:[{label:'Ingresos',data:I,backgroundColor:I.map((_,i)=>i<9?AC:'#c9c4fa'),borderRadius:4,barPercentage:.7},{label:'Egresos',data:E,backgroundColor:E.map((_,i)=>i<9?'#93c5fd':'#dbeafe'),borderRadius:4,barPercentage:.7},{type:'line',label:'Resultado',data:I.map((x,i)=>x-E[i]),borderColor:'#111322',borderWidth:1.6,pointRadius:0,tension:.3}]},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',align:'end',labels:{boxWidth:8,usePointStyle:true}},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+'   '+fm(c.raw)}}},scales:{x:{...dash},y:{...dash,ticks:{callback:v=>fm(v)}}}},plugins:[cross]});
+new Chart(cAnual,{type:'bar',data:{labels:M,datasets:[{label:'Ingresos',data:I,backgroundColor:I.map((_,i)=>i<9?UP:'#bbf7d0'),borderRadius:4,barPercentage:.7},{label:'Egresos',data:E,backgroundColor:E.map((_,i)=>i<9?DN:'#fecaca'),borderRadius:4,barPercentage:.7},{type:'line',label:'Resultado',data:I.map((x,i)=>x-E[i]),borderColor:'#111322',borderWidth:1.6,pointRadius:0,tension:.3}]},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',align:'end',labels:{boxWidth:8,usePointStyle:true}},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+'   '+fm(c.raw)}}},scales:{x:{...dash},y:{...dash,ticks:{callback:v=>fm(v)}}}},plugins:[cross]});
 const topC=Object.entries(D.cat).sort((a,b)=>s12(b[1])-s12(a[1]));
 tAnual.innerHTML='<tr><th>Concepto</th>'+M.map((m,i)=>`<th class="n">${m}${i>8?'*':''}</th>`).join('')+'</tr>'+topC.map(([k,v])=>`<tr><td>${k}</td>${v.map((x,i)=>`<td class="n" style="${i>8?'color:#9aa0ad':''}">${x?(x/1e6).toLocaleString('es-AR',{maximumFractionDigits:1}):'–'}</td>`).join('')}</tr>`).join('');
 
@@ -506,7 +506,7 @@ const sl=[...new Set(D.mov.map(m=>m.src))],cats=[...new Set(D.mov.map(m=>m.cat))
 fSrc.innerHTML='<option value="">Todas las fuentes</option>'+sl.map(s=>`<option>${s}</option>`).join('');
 fCat.innerHTML='<option value="">Todas las categorías</option>'+cats.map(s=>`<option>${s}</option>`).join('');
 function drawMov(){const s=fSrc.value,c=fCat.value,t=fTxt.value.toLowerCase();const L=D.mov.filter(m=>(!s||m.src==s)&&(!c||m.cat==c)&&(!t||(m.c+' '+m.imp).toLowerCase().includes(t)));fCount.textContent=L.length+' movimientos';
- tMov.innerHTML='<tr><th>Fecha</th><th>Concepto</th><th>Imputación automática</th><th>Categoría</th><th>Fuente</th><th class="n">Importe</th></tr>'+L.slice(0,300).map(m=>`<tr><td class="mono">${m.d}</td><td>${m.c}</td><td>${m.imp}</td><td>${m.cat=='NO USAR'?'<span class="chip wn">Transferencia interna</span>':'<span class="chip nt">'+m.cat+'</span>'}</td><td class="mu">${m.src}</td><td class="n" style="${m.i<0?'color:'+DN:''}">${f(m.i)}</td></tr>`).join('')}
+ tMov.innerHTML='<tr><th>Fecha</th><th>Concepto</th><th>Imputación automática</th><th>Categoría</th><th>Fuente</th><th class="n">Importe</th></tr>'+L.slice(0,300).map(m=>`<tr><td class="mono">${m.d}</td><td>${m.c}</td><td>${m.imp}</td><td>${m.cat=='NO USAR'?'<span class="chip wn">Transferencia interna</span>':'<span class="chip nt">'+m.cat+'</span>'}</td><td class="mu">${m.src}</td><td class="n" style="color:${m.i<0?DN:UP}">${f(m.i)}</td></tr>`).join('')}
 [fSrc,fCat].forEach(e=>e.onchange=drawMov);fTxt.oninput=drawMov;drawMov();
 gsearch.onkeydown=e=>{if(e.key==='Enter'){fTxt.value=gsearch.value;go('mov');drawMov()}};
 
@@ -560,6 +560,7 @@ fetch(API+'/api/status').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ia)iaMode.text
 <script src="usuarios.js"></script>
 <script src="parametros.js"></script>
 <script src="indicadores.js"></script>
+<script src="acciones.js"></script>
 <script>
 const API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
   ? 'http://localhost:8787' : 'https://api.elportaldecafayate.com.ar';
