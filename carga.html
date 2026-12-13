@@ -127,6 +127,7 @@ td{padding:7px 8px;border-bottom:1px solid #f1f2f5}
  <div class="nv on" data-p="cargar"><cpn-i n="cargar" t></cpn-i>Cargar</div>
  <div class="nv" data-p="registro"><cpn-i n="registro" t></cpn-i>Mis cargas</div>
  <div class="nv" data-p="cumpl"><cpn-i n="pendientes" t></cpn-i>Pendientes del mes</div>
+ <a class="nv" href="carga-ia.html" style="text-decoration:none;color:inherit"><cpn-i n="chispa" t></cpn-i>Carga con IA<small style="display:block;font-size:10.5px;color:var(--mu)">Cierres PDF · bancos · stock</small></a>
  <div class="aud hide">
   <div class="grp">Auditor</div>
   <div class="nv" data-p="revision"><cpn-i n="revision" t></cpn-i>Revisión<span class="bdg hide" id="bdgRev"></span></div>
@@ -236,6 +237,7 @@ td{padding:7px 8px;border-bottom:1px solid #f1f2f5}
  <button data-p="cargar" class="on"><cpn-i n="cargar" t></cpn-i>Cargar</button>
  <button data-p="registro"><cpn-i n="registro" t></cpn-i>Mis cargas</button>
  <button data-p="cumpl"><cpn-i n="pendientes" t></cpn-i>Pendientes</button>
+ <button data-href="carga-ia.html"><cpn-i n="chispa" t></cpn-i>Con IA</button>
  <button data-p="revision" class="aud hide"><cpn-i n="revision" t></cpn-i>Revisión<span class="bdg hide" id="bdgRev2"></span></button>
  <button data-mas class="aud hide"><cpn-i n="mas" t></cpn-i>Más</button>
 </nav>
@@ -310,6 +312,7 @@ document.querySelectorAll('aside .nv[data-p]').forEach(n => n.onclick = () => ir
 document.addEventListener('click', e => { const a = e.target.closest('[data-ir]'); if (a) { e.preventDefault(); ir(a.dataset.ir); } });
 $('tabbar').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.href) { location.href = b.dataset.href; return; }
   if (b.hasAttribute('data-mas')) {
     abrirSheet(`<h3>Más opciones<button onclick="cerrarSheet()">✕</button></h3>` + ['analisis', 'config'].map(p => `<div class="nv" data-ir="${p}" style="padding:13px 10px;font-size:15px">${TIT[p]}</div>`).join('') +
       `<div class="nv" id="mAdm" style="padding:13px 10px;font-size:15px">↗ Ir al panel de Administración</div>`);
