@@ -141,6 +141,7 @@ td{padding:7px 8px;border-bottom:1px solid #f1f2f5}
   <div class="av" id="uAv">··</div>
   <h1><span id="tit">Cargar</span><small id="uNom"></small></h1>
   <div class="sw hide" id="swPanel"><button data-panel="admin">Administración</button><button data-panel="operario" class="on">Operario</button></div>
+  <select class="hide" id="verComo" title="Ver la pantalla de carga como la ve cada operario" style="border:1px solid var(--bd,#e3e5ea);border-radius:9px;padding:5px 8px;font-size:12px;background:#fff;color:inherit;max-width:190px"><option value="">Ver como…</option></select>
   <button class="out" id="btnSalir">Salir</button>
  </div>
 
@@ -319,6 +320,17 @@ $('tabbar').onclick = e => {
     $('mAdm').onclick = () => cambiarPanel('admin');
   } else ir(b.dataset.p);
 };
+// auditor: abre la pantalla de carga de cada operario tal como la ve él (sus formularios, cajas y avisos)
+async function cargarVerComo() {
+  try {
+    const r = await fetch(API + '/api/perfil', { headers: { Authorization: 'Bearer ' + TOK } }); const j = await r.json();
+    if (!j.ok || !(j.usuarios_carga || []).length) return;
+    const sel = $('verComo');
+    sel.innerHTML = '<option value="">Ver como…</option>' + j.usuarios_carga.map(u => `<option value="${u.id}">Ver como ${String(u.nombre).replace(/[<>&"]/g, '')}</option>`).join('');
+    sel.classList.remove('hide');
+    sel.onchange = () => { if (!sel.value) return; sessionStorage.setItem('cpn2_como', sel.value); location.href = 'carga-ia.html'; };
+  } catch (e) { }
+}
 function cambiarPanel(p) { localStorage.setItem('cpn2_panel', p); if (p === 'admin') location.href = 'panel.html'; }
 $('swPanel').onclick = e => { const b = e.target.closest('button[data-panel]'); if (b && b.dataset.panel === 'admin') cambiarPanel('admin'); };
 $('btnSalir').onclick = async () => { try { await fetch(API + '/api/auth/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + TOK } }); } catch (e) { } salir(); };
@@ -335,7 +347,7 @@ $('btnSalir').onclick = async () => { try { await fetch(API + '/api/auth/logout'
   if (AUD) localStorage.setItem('cpn2_panel', 'operario');
   $('uAv').textContent = U.nombre.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
   $('uNom').textContent = U.nombre + ' · ' + U.rol_nombre;
-  if (AUD) { document.querySelectorAll('.aud').forEach(e => e.classList.remove('hide')); if (U.puede_ver_reportes) $('swPanel').classList.remove('hide'); }
+  if (AUD) { document.querySelectorAll('.aud').forEach(e => e.classList.remove('hide')); if (U.puede_ver_reportes) $('swPanel').classList.remove('hide'); cargarVerComo(); }
   await cargarInicio();
   $('cargando').remove();
   ir(location.hash.slice(1) || 'cargar');
