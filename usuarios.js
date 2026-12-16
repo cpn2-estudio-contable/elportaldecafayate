@@ -1,4 +1,4 @@
-// Mini panel de usuarios (solo auditor). Lo usan panel.html y carga.html.
+// Mini panel de usuarios (solo auditor). Lo usa panel.html.
 // Uso: Usuarios.montar(elemento, { api: 'https://api...', token: '...' })
 (function () {
   const css = `

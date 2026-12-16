@@ -1,5 +1,5 @@
 // Configuración del auditor: conceptos y sus parámetros, reglas de carga, cajas y usuarios.
-// La usan panel.html (Administración › Configuración) y carga.html (Operario › Configuración).
+// La usa panel.html (Administración › Configuración).
 // Uso: Parametros.montar(elemento, { api, token, alGuardar }) — necesita usuarios.js cargado antes.
 (function () {
   const css = `

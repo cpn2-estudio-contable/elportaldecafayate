@@ -134,7 +134,7 @@
         if (pe && pe.diferencia_pct != null && Math.abs(pe.diferencia_pct) > 10) L.push({ id: 'cmp:' + pe.diferencia_pct, c: '#f59e0b', t: `Punto de equilibrio: el nuestro difiere ${nf(pe.diferencia_pct, 1)} % del de MVM`, s: `MVM ${nf(pe.mvm, 1)} m³ · CPN² ${nf(pe.cpn2, 1)} m³ (septiembre)`, a: () => abrirComparar(9) }); }),
     ];
     if (document.body.classList.contains('es-aud')) tareas.push(api('/api/carga/resumen?anio=2026&mes=9').then(j => { const n = (j.analisis && j.analisis.pendientes_total) || 0;
-      if (n) L.push({ id: 'pend:' + n, c: '#e5484d', t: `${n} carga${n > 1 ? 's' : ''} de operarios para revisar`, s: 'Pendientes u observadas', a: () => { localStorage.setItem('cpn2_panel', 'operario'); location.href = 'carga.html'; } }); }));
+      if (n) L.push({ id: 'pend:' + n, c: '#e5484d', t: `${n} carga${n > 1 ? 's' : ''} de operarios para revisar`, s: 'Pendientes u observadas', a: () => { localStorage.setItem('cpn2_panel', 'operario'); location.href = 'carga-ia.html#revision'; } }); }));
     await Promise.allSettled(tareas);
     avisos = L; pintarCampana();
   }
