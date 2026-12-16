@@ -218,9 +218,9 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
 
 <div class="mainwrap">
  <div class="topbar">
-  <div class="mhead"><div class="av">PC</div><div style="min-width:0"><b id="mTit">Resumen</b><small>El Portal de Cafayate · Sep 2026</small></div></div>
+  <div class="mhead"><div class="av">PC</div><div style="min-width:0"><b id="mTit">Resumen</b><small id="mSub">El Portal de Cafayate</small></div></div>
   <span class="crumb"><span id="crumbG">Inicio</span> › <b id="crumb">Resumen</b></span>
-  <span class="chip nt per" style="margin-left:8px">Septiembre 2026 · Sem 36–40</span>
+  <label class="chip nt per" style="margin-left:8px;gap:4px" title="Mes que se muestra en el tablero"><select id="selMes" aria-label="Mes" style="border:0;background:transparent;font:inherit;color:inherit;cursor:pointer"></select></label>
   <div class="search"><cpn-i n="buscar"></cpn-i><input placeholder="Buscar movimiento, concepto…" id="gsearch"></div>
   <span class="ib" title="Favoritos"><cpn-i n="estrella"></cpn-i></span><span class="ib" title="Avisos"><cpn-i n="campana"></cpn-i></span><span class="ib" title="Compartir"><cpn-i n="compartir"></cpn-i></span><div class="usr"><div class="av" id="uAv" title="">··</div><div class="un"><b id="uNom">…</b><small id="uRol"></small></div><div class="sw hide-sw" id="swPanel" style="display:none"><button class="on" data-panel="admin">Administración</button><button data-panel="operario">Operario</button></div><button class="out" id="btnSalir" title="Cerrar sesión">Salir</button></div>
   <nav class="subnav" id="subnav" aria-label="Páginas de la sección"></nav>
@@ -230,7 +230,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  <section class="page on" id="p-resumen">
   <div class="row c4" id="tickers"></div>
   <div class="row c21">
-   <div class="pn"><div class="ph">Alertas de la semana <span class="ch">›</span><span class="r mono">Actualizado 30/09 · 23:59</span></div><div id="topAlert"></div></div>
+   <div class="pn"><div class="ph">Alertas de la semana <span class="ch">›</span><span class="r mono" id="altAct">Actualizado 30/09 · 23:59</span></div><div id="topAlert"></div></div>
    <div class="pn"><div class="ph">Índice de salud financiera <span class="ch">›</span></div><div id="gauge"></div></div>
   </div>
   <div class="pn">
@@ -402,7 +402,13 @@ const TT={backgroundColor:'#fff',titleColor:'#111322',bodyColor:'#3a3f4b',border
 const cross={id:'cross',afterDraw(c){const a=c.tooltip&&c.tooltip.getActiveElements();if(!a||!a.length)return;const x=a[0].element.x,{top,bottom}=c.chartArea,g=c.ctx;g.save();g.strokeStyle='#9aa0ad';g.lineWidth=1;g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.restore()}};
 const dash={grid:{color:GR,drawTicks:false},border:{display:false,dash:[4,4]}};
 const R=n=>D.cf.find(r=>r.c.toUpperCase().startsWith(n.toUpperCase()));
-const W=['Sem 36','Sem 37','Sem 38','Sem 39','Sem 40'];
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const P=D.periodo||{anio:2026,mes:9,modo:'planilla',meses:[{anio:2026,mes:9}]},REAL=P.modo==='real',MI=P.mes-1,MN=MESES[MI],MNC=MN[0].toUpperCase()+MN.slice(1);
+const W=P.semanas||['Sem 36','Sem 37','Sem 38','Sem 39','Sem 40'];
+document.body.classList.toggle('modo-real',REAL);
+mSub.textContent='El Portal de Cafayate · '+MNC.slice(0,3)+' '+P.anio;
+selMes.innerHTML=(P.meses||[{anio:P.anio,mes:P.mes}]).map(m=>`<option value="${m.anio}-${m.mes}"${m.anio==P.anio&&m.mes==P.mes?' selected':''}>${MESES[m.mes-1][0].toUpperCase()+MESES[m.mes-1].slice(1)} ${m.anio}${m.anio==2026&&m.mes==9?' · planilla':''}</option>`).join('');
+selMes.onchange=()=>{localStorage.setItem('cpn2_mes',selMes.value);location.reload()};
 const si=R('SALDO INICIAL'),sf=R('SALDO FINAL'),ti=R('TOTAL INGRESOS'),te=R('TOTAL EGRESOS'),ro=R('RESULTADO OPERATIVO'),comb=R('Compra combustible');
 const mf=D.cf.filter(r=>r.c.toUpperCase().startsWith('MOVIMIENTOS FINANCIEROS')).pop();
 const ingRows=D.cf.slice(D.cf.indexOf(si)+1,D.cf.indexOf(ti)),egRows=D.cf.slice(D.cf.indexOf(ti)+1,D.cf.indexOf(te)),finRows=D.cf.slice(D.cf.indexOf(ro)+1,D.cf.indexOf(mf));
@@ -425,7 +431,7 @@ const TK=[['Ingresos cobrados','.ING',AC,'$',ti.w],['Egresos pagados','.EGR',AC2
 tickers.innerHTML=TK.map((t,i)=>{const s=t[4],last=s[s.length-1],prev=s[s.length-2],dv=last-prev,dp=prev?dv/Math.abs(prev):0,tot=i==2?last:s.reduce((a,b)=>a+b,0);const good=i==1?dv<0:dv>0;
  return `<div class="pn"><div class="tk"><span class="lg" style="background:${t[2]}">${t[3]}</span><span>${t[0]}</span><span class="cd">${t[1]}</span></div>
  <div class="val"><b>${f(i==1?-tot:tot)}</b><span class="d ${good?'up':'dn'}">${dv>0?'+':''}${fm(dv)}</span><span class="d ${good?'up':'dn'}">${dv>0?'↗':'↘'} ${pc(Math.abs(dp))}</span></div>
- <div class="mono" style="margin-top:2px">${i==2?'al cierre · vs semana anterior':'septiembre · última semana vs anterior'}</div><div class="spark"><canvas id="sp${i}"></canvas></div></div>`}).join('');
+ <div class="mono" style="margin-top:2px">${i==2?'al cierre · vs semana anterior':MN+' · última semana vs anterior'}</div><div class="spark"><canvas id="sp${i}"></canvas></div></div>`}).join('');
 TK.forEach((t,i)=>{const s=t[4],good=i==1?s[4]<s[3]:s[4]>s[3];spark(document.getElementById('sp'+i),s,good?UP:DN)});
 
 // top alert
@@ -451,8 +457,8 @@ function drawEvo(mode){const sem=mode==='sem';const labels=sem?W:M;
  const ds=sem?[{label:'Ingresos',data:ti.w,c:UP},{label:'Egresos',data:te.w.map(x=>-x),c:DN,inv:1},{label:'Saldo caja',data:sf.w,c:'#0ea5e9'}]:[{label:'Ingresos',data:I,c:UP},{label:'Egresos',data:E,c:DN,inv:1},{label:'Resultado',data:I.map((x,i)=>x-E[i]),c:'#0ea5e9'}];
  if(evo)evo.destroy();
  evo=new Chart(cEvo,{type:'line',data:{labels,datasets:ds.map(d=>({label:d.label,data:d.data,borderColor:d.c,backgroundColor:d.c,borderWidth:1.8,pointRadius:0,pointHoverRadius:5,pointHoverBackgroundColor:'#fff',pointHoverBorderWidth:2,tension:.3,segment:sem?{}:{borderDash:c=>c.p1DataIndex>8?[5,4]:undefined}}))},
- options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{...TT,callbacks:{title:c=>(sem?c[0].label+' · septiembre 2026':c[0].label+' 2026'+(c[0].dataIndex>8?' · proyectado':'')),label:c=>' '+c.dataset.label+'   '+fm(c.raw)}}},scales:{x:{...dash,ticks:{font:{family:'ui-monospace,Menlo,monospace'}}},y:{...dash,ticks:{callback:v=>fm(v),font:{family:'ui-monospace,Menlo,monospace'}}}}},plugins:[cross]});
- evoLeg.innerHTML=ds.map(d=>{const a=d.data,l=sem?a[4]:a[8],p=sem?a[3]:a[7],dv=l-p;return `<div class="it"><span class="dot" style="background:${d.c};margin-top:5px"></span><div><div>${d.label}</div><b>${fm(l)}</b> <span class="d ${(d.inv?dv<=0:dv>=0)?'up':'dn'}">${dv>=0?'↗':'↘'} ${fm(dv)}</span><div class="mono">${sem?'Sem 40 vs 39':'Sep vs Ago'}</div></div></div>`}).join('')+`<div class="mono" style="margin-top:auto">${sem?'Fuente: cash flow semanal':'Oct–Dic: presupuesto (línea punteada)'}</div>`}
+ options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{...TT,callbacks:{title:c=>(sem?c[0].label+' · '+MN+' '+P.anio:c[0].label+' 2026'+(c[0].dataIndex>8?' · proyectado':'')),label:c=>' '+c.dataset.label+'   '+fm(c.raw)}}},scales:{x:{...dash,ticks:{font:{family:'ui-monospace,Menlo,monospace'}}},y:{...dash,ticks:{callback:v=>fm(v),font:{family:'ui-monospace,Menlo,monospace'}}}}},plugins:[cross]});
+ evoLeg.innerHTML=ds.map(d=>{const a=d.data,l=sem?a[4]:a[8],p=sem?a[3]:a[7],dv=l-p;return `<div class="it"><span class="dot" style="background:${d.c};margin-top:5px"></span><div><div>${d.label}</div><b>${fm(l)}</b> <span class="d ${(d.inv?dv<=0:dv>=0)?'up':'dn'}">${dv>=0?'↗':'↘'} ${fm(dv)}</span><div class="mono">${sem?W[4]+' vs '+W[3]:'Sep vs Ago'}</div></div></div>`}).join('')+`<div class="mono" style="margin-top:auto">${sem?(REAL?'Fuente: base de la plataforma':'Fuente: cash flow semanal'):'Oct–Dic: presupuesto (línea punteada)'}</div>`}
 drawEvo('sem');
 rng.querySelectorAll('button').forEach(b=>b.onclick=()=>{rng.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawEvo(b.dataset.r)});
 
@@ -471,8 +477,10 @@ drawCob('all');cobTabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{cobT
 
 // CAJA
 new Chart(cIE,{type:'bar',data:{labels:W,datasets:[{label:'Ingresos',data:ti.w,backgroundColor:UP,borderRadius:5,barPercentage:.6},{label:'Egresos',data:te.w.map(x=>-x),backgroundColor:DN,borderRadius:5,barPercentage:.6}]},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',align:'end',labels:{boxWidth:8,usePointStyle:true}},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+'   '+fm(c.raw)}}},scales:{x:{...dash},y:{...dash,ticks:{callback:v=>fm(v)}}}}});
-const row=(r,cls)=>`<tr class="${cls||''}"><td>${r.c}</td><td class="n">${f(r.t)}</td>${r.w.map(x=>`<td class="n" style="${x<0?'color:'+DN:''}">${x?f(x):'–'}</td>`).join('')}</tr>`;
-tCaja.innerHTML=`<tr><th>Concepto</th><th class="n">Septiembre</th>${W.map(w=>`<th class="n">${w}</th>`).join('')}</tr>`+row(si,'tot')+'<tr class="sec"><td colspan=7>Ingresos operativos</td></tr>'+ingRows.map(r=>row(r)).join('')+row(ti,'tot')+'<tr class="sec"><td colspan=7>Egresos operativos</td></tr>'+egRows.filter(r=>r.t).map(r=>row(r)).join('')+row(te,'tot')+row(ro,'tot')+'<tr class="sec"><td colspan=7>Movimientos financieros</td></tr>'+finRows.filter(r=>r.t).map(r=>row(r)).join('')+row(mf,'tot')+row({c:'Saldo final caja/bancos',t:sf.t,w:sf.w},'tot');
+const ORG=o=>!o?'':[['mig','migrado','nt'],['nuevo','nuevo','up'],['banco','banco','wn']].filter(k=>o[k[0]]).map(k=>`<span class="chip ${k[2]}" style="font-size:10.5px;margin:1px;white-space:nowrap" title="${k[1]}: ${f(o[k[0]])}">${k[1]} ${fm(o[k[0]])}</span>`).join('');
+const row=(r,cls)=>`<tr class="${cls||''}"><td>${r.c}</td><td class="n">${f(r.t)}</td>${r.w.map(x=>`<td class="n" style="${x<0?'color:'+DN:''}">${x?f(x):'–'}</td>`).join('')}${REAL?`<td>${ORG(r.o)}</td>`:''}</tr>`;
+const NC=7+(REAL?1:0);
+tCaja.innerHTML=`<tr><th>Concepto</th><th class="n">${MNC}</th>${W.map(w=>`<th class="n">${w}</th>`).join('')}${REAL?'<th>Origen</th>':''}</tr>`+row(si,'tot')+'<tr class="sec"><td colspan='+NC+'>Ingresos operativos</td></tr>'+ingRows.map(r=>row(r)).join('')+row(ti,'tot')+'<tr class="sec"><td colspan='+NC+'>Egresos operativos</td></tr>'+egRows.filter(r=>r.t).map(r=>row(r)).join('')+row(te,'tot')+row(ro,'tot')+'<tr class="sec"><td colspan='+NC+'>Movimientos financieros</td></tr>'+finRows.filter(r=>r.t).map(r=>row(r)).join('')+row(mf,'tot')+row({c:'Saldo final caja/bancos',t:sf.t,w:sf.w},'tot');
 
 // ECON
 const kc=(t,c,col,l,v,s,cl)=>`<div class="pn"><div class="tk"><span class="lg" style="background:${col}">${c}</span><span>${l}</span><span class="cd">${t}</span></div><div class="val"><b>${v}</b></div><div class="d ${cl||''}" style="margin-top:2px">${s}</div></div>`;
@@ -497,7 +505,7 @@ tAnual.innerHTML='<tr><th>Concepto</th>'+M.map((m,i)=>`<th class="n">${m}${i>8?'
 const TX=['IIBB SIRCREB','IIBB TUCUMÁN','IMP. LEY 25413','AFIP','IVA'];
 const txm=M.map((_,i)=>TX.reduce((s,k)=>s+(D.cat[k]?D.cat[k][i]:0),0));
 const ven=D.cat['VENTA PLAYA'].map((x,i)=>x+D.cat['VENTA REFISHOP'][i]);
-kImp.innerHTML=kc('.TAX','T',AC,'Impuestos septiembre',fm(txm[8]),pc(txm[8]/ven[8])+' de las ventas')+kc('.YTD','Y',AC2,'Acumulado ene–sep',fm(txm.slice(0,9).reduce((a,b)=>a+b,0)),'9 meses')+kc('.25413','L','#0ea5e9','Impuesto débitos y créditos',fm(D.cat['IMP. LEY 25413'][8]),'Ley 25413 · septiembre')+kc('.IIBB','B','#a78bfa','Retenciones IIBB',fm(D.cat['IIBB SIRCREB'][8]+D.cat['IIBB TUCUMÁN'][8]),'SIRCREB + Tucumán');
+kImp.innerHTML=kc('.TAX','T',AC,'Impuestos '+MN,fm(txm[MI]),pc(txm[MI]/(ven[MI]||1))+' de las ventas')+kc('.YTD','Y',AC2,'Acumulado ene–sep',fm(txm.slice(0,9).reduce((a,b)=>a+b,0)),'9 meses')+kc('.25413','L','#0ea5e9','Impuesto débitos y créditos',fm(D.cat['IMP. LEY 25413'][MI]),'Ley 25413 · '+MN)+kc('.IIBB','B','#a78bfa','Retenciones IIBB',fm(D.cat['IIBB SIRCREB'][MI]+D.cat['IIBB TUCUMÁN'][MI]),'SIRCREB + Tucumán');
 new Chart(cImp,{type:'bar',data:{labels:M.slice(0,9),datasets:TX.map((k,j)=>({label:k,data:D.cat[k].slice(0,9),backgroundColor:[AC,'#a78bfa','#0ea5e9',AC2,'#111322'][j],borderRadius:2,barPercentage:.6}))},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+'   '+fm(c.raw)}},legend:{position:'top',align:'end',labels:{boxWidth:8,usePointStyle:true}}},scales:{x:{stacked:true,...dash},y:{stacked:true,...dash,ticks:{callback:v=>fm(v)}}}}});
 
 // MOVIMIENTOS
@@ -513,6 +521,29 @@ gsearch.onkeydown=e=>{if(e.key==='Enter'){fTxt.value=gsearch.value;go('mov');dra
 // CONTROL
 const ck=[['Resultado operativo','Planilla: '+f(ro.t),'Informe: $ 3.995.336','El informe muestra ganancia; la planilla, pérdida'],['Total egresos','Planilla: '+f(te.t),'Informe: −$ 296.754.910','Faltan $10 M de egresos en el informe'],['Ventas en efectivo','Planilla: '+f(R('Ventas en efectivo').t),'Informe: $ 152.730.060','Diferencia de $10,8 M'],['Cobranza por transferencia','Planilla: '+f(R('Cobranza por TRANSFERENCIA').t),'Informe: $ 15.346.899','Diferencia de $10,8 M (sentido contrario)'],['Retiro de socios','Planilla: '+f(R('Aportes').t),'Informe: $ 20.000.000','El texto duplica el importe'],['Cuadre del saldo final','Planilla: '+f(sf.t),'Control: $ 6.610.948','Diferencia sin explicar de $5.652'],['Tensión de caja','“Todas las semanas positivas”','“3 de 5 semanas con tensión”','El mismo informe se contradice'],['Período del informe','Septiembre 2026','Textos de julio y agosto','Párrafos copiados de meses anteriores']];
 tCtrl.innerHTML='<tr><th>Validación</th><th>Dato A</th><th>Dato B</th><th>Resultado</th></tr>'+ck.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td><span class="chip dn">✕ ${c[3]}</span></td></tr>`).join('');
+
+// MES CON LA BASE REAL (desde octubre): cobertura, origen de cada importe y lo que es sólo del informe de septiembre
+if(REAL){
+ const cb=P.cobertura||{},og=P.origen||{mig:0,nuevo:0,banco:0},bk=cb.banco||{},dd=x=>x?x.slice(8,10)+'/'+x.slice(5,7):'–';
+ const tot=(og.mig||0)+(og.nuevo||0)+(og.banco||0)||1,dias=cb.dias||0;
+ altAct.textContent='Datos al '+dd(P.hoy);
+ topAlert.previousElementSibling.firstChild.textContent='Qué tan completo está '+MN+' ';
+ const it=(ok,t,sub,chip)=>`<div class="li"><span class="dot" style="background:${ok?UP:'#f59e0b'}"></span><div class="t"><div>${t}</div><small>${sub}</small></div><span class="chip ${ok?'up':'wn'}">${chip||(ok?'Completo':'Falta')}</span></div>`;
+ topAlert.innerHTML=`<div class="tk" style="margin-bottom:6px"><span class="lg" style="background:${ro.t<0?DN:UP}">R</span><b>Resultado operativo con la base</b><span class="cd" style="margin-left:6px">.RES · ${MNC.slice(0,3).toUpperCase()}</span><span style="margin-left:auto;text-align:right"><b>${f(ro.t)}</b><br><span class="d ${ro.t<0?'dn':'up'}">${neg} de 5 semanas en rojo</span></span></div>
+<p class="mu" style="margin:0 0 10px">Calculado con lo que está en la plataforma: lo migrado de las planillas, lo que cargan los operarios y los extractos. ${!bk.macro||bk.macro<dias?'<b>Mientras falten extractos, no figuran los cobros con tarjeta, QR y transferencias que entran al banco: el resultado se ve peor que el real.</b>':''}</p>
+<div class="lst">${it(cb.cierres>=dias,'Cierres de turno',cb.cierres+' de '+dias+' días cargados')}${it(bk.macro>=dias,'Extracto Banco Macro',bk.macro?bk.macro+' de '+dias+' días · ahí se acreditan las tarjetas':'Sin extracto del mes · ahí se acreditan las tarjetas')}${it(bk.nacion>=dias,'Extracto Banco Nación',bk.nacion?bk.nacion+' de '+dias+' días':'Todavía sin movimientos',bk.nacion?'':'Sin datos')}${it(true,'Migrado y nuevo','Migrado de planillas hasta '+dd(cb.migrado_hasta)+' · cargado en la plataforma desde '+dd(cb.nuevo_desde),'Info')}</div>`;
+ gauge.previousElementSibling.firstChild.textContent='De dónde sale cada importe ';
+ const bar=(l,v,c,d)=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><span><span class="dot" style="background:${c};display:inline-block;margin-right:6px"></span>${l}</span><span><b>${pc(v/tot)}</b> <span class="mono">${fm(v)}</span></span></div><div class="bar"><i style="width:${Math.max(v?1:0,v/tot*100)}%;background:${c}"></i></div><small class="mu">${d}</small></div>`;
+ gauge.innerHTML=bar('Migrado',og.mig||0,'#9aa0ad','Planillas que se importaron (cajas, depósitos, pagos)')+bar('Nuevo',og.nuevo||0,UP,'Cargado por los operarios en la plataforma')+bar('Banco',og.banco||0,'#f59e0b','Extracto sin un registro de la plataforma que lo explique')+'<div class="mono">Suma de importes que entran al cash flow de '+MN+'. En “Caja semanal” cada línea dice su origen.</div>';
+ news.innerHTML=`<div class="li"><div class="t"><div class="h">Las novedades del estudio de ${MN} salen con el informe mensual</div><p>Mientras tanto, el tablero se arma solo con la base: se actualiza cada vez que se carga un cierre, un gasto o un extracto.</p></div><span class="mono">${dd(P.hoy)}</span></div>`;
+ kEcon.innerHTML='';tEcon.innerHTML=`<tr><td class="mu">El devengado (lo comprado y vendido, no sólo lo pagado y cobrado) se arma con el informe mensual del estudio. Para ${MN} todavía no está; septiembre sí lo tiene.</td></tr>`;explEcon.innerHTML='';
+ const ok=(c,a,b,bien,txt)=>`<tr><td><b>${c}</b></td><td>${a}</td><td>${b}</td><td><span class="chip ${bien?'up':'dn'}">${bien?'✓':'✕'} ${txt}</span></td></tr>`;
+ tCtrl.innerHTML='<tr><th>Validación</th><th>Dato A</th><th>Dato B</th><th>Resultado</th></tr>'
+  +ok('Cierres de turno','Días del mes: '+dias,'Días con cierre: '+cb.cierres,cb.cierres>=dias,cb.cierres>=dias?'Están todos':'Faltan '+(dias-cb.cierres)+' días')
+  +ok('Extracto Macro','Días del mes: '+dias,'Días con extracto: '+(bk.macro||0),(bk.macro||0)>=dias,(bk.macro||0)>=dias?'Completo':'Faltan cobros de tarjeta, QR y transferencias')
+  +ok('Extracto Nación','Días del mes: '+dias,'Días con extracto: '+(bk.nacion||0),(bk.nacion||0)>=dias,(bk.nacion||0)>=dias?'Completo':'Sin movimientos cargados')
+  +ok('Saldo inicial de bancos','Caja: '+f(si.t-(cb.saldo_banco_inicial||0)),'Bancos: '+f(cb.saldo_banco_inicial||0),!!cb.saldo_banco_inicial,cb.saldo_banco_inicial?'Tomado del último extracto':'Sin extracto anterior: sólo caja');
+}
 
 // IA
 const msgs=document.getElementById('msgs');
@@ -540,8 +571,8 @@ function local(q){if(window.CPN2IND){const t=CPN2IND.textoLocal(q);if(t)return t
 async function ask(q,o){o=o||{};q=String(q||'').trim();if(!q||pensando)return;window.__cpn2UltimaQ=q;openChat();if(!o.sinBurbuja)add(q,'u');document.getElementById('q').value='';sug.style.display='none';
  pensando=true;const esp=add('','a');esp.innerHTML='<span class="mu">CPN² IA está pensando…</span>';
  const vista=(location.hash.slice(1)||'resumen');
- const panel={deuda_proveedores_combustible_al_30_09:DEUDA,egresos_devengados_criterio_economico:ECON,ventas_devengadas_criterio_economico:INGECON,semanas_con_resultado_negativo:neg};
- try{const r=await fetch(API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK},body:JSON.stringify({q,historial:HIST.slice(-12),vista,panel,...(o.periodo||{})})});
+ const panel=REAL?{modo:'cash flow armado con la base real (migrado + cargado + extractos)',cobertura:P.cobertura,origen_importes:P.origen,semanas_con_resultado_negativo:neg}:{deuda_proveedores_combustible_al_30_09:DEUDA,egresos_devengados_criterio_economico:ECON,ventas_devengadas_criterio_economico:INGECON,semanas_con_resultado_negativo:neg};
+ try{const r=await fetch(API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK},body:JSON.stringify({q,historial:HIST.slice(-12),vista,panel,anio:P.anio,mes:P.mes,...(o.periodo||{})})});
   const j=await r.json().catch(()=>({}));esp.remove();
   if(r.ok&&j.a){const t=j.a+(j.truncada?'\n\n(Se cortó por largo: pedime que siga o que resuma.)':'');const d=add(t,'a');HIST.push({rol:'usuario',texto:q},{rol:'asistente',texto:d.limpio||t});return}
   if(r.status===401)return add('Tu sesión venció. Volvé a ingresar para seguir charlando.','a');
@@ -551,7 +582,7 @@ async function ask(q,o){o=o||{};q=String(q||'').trim();if(!q||pensando)return;wi
 send.onclick=()=>ask(q.value);q.onkeydown=e=>{if(e.key==='Enter')ask(e.target.value)};q.onfocus=openChat;
 ['Hacé un análisis financiero del mes','Explicame lo que estoy viendo','¿Cómo cerró la caja?','¿Qué alertas ves?','¿Cómo venimos contra el presupuesto?','¿Cómo cierra el año?'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>ask(s);sug.appendChild(b)});
 {const n=((window.__U&&window.__U.nombre)||'').trim().split(/\s+/)[0];
- add(`¡Hola${n?', '+n:''}! 👋 Soy CPN² IA, tu asistente financiero. Ya tengo a mano los números de septiembre: te explico cualquier panel, te armo un análisis completo o vemos juntos lo que te preocupe. Con los botones de arriba de la barra te muestro al toque la liquidez, el punto de equilibrio en m³ o la evolución en pesos constantes. ¿Por dónde arrancamos?`,'a')}
+ add(`¡Hola${n?', '+n:''}! 👋 Soy CPN² IA, tu asistente financiero. Ya tengo a mano los números de ${MN}: te explico cualquier panel, te armo un análisis completo o vemos juntos lo que te preocupe. Con los botones de arriba de la barra te muestro al toque la liquidez, el punto de equilibrio en m³ o la evolución en pesos constantes. ¿Por dónde arrancamos?`,'a')}
 fetch(API+'/api/status').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ia)iaMode.textContent='IA conectada · Claude Haiku'}).catch(()=>{});
 
 </script>
@@ -592,7 +623,9 @@ const salir=()=>{sessionStorage.removeItem('cpn2_token');location.replace('./');
     document.body.classList.add('es-aud');
     let cf; window.montarConfig=()=>{if(!window.Parametros)return;if(cf)cf.recargar();else cf=Parametros.montar(document.getElementById('cfgBox'),{api:API,token:TOK});};
   }
-  r=await fetch(API+'/api/data',{headers:H});
+  const hoyAR=new Date(Date.now()-3*36e5),per=(localStorage.getItem('cpn2_mes')||'').match(/^(\d{4})-(\d{1,2})$/);
+  const pa=per?+per[1]:hoyAR.getUTCFullYear(),pm=per?+per[2]:hoyAR.getUTCMonth()+1;
+  r=await fetch(API+'/api/data?anio='+pa+'&mes='+pm,{headers:H});
   if(!r.ok) return salir();
   window.__D=await r.json();
   const sc=document.createElement('script'); sc.textContent=document.getElementById('mainjs').textContent; document.body.appendChild(sc);
