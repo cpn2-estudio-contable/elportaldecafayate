@@ -208,6 +208,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  <div class="nv" data-g="analisis" role="button" tabindex="0"><cpn-i n="barras" t></cpn-i>Análisis<span class="pro">CPN²</span></div>
  <div class="nv" data-g="operacion" role="button" tabindex="0"><cpn-i n="movimientos" t></cpn-i>Operación</div>
  <div class="nv" data-p="ia"><cpn-i n="ia" t></cpn-i>Chat IA</div>
+ <div class="nv solo-aud" data-p="ddjj"><cpn-i n="documento" t></cpn-i>DDJJ Res 1104</div>
  <div class="side-hint">Las páginas de cada sección están arriba.</div>
  <div class="aside-bot">
   <div class="nv solo-aud" data-p="config"><cpn-i n="config" t></cpn-i>Configuración</div>
@@ -318,6 +319,9 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
   <div class="pn"><div class="ph">Configuración <span class="r mono">parámetros para la toma de decisión</span></div><div id="cfgBox"></div></div>
  </section>
 
+ <!-- DDJJ Res. 1104 (solo auditor): precios y volúmenes del mes y TXT para presentar — ddjj.js -->
+ <section class="page" id="p-ddjj"><div id="ddjjBox"></div></section>
+
  <!-- IA page -->
  <section class="page" id="p-ia">
   <div class="pn"><div class="ph">Asistente IA 24 h <span class="r chip nt" id="iaMode">Modo demo</span></div>
@@ -350,7 +354,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
 // Navegación del celular: reusa el menú lateral (mismo comportamiento) en una barra de pestañas y una hoja "Más".
 (function(){
  const tabbar=document.getElementById('tabbar'),sheet=document.getElementById('sheet'),bg=document.getElementById('sheetbg');
- const TIT={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',ind:'Indicadores',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',config:'Configuración'};
+ const TIT={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',ind:'Indicadores',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',ddjj:'DDJJ Res 1104',config:'Configuración'};
  const ENTAB=['resumen','caja','anual','mov'];
  // secciones (menú lateral) y sus páginas (barra de arriba); la hoja "Más" del celular usa la misma lista
  const GR={inicio:{t:'Inicio',i:'inicio',p:[['resumen','Resumen','inicio'],['caja','Caja semanal','caja'],['econ','Financiero vs económico','balanza']]},
@@ -374,7 +378,7 @@ select,.flt input{border:1px solid var(--bd);border-radius:8px;padding:6px 9px;f
  Object.values(GR).forEach(g=>{
   sheet.insertAdjacentHTML('beforeend','<div class="grp">'+g.t+'</div>'+g.p.map(([k,t,i,pro])=>'<div class="nv" data-p="'+k+'"><cpn-i n="'+i+'" t></cpn-i>'+t+(pro?'<span class="pro">CPN²</span>':'')+'</div>').join(''));
  });
- document.querySelectorAll('aside .nv[data-p="ia"], aside .nv[data-p="config"], aside .nv[data-ayuda]').forEach(el=>{const c=el.cloneNode(true);c.classList.remove('on');sheet.appendChild(c)});
+ document.querySelectorAll('aside .nv[data-p="ia"], aside .nv[data-p="ddjj"], aside .nv[data-p="config"], aside .nv[data-ayuda]').forEach(el=>{const c=el.cloneNode(true);c.classList.remove('on');sheet.appendChild(c)});
  const abrir=()=>{sheet.classList.add('on');bg.classList.add('on')},cerrar=()=>{sheet.classList.remove('on');bg.classList.remove('on')};
  function marcar(p){
   tabbar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===p||(b.hasAttribute('data-mas')&&!ENTAB.includes(p))));
@@ -420,8 +424,8 @@ const M=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'
 const I=D.ppto.INGRESOS,E=D.ppto.EGRESOS,s9=a=>a.slice(0,9).reduce((x,y)=>x+y,0),s12=a=>a.reduce((x,y)=>x+y,0);
 
 // nav
-const NAMES={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',ind:'Indicadores',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',config:'Configuración'};
-function go(p){document.querySelectorAll('.nv').forEach(x=>x.classList.toggle('on',x.dataset.p===p));window.marcarNav&&marcarNav(p);document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));crumb.textContent=NAMES[p];history.replaceState(null,'','#'+p);Object.values(Chart.instances).forEach(c=>{c.resize();c.update('none')});if(p==='ia')openChat();if(p==='ind'&&window.CPN2IND)CPN2IND.pintar();if(p==='config'&&window.montarConfig)montarConfig();window.scrollTo(0,0)}
+const NAMES={resumen:'Resumen',caja:'Caja semanal',econ:'Financiero vs económico',egresos:'Estructura de gastos',anual:'Evolución 2026',ind:'Indicadores',imp:'Impuestos',mov:'Movimientos',ctrl:'Control de calidad',ia:'Chat IA',ddjj:'DDJJ Res 1104',config:'Configuración'};
+function go(p){document.querySelectorAll('.nv').forEach(x=>x.classList.toggle('on',x.dataset.p===p));window.marcarNav&&marcarNav(p);document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));crumb.textContent=NAMES[p];history.replaceState(null,'','#'+p);Object.values(Chart.instances).forEach(c=>{c.resize();c.update('none')});if(p==='ia')openChat();if(p==='ind'&&window.CPN2IND)CPN2IND.pintar();if(p==='config'&&window.montarConfig)montarConfig();if(p==='ddjj'&&window.montarDdjj)montarDdjj();window.scrollTo(0,0)}
 document.querySelectorAll('.nv[data-p]').forEach(a=>a.onclick=()=>go(a.dataset.p));
 {const f=()=>{const h=location.hash.slice(1);if(NAMES[h])go(h)};document.readyState==='complete'?f():window.addEventListener('load',f)}
 
@@ -590,6 +594,7 @@ fetch(API+'/api/status').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ia)iaMode.text
 <script src="ayuda.js"></script>
 <script src="usuarios.js"></script>
 <script src="parametros.js"></script>
+<script src="ddjj.js"></script>
 <script src="indicadores.js"></script>
 <script src="acciones.js"></script>
 <script>
@@ -622,6 +627,7 @@ const salir=()=>{sessionStorage.removeItem('cpn2_token');location.replace('./');
   if(u.puede_gestionar_usuarios){
     document.body.classList.add('es-aud');
     let cf; window.montarConfig=()=>{if(!window.Parametros)return;if(cf)cf.recargar();else cf=Parametros.montar(document.getElementById('cfgBox'),{api:API,token:TOK});};
+    let dj; window.montarDdjj=()=>{if(dj||!window.DDJJ1104)return;dj=1;DDJJ1104.montar(document.getElementById('ddjjBox'),{api:API,token:TOK,anio:pa,mes:pm});};
   }
   const hoyAR=new Date(Date.now()-3*36e5),per=(localStorage.getItem('cpn2_mes')||'').match(/^(\d{4})-(\d{1,2})$/);
   const pa=per?+per[1]:hoyAR.getUTCFullYear(),pm=per?+per[2]:hoyAR.getUTCMonth()+1;
